@@ -10,18 +10,18 @@ interface Props {
 const { preselectedService = '', formId = 'lead-form' } = Astro.props;
 
 const ralBuiten = [
-  { name: 'Antraciet RAL 7016', hex: '#383E42' },
-  { name: 'Zwart RAL 9005', hex: '#1B1D1F' },
   { name: 'Wit RAL 9010', hex: '#F1ECE1' },
   { name: 'Crème RAL 9001', hex: '#E9E0C9' },
+  { name: 'Antraciet RAL 7016', hex: '#383E42' },
+  { name: 'Zwart RAL 9005', hex: '#1B1D1F' },
   { name: 'Groen RAL 6009', hex: '#27352A' },
 ];
 
 const ralKozijn = [
   { name: 'Wit RAL 9010', hex: '#F1ECE1' },
+  { name: 'Crème RAL 9001', hex: '#E9E0C9' },
   { name: 'Antraciet RAL 7016', hex: '#383E42' },
   { name: 'Zwart RAL 9005', hex: '#1B1D1F' },
-  { name: 'Crème RAL 9001', hex: '#E9E0C9' },
 ];
 
 const dkMaterialen = ['Keralit', 'Trespa', 'Hout'];
@@ -49,36 +49,44 @@ const dakTypes = [
       <span class="text-xs font-bold text-brand-primary" id="lf-progress-pct">8%</span>
     </div>
 
-    <div data-visual-stage class="hidden relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900 mb-4 shadow-inner">
-      <img data-stage-base src="" alt="" width="800" height="440" class="hidden absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
-      <div data-stage-view class="relative"></div>
+    <div data-three-stage class="hidden mb-4 rounded-xl border border-slate-200 bg-white overflow-hidden relative">
+      <div class="absolute top-2.5 left-2.5 right-2.5 z-10 flex items-start justify-between gap-2 pointer-events-none">
+        <span data-three-label class="text-[11px] font-bold text-slate-700 bg-white/90 border border-slate-200 px-2.5 py-1 rounded-lg shadow-xs">3,50 m • Traditioneel</span>
+        <div class="flex gap-1 bg-slate-100 p-0.5 rounded-lg border border-slate-200 pointer-events-auto">
+          <button type="button" data-cam="34" class="cam-pill text-[11px] font-bold px-2.5 py-1 rounded-md bg-white text-slate-700 shadow-xs transition-colors">3/4 Hoek</button>
+          <button type="button" data-cam="voor" class="cam-pill text-[11px] font-bold px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-700 transition-colors">Voorzijde</button>
+        </div>
+      </div>
+      <div data-three-canvas class="w-full h-56 sm:h-64 cursor-grab active:cursor-grabbing bg-white"></div>
+      <div class="bg-slate-50 border-t border-slate-100 px-3 py-1.5 flex items-center justify-between text-[11px] text-slate-500">
+        <span data-three-specs class="truncate pr-2 font-semibold"></span>
+        <span class="shrink-0">↔ Sleep om te draaien</span>
+      </div>
     </div>
 
     <div id="lf-views">
       {/* Stap 0 — Configurator hub */}
       <div data-step="0">
-        <h3 class="font-extrabold text-lg text-text-dark">Stel uw dakproject samen</h3>
-        <p class="text-sm text-gray-500 mb-4">Kies een onderdeel voor een direct live voorbeeld op maat.</p>
+        <h3 class="font-extrabold text-lg text-text-dark">Stel uw dakproject in 3D samen</h3>
+        <p class="text-sm text-gray-500 mb-4">Draai het 3D-model rond en stel direct uw uitvoering samen.</p>
 
         <div class="grid grid-cols-2 gap-3 mb-3">
           <button type="button" data-start-flow="dakkapel" class="flex flex-col justify-between p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
-            <span class="w-full h-20 rounded-lg bg-slate-800 mb-2.5 overflow-hidden relative flex items-end justify-center p-2">
+            <span class="w-full h-20 rounded-lg bg-slate-50 border border-slate-200/80 mb-2.5 relative flex items-center justify-center p-2 overflow-hidden">
               <svg viewBox="0 0 120 60" class="w-full h-full block" aria-hidden="true">
-                <rect width="120" height="60" fill="#2b3137"></rect>
+                <polygon points="0,34 60,20 120,34 120,60 0,60" fill="#2b3137"></polygon>
                 <g stroke="#1f2429" stroke-width="1">
-                  <line x1="0" y1="14" x2="120" y2="14"></line>
-                  <line x1="0" y1="26" x2="120" y2="26"></line>
-                  <line x1="0" y1="38" x2="120" y2="38"></line>
-                  <line x1="0" y1="50" x2="120" y2="50"></line>
+                  <line x1="0" y1="40" x2="120" y2="40"></line>
+                  <line x1="0" y1="47" x2="120" y2="47"></line>
+                  <line x1="0" y1="54" x2="120" y2="54"></line>
                 </g>
-                <rect x="30" y="11" width="60" height="5" rx="1" fill="#22272c"></rect>
-                <rect x="35" y="16" width="50" height="33" fill="#383E42"></rect>
-                <rect x="40" y="22" width="12.6" height="20" fill="#a9c8e0"></rect>
-                <rect x="53.6" y="22" width="12.6" height="20" fill="#a9c8e0"></rect>
-                <rect x="67.2" y="22" width="12.6" height="20" fill="#a9c8e0"></rect>
-                <rect x="30" y="47" width="60" height="4" fill="#8f979f"></rect>
+                <polygon points="38,30 60,25 82,30 82,52 38,52" fill="#383E42"></polygon>
+                <rect x="43" y="34" width="10.6" height="13" fill="#a9c8e0"></rect>
+                <rect x="54.6" y="34" width="10.6" height="13" fill="#a9c8e0"></rect>
+                <rect x="66.2" y="34" width="10.6" height="13" fill="#a9c8e0"></rect>
+                <rect x="35" y="49" width="50" height="3" fill="#8f979f"></rect>
               </svg>
-              <span class="absolute top-1.5 right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-primary text-white">Live 3D</span>
+              <span class="absolute top-1.5 right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-primary text-white">3D Live</span>
             </span>
             <span class="font-extrabold text-xs sm:text-sm text-text-dark block">Dakkapel samenstellen</span>
             <span class="flex items-center gap-1.5 mt-1.5 flex-wrap">
@@ -86,12 +94,12 @@ const dakTypes = [
               <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#1B1D1F"></span>
               <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#F1ECE1"></span>
               <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#E9E0C9"></span>
-              <span class="text-[10px] text-gray-500 font-semibold ml-0.5">Maten & kleuren</span>
+              <span class="text-[10px] text-gray-500 font-semibold ml-0.5">3D dakmodel</span>
             </span>
           </button>
 
           <button type="button" data-start-flow="dak" class="flex flex-col justify-between p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
-            <span class="w-full h-20 rounded-lg bg-slate-800 mb-2.5 overflow-hidden relative flex items-center justify-center p-2">
+            <span class="w-full h-20 rounded-lg bg-slate-50 border border-slate-200/80 mb-2.5 relative flex items-center justify-center p-2 overflow-hidden">
               <svg viewBox="0 0 120 60" class="w-full h-full block" aria-hidden="true">
                 <polygon points="20,26 60,14 100,26 60,38" fill="#262b30"></polygon>
                 <polygon points="20,26 60,38 60,42.5 20,30.5" fill="#1a1f24"></polygon>
@@ -102,10 +110,10 @@ const dakTypes = [
                 <polygon points="100,35 60,47 60,54 100,42" fill="#7a563a"></polygon>
                 <ellipse cx="60" cy="24" rx="16" ry="6.5" fill="#a9c8e0" opacity="0.9"></ellipse>
               </svg>
-              <span class="absolute top-1.5 right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white">Subsidie</span>
+              <span class="absolute top-1.5 right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white">ISDE</span>
             </span>
             <span class="font-extrabold text-xs sm:text-sm text-text-dark block">Dak samenstellen</span>
-            <span class="text-xs text-gray-500 mt-1 block">Plat, pannen & isolatie</span>
+            <span class="text-xs text-gray-500 mt-1 block">Plat, pannen & PIR</span>
           </button>
         </div>
 
@@ -113,7 +121,7 @@ const dakTypes = [
           <span class="w-10 h-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0"><Icon name="wrench" class="w-5 h-5" /></span>
           <span class="flex-1 min-w-0">
             <span class="font-bold text-sm text-text-dark block">Lekkage, reparatie of terugbelverzoek</span>
-            <span class="text-xs text-gray-500 block">Direct hulp bij schade, loodwerk of snel overleg</span>
+            <span class="text-xs text-gray-500 block">Direct hulp bij schade, loodwerk of snel contact</span>
           </span>
           <Icon name="arrowRight" class="w-4 h-4 text-gray-400 group-hover:text-brand-primary transition-all" />
         </button>
@@ -122,7 +130,7 @@ const dakTypes = [
       {/* Dakkapel — stap 1 */}
       <div data-step="dk_1" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Kies uw model & breedte</h3>
-        <p class="text-sm text-gray-500 mb-4">Het live voorbeeld update direct mee.</p>
+        <p class="text-sm text-gray-500 mb-4">Het 3D-model update direct mee.</p>
         <div class="grid grid-cols-2 gap-2.5 mb-4">
           <button type="button" data-dk-model="Traditioneel" class="p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary">
             <span class="block font-extrabold text-sm text-text-dark">Traditioneel model</span>
@@ -154,7 +162,7 @@ const dakTypes = [
             <button type="button" data-dk-materiaal={m} class="p-2.5 border-2 border-gray-200 bg-white rounded-xl text-xs font-bold text-text-dark transition-all hover:border-brand-primary">{m}</button>
           ))}
         </div>
-        <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Kleur buitenzijde</p>
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Kleur dakkapel</p>
         <div class="flex flex-wrap gap-2.5 mb-3.5">
           {ralBuiten.map((c) => (
             <button type="button" data-dk-kleur={c.hex} data-name={c.name} class="flex flex-col items-center gap-1 w-16">
@@ -180,7 +188,7 @@ const dakTypes = [
 
       {/* Dakkapel — stap 3 */}
       <div data-step="dk_3" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Ramen, binnenkant & opties</h3>
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Ramen & opties</h3>
         <p class="text-sm text-gray-500 mb-4">Rond uw dakkapel volledig af.</p>
         <div class="flex items-center justify-between p-3 border-2 border-gray-200 rounded-xl mb-3">
           <span class="text-sm font-bold text-text-dark">Aantal raamvakken</span>
@@ -217,7 +225,7 @@ const dakTypes = [
       {/* Dak — stap 1 */}
       <div data-step="dak_1" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Type dak</h3>
-        <p class="text-sm text-gray-500 mb-4">Kies uw daktype — het 3D dwarsprofiel update direct.</p>
+        <p class="text-sm text-gray-500 mb-4">Kies uw daktype — het 3D-model update direct.</p>
         <div class="space-y-2.5">
           {dakTypes.map((t) => (
             <button type="button" data-dak-type={t.name} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
@@ -230,6 +238,10 @@ const dakTypes = [
             </button>
           ))}
         </div>
+        <button type="button" data-next="dak_2" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+          Volgende: Oppervlakte & Isolatie
+          <Icon name="arrowRight" class="w-4 h-4" />
+        </button>
       </div>
 
       {/* Dak — stap 2 */}
@@ -260,7 +272,7 @@ const dakTypes = [
             <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
           </button>
         </div>
-        <p data-isde-note class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-3">✓ U komt mogelijk in aanmerking voor ISDE-isolatiesubsidie</p>
+        <p data-isde-note class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-3">✓ ISDE-subsidie voordeel mogelijk</p>
         <button type="button" data-next="dak_3" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
           Volgende: Extra opties
           <Icon name="arrowRight" class="w-4 h-4" />
@@ -464,7 +476,6 @@ const dakTypes = [
       if (!scope) return;
       const q = <T extends Element>(sel: string): T => scope.querySelector(sel) as T;
       const qa = (sel: string): NodeListOf<Element> => scope.querySelectorAll(sel);
-      const uid = 'lf' + Math.random().toString(36).slice(2, 8);
       const preselectedService = (scope as HTMLElement).dataset.preselected || '';
 
       const state = {
@@ -484,14 +495,13 @@ const dakTypes = [
         model: 'Traditioneel',
         breedte: 3500,
         materiaal: 'Keralit',
-        kleurBuiten: 'Antraciet RAL 7016',
-        kleurBuitenHex: '#383E42',
-        kleurKozijn: 'Wit RAL 9010',
-        kleurKozijnHex: '#F1ECE1',
+        kleurBuiten: 'Wit RAL 9010',
+        kleurBuitenHex: '#F1ECE1',
+        kleurKozijn: 'Antraciet RAL 7016',
+        kleurKozijnHex: '#383E42',
         vakken: 3,
         afwerking: 'Compleet afgewerkt',
         extras: [] as string[],
-        view: 'buiten' as 'buiten' | 'binnen',
       };
       const dak = {
         type: 'Plat dak (EPDM / Bitumen)',
@@ -506,7 +516,6 @@ const dakTypes = [
       let block2Unlocked = false;
       let block3Unlocked = false;
       let lastConfigStep = '';
-      let baseReady = false;
 
       const progressBar = q('#lf-progress') as HTMLElement;
       const pctEl = q('#lf-progress-pct') as HTMLElement;
@@ -514,9 +523,10 @@ const dakTypes = [
       const stepLabel = q('#lf-step-label') as HTMLElement;
       const views = qa('[data-step]');
       const footer = q('#lf-footer') as HTMLElement;
-      const stageEl = q('[data-visual-stage]') as HTMLElement;
-      const stageView = q('[data-stage-view]') as HTMLElement;
-      const stageBase = q('[data-stage-base]') as HTMLImageElement | null;
+      const stageEl = q('[data-three-stage]') as HTMLElement;
+      const canvasWrap = q('[data-three-canvas]') as HTMLElement;
+      const labelEl = q('[data-three-label]') as HTMLElement | null;
+      const specsEl = q('[data-three-specs]') as HTMLElement | null;
 
       const stepProgress: Record<string, number> = {
         '0': 8,
@@ -592,372 +602,452 @@ const dakTypes = [
         if (isde) isde.classList.toggle('hidden', dak.isolatie !== 'Inclusief PIR-dakisolatie');
       }
 
-      /* ---------- Dakkapel SVG: buitenzijde ---------- */
-      function dkExteriorSvg(): string {
-        const c = uid;
-        const w = 230 + ((dk.breedte - 2000) / 3500) * 330;
-        const x = 400 - w / 2;
-        const topY = 190, baseY = 355;
-        const wx = x + 18, ww = w - 36, wy = topY + 26, wh = 108;
-        const buiten = dk.kleurBuitenHex, kozijn = dk.kleurKozijnHex;
-        const n = dk.vakken, gap = 6;
-        const paneW = (ww - gap * (n - 1)) / n;
+      /* ================= Three.js 3D Studio ================= */
+      const K = 0.84;
+      const pitchAng = Math.atan(K);
+      type AnimEntry = { obj: any; target: number; mode: 'scaleY' | 'scaleAll' };
+      let TH: any = null;
+      let renderer: any = null;
+      let scene: any = null;
+      let camera: any = null;
+      let modelGroup: any = null;
+      let threeLoading: Promise<void> | null = null;
+      let camAzimuth = -0.62;
+      let camTarget = -0.62;
+      let camPolar = 1.22;
+      let camRadius = 6.8;
+      let animItems: AnimEntry[] = [];
+      let dragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      function stageActive(): boolean {
+        const dkSteps = ['dk_1', 'dk_2', 'dk_3'];
+        const dakSteps = ['dak_1', 'dak_2', 'dak_3'];
+        return (state.flow === 'dakkapel' && dkSteps.includes(state.step)) || (state.flow === 'dak' && dakSteps.includes(state.step));
+      }
+
+      function resizeRenderer(): void {
+        if (!renderer || !camera || !canvasWrap) return;
+        const w = canvasWrap.clientWidth || 320;
+        const h = canvasWrap.clientHeight || 224;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(w, h);
+      }
+
+      function animate(): void {
+        if (renderer && scene && camera && stageActive()) {
+          camAzimuth += (camTarget - camAzimuth) * 0.12;
+          animItems.forEach((a) => {
+            if (a.mode === 'scaleY') {
+              a.obj.scale.y += (a.target - a.obj.scale.y) * 0.1;
+            } else {
+              const s = a.obj.scale.x + (a.target - a.obj.scale.x) * 0.1;
+              a.obj.scale.set(s, s, s);
+            }
+          });
+          camera.position.set(
+            camRadius * Math.sin(camPolar) * Math.sin(camAzimuth),
+            camRadius * Math.cos(camPolar) - 0.05,
+            camRadius * Math.sin(camPolar) * Math.cos(camAzimuth)
+          );
+          camera.lookAt(0, -0.05, 0);
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      async function ensureThree(): Promise<void> {
+        if (TH) return;
+        if (!threeLoading) {
+          threeLoading = import('three').then((mod: any) => {
+            buildScene(mod);
+          });
+        }
+        await threeLoading;
+      }
+
+      function buildScene(three: any): void {
+        TH = three;
+        renderer = new TH.WebGLRenderer({ antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.domElement.style.touchAction = 'none';
+        renderer.domElement.style.display = 'block';
+        canvasWrap.appendChild(renderer.domElement);
+        scene = new TH.Scene();
+        scene.background = new TH.Color(0xffffff);
+        camera = new TH.PerspectiveCamera(34, 1, 0.1, 50);
+        scene.add(new TH.HemisphereLight(0xffffff, 0xe2e8f0, 1.15));
+        const key = new TH.DirectionalLight(0xffffff, 1.35);
+        key.position.set(4, 7, 6);
+        scene.add(key);
+        const rim = new TH.DirectionalLight(0xf8fafc, 0.55);
+        rim.position.set(-5, 3, -3);
+        scene.add(rim);
+
+        canvasWrap.addEventListener('pointerdown', (e: PointerEvent) => {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          canvasWrap.setPointerCapture?.(e.pointerId);
+        });
+        canvasWrap.addEventListener('pointermove', (e: PointerEvent) => {
+          if (!dragging) return;
+          camTarget = Math.max(-1.05, Math.min(1.05, camTarget + (e.clientX - lastX) * 0.008));
+          camPolar = Math.max(0.95, Math.min(1.45, camPolar + (e.clientY - lastY) * 0.004));
+          lastX = e.clientX;
+          lastY = e.clientY;
+        });
+        const stopDrag = () => { dragging = false; };
+        canvasWrap.addEventListener('pointerup', stopDrag);
+        canvasWrap.addEventListener('pointercancel', stopDrag);
+        canvasWrap.addEventListener('pointerleave', stopDrag);
+
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(() => resizeRenderer()).observe(canvasWrap);
+        }
+        window.addEventListener('resize', resizeRenderer);
+        resizeRenderer();
+        animate();
+      }
+
+      function addBox(parent: any, w: number, h: number, d: number, x: number, y: number, z: number, m: any, rx = 0): any {
+        const mesh = new TH.Mesh(new TH.BoxGeometry(w, h, d), m);
+        mesh.position.set(x, y, z);
+        mesh.rotation.x = rx;
+        parent.add(mesh);
+        return mesh;
+      }
+      function stdMat(color: any, roughness = 0.6, metalness = 0.05): any {
+        return new TH.MeshStandardMaterial({ color: new TH.Color(color), roughness, metalness });
+      }
+
+      function buildDakkapel(): any {
+        const g = new TH.Group();
+        const W = dk.breedte / 1000;
+        const roofW = W + 1.5;
+        const zEave = 1.72, zRidge = -1.72, zFront = 0.92;
+        const ySill = -K * zFront, H = 1.46, yTop = ySill + H, zBack = -yTop / K;
+        const buiten = stdMat(dk.kleurBuitenHex, 0.55, 0.08);
+        buiten.side = TH.DoubleSide;
+        const kozijnMat = stdMat(dk.kleurKozijnHex, 0.4, 0.1);
+        const tileMat = stdMat(0x1e2226, 0.34, 0.14);
+        const deckMat = stdMat(0x14171a, 0.85);
         const trad = dk.model === 'Traditioneel';
         const triple = dk.extras.includes('Triple HR+++ glas');
         const rolluik = dk.extras.includes('Elektrisch rolluik');
         const hor = dk.extras.includes('Inzethorren');
         const vent = dk.extras.includes('Ventilatieroosters');
         const spots = dk.extras.includes('Ledspots');
+        camRadius = 6.8 * Math.max(1, (W + 1.5) / 4.6);
 
-        let ridge = '';
-        for (let rx = 0; rx < 800; rx += 42) {
-          ridge += `<rect x="${rx}" y="3" width="40" height="25" rx="7" fill="#333b42"/><rect x="${rx + 4}" y="4" width="32" height="3" rx="1.5" fill="#414b54" opacity="0.8"/>`;
-        }
-        let brackets = '';
-        for (let bx = 10; bx < 800; bx += 80) brackets += `<rect x="${bx}" y="406" width="5" height="12" fill="#6f767e"/>`;
-
-        const slats = (px: number, py: number, pw: number, ph: number): string => {
-          let s = `<rect x="${px}" y="${py}" width="${pw}" height="${(ph * 0.55).toFixed(1)}" fill="#3d444c"/>`;
-          for (let sy = py + 5; sy < py + ph * 0.55; sy += 5) s += `<line x1="${px}" y1="${sy}" x2="${px + pw}" y2="${sy}" stroke="#565f68" stroke-width="1.4"/>`;
-          return s;
+        // Floating roof deck zones around the flush dormer opening
+        const zone = (cx: number, cz: number, w: number, d: number): void => {
+          const m = new TH.Mesh(new TH.BoxGeometry(w, 0.05, d), deckMat);
+          m.rotation.x = pitchAng;
+          m.position.set(cx, -K * cz, cz);
+          g.add(m);
         };
+        zone(0, (zFront + zEave) / 2, roofW, zEave - zFront);
+        zone(0, (zRidge + zBack) / 2, roofW, zBack - zRidge);
+        const wingW = (roofW - W) / 2;
+        const wingX = W / 2 + wingW / 2;
+        zone(-wingX, (zBack + zFront) / 2, wingW, zFront - zBack);
+        zone(wingX, (zBack + zFront) / 2, wingW, zFront - zBack);
 
-        let panes = '';
+        // Overlapping satin black ceramic tile rows
+        for (let z = zRidge + 0.12; z <= zEave; z += 0.22) {
+          for (let x = -roofW / 2 + 0.11; x <= roofW / 2; x += 0.22) {
+            if (!(Math.abs(x) >= W / 2 - 0.04 || z <= zBack + 0.04 || z >= zFront - 0.04)) continue;
+            const t = new TH.Group();
+            t.rotation.x = pitchAng;
+            t.position.set(x, -K * z, z);
+            const pan = new TH.Mesh(new TH.BoxGeometry(0.21, 0.018, 0.235), tileMat);
+            t.add(pan);
+            const rib = new TH.Mesh(new TH.CylinderGeometry(0.03, 0.03, 0.21, 10), tileMat);
+            rib.rotation.z = Math.PI / 2;
+            rib.position.y = 0.018;
+            t.add(rib);
+            g.add(t);
+          }
+        }
+
+        // Flush triangular side cheek walls (zijwangen)
+        const cheek = (x1: number, x2: number): void => {
+          const A0 = [x1, ySill, zFront], B0 = [x1, yTop, zFront], C0 = [x1, yTop, zBack];
+          const A1 = [x2, ySill, zFront], B1 = [x2, yTop, zFront], C1 = [x2, yTop, zBack];
+          const geo = new TH.BufferGeometry();
+          geo.setAttribute('position', new TH.BufferAttribute(new Float32Array([...A0, ...B0, ...C0, ...A1, ...B1, ...C1]), 3));
+          geo.setIndex([3, 5, 4, 0, 1, 2, 0, 3, 4, 0, 4, 1, 1, 4, 5, 1, 5, 2]);
+          geo.computeVertexNormals();
+          g.add(new TH.Mesh(geo, buiten));
+        };
+        cheek(-W / 2, -W / 2 + 0.09);
+        cheek(W / 2 - 0.09, W / 2);
+
+        // Rabat groove lines on the outer cheeks
+        if (dk.materiaal === 'Keralit' || dk.materiaal === 'Hout') {
+          const grooveMat = new TH.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.16 });
+          for (let y = ySill + 0.18; y < yTop - 0.04; y += 0.18) {
+            const zEnd = -y / K;
+            const len = Math.max(0.05, zFront - zEnd);
+            const mid = (zFront + zEnd) / 2;
+            addBox(g, 0.01, 0.012, len, -W / 2 + 0.005, y, mid, grooveMat);
+            addBox(g, 0.01, 0.012, len, W / 2 - 0.005, y, mid, grooveMat);
+          }
+        }
+
+        // Bright attic interior behind the glass
+        const innerW = Math.max(0.1, W - 0.2);
+        addBox(g, innerW, 0.05, zFront - zBack - 0.08, 0, ySill - 0.04, (zFront + zBack) / 2 + 0.04, stdMat(0xd8c3a5, 0.85));
+        addBox(g, innerW, H, 0.05, 0, ySill + H / 2, zBack + 0.06, stdMat(0xf3f4f6, 0.9));
+
+        // Front window wall with framed bays
+        const ix0 = -W / 2 + 0.09;
+        const iw = W - 0.18;
+        const n = dk.vakken;
+        const bayW = iw / n;
+        addBox(g, iw, 0.07, 0.1, 0, ySill + 0.035, zFront, kozijnMat);
+        addBox(g, iw, 0.07, 0.1, 0, yTop - 0.035, zFront, kozijnMat);
+        addBox(g, 0.07, H - 0.14, 0.1, ix0 + 0.035, ySill + H / 2, zFront, kozijnMat);
+        addBox(g, 0.07, H - 0.14, 0.1, ix0 + iw - 0.035, ySill + H / 2, zFront, kozijnMat);
+        const glass = new TH.MeshPhysicalMaterial({
+          color: new TH.Color(triple ? 0xaebfb9 : 0xcbd5e1),
+          transparent: true,
+          opacity: triple ? 0.45 : 0.36,
+          roughness: 0.08,
+          metalness: 0.1,
+        });
         for (let i = 0; i < n; i++) {
-          const px = wx + i * (paneW + gap);
-          panes += `<g>
-            <rect x="${px.toFixed(1)}" y="${wy}" width="${paneW.toFixed(1)}" height="${wh}" fill="url(#${c}-glass)"/>
-            <polygon points="${px},${wy} ${px + paneW},${wy} ${px + paneW * 0.55},${wy + wh} ${px + paneW * 0.1},${wy + wh}" fill="#ffffff" opacity="0.14"/>
-            ${hor ? `<rect x="${px.toFixed(1)}" y="${wy}" width="${paneW.toFixed(1)}" height="${wh}" fill="url(#${c}-mesh)"/>` : ''}
-            ${rolluik ? slats(px, wy, paneW, wh) : ''}
-            ${i === 0 || i === n - 1 ? `<line x1="${(px + paneW - 14).toFixed(1)}" y1="${wy + wh - 10}" x2="${(px + paneW - 4).toFixed(1)}" y2="${wy + wh - 26}" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="4 3"/>` : ''}
-          </g>`;
-        }
-        let mullions = '';
-        for (let i = 1; i < n; i++) {
-          const mx = wx + i * (paneW + gap) - gap;
-          mullions += `<rect x="${mx.toFixed(1)}" y="${wy - 4}" width="${gap + 2}" height="${wh + 8}" fill="${kozijn}"/>`;
+          const bx = ix0 + i * bayW;
+          if (i > 0) addBox(g, 0.06, H - 0.14, 0.09, bx, ySill + H / 2, zFront, kozijnMat);
+          const gx = bx + bayW / 2;
+          addBox(g, bayW - 0.12, H - 0.26, 0.02, gx, ySill + H / 2, zFront - 0.015, glass);
+          addBox(g, bayW - 0.1, 0.05, 0.03, gx, ySill + 0.14, zFront - 0.035, kozijnMat);
+          addBox(g, bayW - 0.1, 0.05, 0.03, gx, yTop - 0.14, zFront - 0.035, kozijnMat);
+          addBox(g, 0.05, H - 0.28, 0.03, bx + 0.075, ySill + H / 2, zFront - 0.035, kozijnMat);
+          addBox(g, 0.05, H - 0.28, 0.03, bx + bayW - 0.075, ySill + H / 2, zFront - 0.035, kozijnMat);
         }
 
-        let matLines = '';
-        if (dk.materiaal === 'Keralit') {
-          for (let gy = topY + 12; gy < baseY; gy += 12) matLines += `<line x1="${x}" y1="${gy}" x2="${x + w}" y2="${gy}" stroke="#000" stroke-opacity="0.10" stroke-width="1"/>`;
-        } else if (dk.materiaal === 'Trespa') {
-          for (let gx = x + 44; gx < x + w; gx += 48) matLines += `<line x1="${gx.toFixed(1)}" y1="${topY}" x2="${gx.toFixed(1)}" y2="${baseY}" stroke="#000" stroke-opacity="0.12" stroke-width="1.2"/>`;
+        // Overhang / frame per model
+        if (trad) {
+          const slabW = W + 0.28;
+          addBox(g, slabW, 0.06, 0.55, 0, yTop + 0.16, zFront - 0.135, stdMat(0x23282d, 0.7));
+          addBox(g, slabW, 0.19, 0.035, 0, yTop + 0.045, zFront + 0.14, buiten);
+          addBox(g, slabW, 0.03, 0.06, 0, yTop + 0.205, zFront + 0.12, stdMat(0x9aa2ab, 0.35, 0.7));
+          const spout = new TH.Mesh(new TH.CylinderGeometry(0.032, 0.032, 0.18, 10), stdMat(0x8b939b, 0.35, 0.7));
+          spout.rotation.x = Math.PI / 2;
+          spout.position.set(slabW / 2 - 0.15, yTop + 0.05, zFront + 0.2);
+          g.add(spout);
         } else {
-          for (let gy = topY + 7; gy < baseY; gy += 7) matLines += `<line x1="${x}" y1="${gy}" x2="${x + w}" y2="${gy}" stroke="#000" stroke-opacity="0.09" stroke-width="0.8"/>`;
+          addBox(g, iw + 0.14, 0.09, 0.09, 0, yTop + 0.045, zFront, buiten);
+          addBox(g, iw + 0.14, 0.09, 0.09, 0, ySill - 0.045, zFront, buiten);
+          addBox(g, 0.09, H + 0.18, 0.09, -W / 2 + 0.045, ySill + H / 2, zFront, buiten);
+          addBox(g, 0.09, H + 0.18, 0.09, W / 2 - 0.045, ySill + H / 2, zFront, buiten);
         }
 
-        const ventBars = vent ? [0, 1, 2].map((i) => `<rect x="${wx}" y="${(wy - 7 + i * 3.4).toFixed(1)}" width="${ww}" height="2.4" fill="#000000" opacity="0.35"/>`).join('') : '';
-
-        let spotsHtml = '';
+        // Live 3D extras
+        if (rolluik) {
+          addBox(g, iw, 0.1, 0.09, 0, yTop + 0.075, zFront - 0.03, stdMat(0x3d444c, 0.6));
+          for (let s = 0; s < 6; s++) {
+            addBox(g, iw - 0.06, 0.035, 0.02, 0, yTop - 0.06 - s * 0.045, zFront - 0.06, stdMat(0x565f68, 0.55, 0.2));
+          }
+        }
+        if (vent) {
+          for (let v = 0; v < 3; v++) {
+            addBox(g, iw - 0.12, 0.025, 0.02, 0, yTop - 0.13 - v * 0.045, zFront - 0.06, stdMat(0x22262a, 0.6));
+          }
+        }
+        if (hor) {
+          addBox(g, iw - 0.1, H - 0.32, 0.008, 0, ySill + H / 2, zFront - 0.055, new TH.MeshBasicMaterial({ color: 0x1f2937, transparent: true, opacity: 0.28 }));
+        }
         if (spots) {
-          const cy2 = trad ? topY + 7 : topY - 1;
-          const cnt = Math.max(2, Math.round(w / 180));
+          const spotMat = new TH.MeshStandardMaterial({ color: 0xffe1b0, emissive: 0xffc46b, emissiveIntensity: 1.5, roughness: 0.4 });
+          const cnt = Math.max(2, Math.round(W / 1.6));
           for (let i = 0; i < cnt; i++) {
-            const cx2 = x + (w * (i + 1)) / (cnt + 1);
-            spotsHtml += `<circle cx="${cx2.toFixed(1)}" cy="${cy2}" r="9" fill="url(#${c}-glow)"/><circle cx="${cx2.toFixed(1)}" cy="${cy2}" r="3.2" fill="#ffd9a3"/>`;
+            const sx = -iw / 2 + (iw * (i + 0.5)) / cnt;
+            const sp = new TH.Mesh(new TH.SphereGeometry(0.03, 12, 12), spotMat);
+            sp.position.set(sx, yTop + 0.11, zFront + 0.08);
+            g.add(sp);
           }
         }
-
-        const overhang = trad
-          ? `<rect x="${x - 16}" y="${topY - 16}" width="${w + 38}" height="18" rx="2" fill="#23282d"/><rect x="${x - 16}" y="${topY + 0.5}" width="${w + 38}" height="3" fill="url(#${c}-zinc)"/><rect x="${x}" y="${topY + 2}" width="${w}" height="6" fill="#000" opacity="0.22"/>`
-          : `<rect x="${x - 7}" y="${topY - 7}" width="${w + 14}" height="${baseY - topY + 14}" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="1.5"/><rect x="${x - 2}" y="${topY - 2}" width="${w + 4}" height="${baseY - topY + 4}" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>`;
-
-        let scallops = '';
-        for (let sx = x - 10; sx < x + w + 10; sx += 16) scallops += `<circle cx="${(sx + 8).toFixed(1)}" cy="${baseY + 10}" r="8" fill="url(#${c}-lead)"/>`;
-
-        const dimY = 374;
-        const hideBg = baseReady ? ' style="display:none"' : '';
-
-        return `<svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" class="w-full aspect-[16/9] block" role="img" aria-label="Live voorbeeld dakkapel ${esc(dk.model)} ${fmtM(dk.breedte)} meter">
-          <defs>
-            <pattern id="${c}-tiles" width="56" height="56" patternUnits="userSpaceOnUse">
-              <rect width="56" height="56" fill="#23282d"/>
-              <rect y="1" width="56" height="26" fill="#2b3137"/>
-              <rect y="29" width="56" height="26" fill="#282e33"/>
-              <rect x="26" y="1" width="2" height="26" fill="#1c2126"/>
-              <rect x="54" y="1" width="2" height="26" fill="#1c2126"/>
-              <rect x="12" y="29" width="2" height="26" fill="#1c2126"/>
-              <rect x="40" y="29" width="2" height="26" fill="#1c2126"/>
-              <rect y="1" width="56" height="1.5" fill="#3d464e" opacity="0.7"/>
-              <rect y="29" width="56" height="1.5" fill="#3d464e" opacity="0.7"/>
-            </pattern>
-            <linearGradient id="${c}-light" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
-              <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
-              <stop offset="1" stop-color="#000000" stop-opacity="0.38"/>
-            </linearGradient>
-            <linearGradient id="${c}-zinc" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#c8cfd6"/><stop offset="0.5" stop-color="#9aa2ab"/><stop offset="1" stop-color="#7d858e"/>
-            </linearGradient>
-            <linearGradient id="${c}-lead" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#a6adb6"/><stop offset="1" stop-color="#71787f"/>
-            </linearGradient>
-            <linearGradient id="${c}-glass" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="${triple ? '#d7e8e4' : '#dcecf7'}"/>
-              <stop offset="1" stop-color="${triple ? '#93b7b3' : '#8fb4d6'}"/>
-            </linearGradient>
-            <radialGradient id="${c}-glow">
-              <stop offset="0" stop-color="#ffca7a" stop-opacity="0.85"/><stop offset="1" stop-color="#ffca7a" stop-opacity="0"/>
-            </radialGradient>
-            <pattern id="${c}-mesh" width="3" height="3" patternUnits="userSpaceOnUse">
-              <path d="M0 0L3 3M3 0L0 3" stroke="#3f4750" stroke-width="0.6"/>
-            </pattern>
-            <filter id="${c}-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
-            <clipPath id="${c}-face"><rect x="${x}" y="${topY}" width="${w}" height="${baseY - topY}"/></clipPath>
-          </defs>
-          <g data-roof-bg${hideBg}>
-            <rect width="800" height="440" fill="url(#${c}-tiles)"/>
-            ${ridge}
-            <rect width="800" height="440" fill="url(#${c}-light)"/>
-          </g>
-          <g data-gutter${hideBg}>
-            <rect x="0" y="404" width="800" height="36" fill="url(#${c}-zinc)"/>
-            <rect x="0" y="404" width="800" height="4" fill="#d5dbe1"/>
-            ${brackets}
-          </g>
-          <rect x="${x + 16}" y="${topY + 16}" width="${w}" height="${baseY - topY}" fill="#0b0e12" opacity="0.5" filter="url(#${c}-blur)"/>
-          <rect x="${x + w}" y="${topY + 4}" width="22" height="${baseY - topY - 4}" fill="${buiten}"/>
-          <rect x="${x + w}" y="${topY + 4}" width="22" height="${baseY - topY - 4}" fill="#000" opacity="0.3"/>
-          <rect x="${x}" y="${topY}" width="${w}" height="${baseY - topY}" fill="${buiten}"/>
-          <g clip-path="url(#${c}-face)">${matLines}</g>
-          ${overhang}
-          <rect x="${wx - 8}" y="${wy - 8}" width="${ww + 16}" height="${wh + 16}" fill="${kozijn}"/>
-          <rect x="${wx - 8}" y="${wy - 8}" width="${ww + 16}" height="${wh + 16}" fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="1"/>
-          ${panes}
-          ${mullions}
-          ${ventBars}
-          ${spotsHtml}
-          <rect x="${x - 10}" y="${baseY}" width="${w + 20}" height="10" fill="url(#${c}-lead)"/>
-          ${scallops}
-          <g stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.2">
-            <line x1="${x}" y1="${dimY}" x2="${x + w}" y2="${dimY}"/>
-            <line x1="${x}" y1="${dimY - 5}" x2="${x}" y2="${dimY + 5}"/>
-            <line x1="${x + w}" y1="${dimY - 5}" x2="${x + w}" y2="${dimY + 5}"/>
-          </g>
-          <rect x="${400 - 34}" y="${dimY - 11}" width="68" height="22" rx="11" fill="#0f172a"/>
-          <text x="400" y="${dimY + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="inherit">${fmtM(dk.breedte)} m</text>
-        </svg>`;
+        return g;
       }
 
-      /* ---------- Dakkapel SVG: binnenkant ---------- */
-      function dkInteriorSvg(): string {
-        const c = uid;
-        const casco = dk.afwerking === 'Casco oplevering';
-        const kozijn = dk.kleurKozijnHex;
-        const n = dk.vakken, gap = 6;
-        const ww2 = 240, wh2 = 150, wx2 = 400 - ww2 / 2, wy2 = 118;
-        const paneW2 = (ww2 - gap * (n - 1)) / n;
-        const triple = dk.extras.includes('Triple HR+++ glas');
-
-        let panes = '';
-        for (let i = 0; i < n; i++) {
-          const px = wx2 + i * (paneW2 + gap);
-          panes += `<rect x="${px.toFixed(1)}" y="${wy2}" width="${paneW2.toFixed(1)}" height="${wh2}" fill="url(#${c}-glass)"/>
-          <polygon points="${px},${wy2} ${px + paneW2},${wy2} ${px + paneW2 * 0.55},${wy2 + wh2} ${px + paneW2 * 0.1},${wy2 + wh2}" fill="#ffffff" opacity="0.16"/>`;
-        }
-        let mullions = '';
-        for (let i = 1; i < n; i++) {
-          const mx = wx2 + i * (paneW2 + gap) - gap;
-          mullions += `<rect x="${mx.toFixed(1)}" y="${wy2 - 4}" width="${gap + 2}" height="${wh2 + 8}" fill="${kozijn}"/>`;
-        }
-
-        let floorLines = '';
-        for (let fx = 60; fx <= 740; fx += 85) {
-          const bx = 400 + (fx - 400) * 0.35;
-          floorLines += `<line x1="${fx}" y1="440" x2="${bx.toFixed(1)}" y2="330" stroke="#8f6543" stroke-opacity="0.45" stroke-width="1.4"/>`;
-        }
-        let studs = '';
-        if (casco) {
-          for (let sx = 160; sx <= 640; sx += 80) {
-            studs += `<rect x="${sx}" y="90" width="14" height="240" fill="#a97c50"/><rect x="${sx + 14}" y="95" width="66" height="230" fill="#f6c453" opacity="0.85"/><line x1="${sx + 14}" y1="130" x2="${sx + 80}" y2="130" stroke="#d9a832" stroke-width="1.5"/><line x1="${sx + 14}" y1="210" x2="${sx + 80}" y2="210" stroke="#d9a832" stroke-width="1.5"/>`;
-          }
-        }
-
-        return `<svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" class="w-full aspect-[16/9] block" role="img" aria-label="Live voorbeeld binnenkant dakkapel">
-          <defs>
-            <linearGradient id="${c}-oak" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#c89b6a"/><stop offset="1" stop-color="#9c6b3f"/>
-            </linearGradient>
-            <linearGradient id="${c}-glass" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="${triple ? '#d7e8e4' : '#dcecf7'}"/>
-              <stop offset="1" stop-color="${triple ? '#93b7b3' : '#8fb4d6'}"/>
-            </linearGradient>
-          </defs>
-          <rect width="800" height="440" fill="#f7f5f2"/>
-          <rect width="800" height="80" fill="#efece8"/>
-          <rect y="78" width="800" height="4" fill="#e2ded8"/>
-          <polygon points="0,0 140,80 140,330 0,440" fill="#f1efec"/>
-          <polygon points="800,0 660,80 660,330 800,440" fill="#ece9e4"/>
-          <polygon points="0,440 140,330 660,330 800,440" fill="url(#${c}-oak)"/>
-          ${floorLines}
-          ${casco ? studs : ''}
-          ${casco ? '' : `<rect x="${wx2 - 16}" y="${wy2 + wh2 + 2}" width="${ww2 + 32}" height="10" fill="#ffffff"/><rect x="${wx2 - 16}" y="${wy2 + wh2 + 12}" width="${ww2 + 32}" height="4" fill="#d9d5cf" opacity="0.7"/>`}
-          <rect x="${wx2 - 10}" y="${wy2 - 10}" width="${ww2 + 20}" height="${wh2 + 20}" fill="${kozijn}"/>
-          ${panes}
-          ${mullions}
-          <rect x="${wx2 - 10}" y="${wy2 - 10}" width="${ww2 + 20}" height="${wh2 + 20}" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="1.4"/>
-        </svg>`;
-      }
-
-      /* ---------- Dak SVG ---------- */
-      function dakFlatSvg(): string {
-        const c = uid;
-        const cx = 420, dx = 270, dy = 78;
+      function buildDak(): any {
+        const g = new TH.Group();
         const pir = dak.isolatie === 'Inclusief PIR-dakisolatie';
         const koepel = dak.extras.includes('Lichtkoepel / Dakraam');
-
-        const rhp = (cyy: number): string => `${cx - dx},${cyy} ${cx},${cyy - dy} ${cx + dx},${cyy} ${cx},${cyy + dy}`;
-        const faces = (cyy: number, th: number, fl: string, fr: string): string =>
-          `<polygon points="${cx - dx},${cyy} ${cx},${cyy + dy} ${cx},${cyy + dy + th} ${cx - dx},${cyy + th}" fill="${fl}"/>
-           <polygon points="${cx + dx},${cyy} ${cx},${cyy + dy} ${cx},${cyy + dy + th} ${cx + dx},${cyy + th}" fill="${fr}"/>`;
-
-        let y = 150;
-        const memY = y; y += 12;
-        const pirY = y; if (pir) y += 26;
-        const vapY = y; y += 8;
-        const deckY = y; y += 30;
-
-        return `<svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" class="w-full aspect-[16/9] block" role="img" aria-label="3D dwarsprofiel plat dak">
-          <defs>
-            <linearGradient id="${c}-zinc" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#c8cfd6"/><stop offset="1" stop-color="#7d858e"/>
-            </linearGradient>
-            <linearGradient id="${c}-sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#dceafc"/><stop offset="1" stop-color="#f4f8fc"/>
-            </linearGradient>
-            <linearGradient id="${c}-glass" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#dcecf7"/><stop offset="1" stop-color="#8fb4d6"/>
-            </linearGradient>
-            <filter id="${c}-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
-          </defs>
-          <rect width="800" height="440" fill="url(#${c}-sky)"/>
-          <ellipse cx="420" cy="${y + 46}" rx="330" ry="26" fill="#0b0e12" opacity="0.30" filter="url(#${c}-blur)"/>
-          ${faces(deckY, 30, '#8f6543', '#7a563a')}
-          <polygon points="${rhp(deckY)}" fill="#b98a5a"/>
-          ${faces(vapY, 8, '#93a0aa', '#7f8b95')}
-          <polygon points="${rhp(vapY)}" fill="#aab4bd"/>
-          ${pir ? faces(pirY, 26, '#f59e0b', '#d97706') : ''}
-          ${pir ? `<polygon points="${rhp(pirY)}" fill="#fbbf24" stroke="#fde68a" stroke-width="1.5"/>` : ''}
-          ${faces(memY, 12, '#20262c', '#1a1f24')}
-          <polygon points="${rhp(memY)}" fill="#2a3138"/>
-          <polyline points="${cx - dx},${memY} ${cx},${memY + dy} ${cx + dx},${memY}" fill="none" stroke="url(#${c}-zinc)" stroke-width="5" stroke-linejoin="round"/>
-          ${pir ? `<line x1="${cx - dx + 70}" y1="${pirY + 14}" x2="140" y2="70" stroke="#fbbf24" stroke-width="1.3"/><text x="135" y="66" text-anchor="end" font-size="11" font-weight="700" fill="#b45309" font-family="inherit">PIR-isolatie 120 mm</text>` : ''}
-          ${koepel ? `<ellipse cx="420" cy="${memY}" rx="86" ry="34" fill="#cbd5e1"/><ellipse cx="420" cy="${memY - 5}" rx="76" ry="29" fill="url(#${c}-glass)" opacity="0.92"/><ellipse cx="420" cy="${memY - 5}" rx="76" ry="29" fill="none" stroke="#e2e8f0" stroke-width="3"/><path d="M 372 ${memY - 16} Q 420 ${memY - 34} 468 ${memY - 16}" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="3"/>` : ''}
-        </svg>`;
-      }
-
-      function dakPitchedSvg(): string {
-        const c = uid;
-        const s = (x: number): number => 360 - 0.375 * (x - 80);
-        const pir = dak.isolatie === 'Inclusief PIR-dakisolatie';
         const goten = dak.extras.includes('Dakgoten vernieuwen');
         const lood = dak.extras.includes('Lood- & zinkwerk');
-        const raam = dak.extras.includes('Lichtkoepel / Dakraam');
+        const flat = dak.type === 'Plat dak (EPDM / Bitumen)';
 
-        const band = (t0: number, t1: number, fill: string): string =>
-          `<polygon points="80,${s(80) + t0} 720,${s(720) + t0} 720,${s(720) + t1} 80,${s(80) + t1}" fill="${fill}"/>`;
+        if (flat) {
+          const L = Math.sqrt(dak.m2) * 1.35;
+          const Wd = L * 0.72;
+          camRadius = 6.8 * Math.max(1, L / 5.2);
+          // Joists + deck
+          const joistMat = stdMat(0x9c7547, 0.85);
+          const joistCount = Math.max(4, Math.round(L / 0.55));
+          for (let j = 0; j < joistCount; j++) {
+            addBox(g, 0.07, 0.18, Wd, -L / 2 + 0.2 + (j * (L - 0.4)) / (joistCount - 1), -0.1, 0, joistMat);
+          }
+          addBox(g, L, 0.05, Wd, 0, 0.025, 0, stdMat(0xb98a5a, 0.8));
+          addBox(g, L + 0.04, 0.02, Wd + 0.04, 0, 0.06, 0, stdMat(0x93a0aa, 0.7));
+          if (pir) {
+            const pirGroup = new TH.Group();
+            pirGroup.position.y = 0.07;
+            pirGroup.scale.y = 0.02;
+            addBox(pirGroup, L + 0.02, 0.18, Wd + 0.02, 0, 0.09, 0, stdMat(0xf59e0b, 0.5));
+            addBox(pirGroup, L + 0.07, 0.045, Wd + 0.07, 0, 0.2, 0, stdMat(0x1f2428, 0.5));
+            g.add(pirGroup);
+            animItems.push({ obj: pirGroup, target: 1, mode: 'scaleY' });
+          } else {
+            addBox(g, L + 0.07, 0.045, Wd + 0.07, 0, 0.09, 0, stdMat(0x1f2428, 0.5));
+          }
+          // Aluminum perimeter trim
+          const trimMat = stdMat(0xb9c1c9, 0.3, 0.65);
+          addBox(g, L + 0.1, 0.06, 0.05, 0, 0.14, Wd / 2 + 0.03, trimMat);
+          addBox(g, L + 0.1, 0.06, 0.05, 0, 0.14, -Wd / 2 - 0.03, trimMat);
+          addBox(g, 0.05, 0.06, Wd + 0.1, L / 2 + 0.03, 0.14, 0, trimMat);
+          addBox(g, 0.05, 0.06, Wd + 0.1, -L / 2 - 0.03, 0.14, 0, trimMat);
+          // Zinc rainwater outlet
+          const outlet = new TH.Mesh(new TH.CylinderGeometry(0.07, 0.07, 0.26, 12), stdMat(0x9aa2ab, 0.3, 0.75));
+          outlet.position.set(L / 2 - 0.35, 0.16, Wd / 2 - 0.3);
+          g.add(outlet);
+          if (koepel) {
+            const curbW = Math.min(1.1, L / 5);
+            addBox(g, curbW, 0.12, curbW, 0, 0.24, 0, stdMat(0xb9c1c9, 0.4, 0.4));
+            const dome = new TH.Mesh(
+              new TH.SphereGeometry(curbW * 0.52, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+              new TH.MeshPhysicalMaterial({ color: new TH.Color(0xcbd5e1), transparent: true, opacity: 0.4, roughness: 0.08, metalness: 0.1 })
+            );
+            dome.scale.y = 0.62;
+            dome.position.y = 0.3;
+            g.add(dome);
+          }
+        } else {
+          // Pitched roof section (schuin pannendak / aanbouw)
+          const L = Math.sqrt(dak.m2) * 1.15;
+          const zR = 1.45;
+          camRadius = 6.8 * Math.max(1, L / 5.2);
+          const cut = 0.55; // exposed cross-section strip on the right end
+          const yRoof = (z: number): number => -K * Math.abs(z);
+          const slopeMat = (side: number): any => {
+            const grp = new TH.Group();
+            // Rafters
+            const rafterMat = stdMat(0x8f6543, 0.85);
+            const rCount = Math.max(4, Math.round(L / 0.6));
+            for (let r = 0; r < rCount; r++) {
+              addBox(grp, 0.07, 0.16, zR - 0.05, -L / 2 + 0.25 + (r * (L - 0.5)) / (rCount - 1), yRoof(zR / 2) - 0.13, zR / 2, rafterMat, side * pitchAng);
+            }
+            // PIR / underlayment layer
+            const layerGroup = new TH.Group();
+            layerGroup.position.y = 0;
+            if (pir) {
+              const p = addBox(layerGroup, L, 0.15, zR, 0, yRoof(zR / 2) - 0.035, zR / 2, stdMat(0xf59e0b, 0.5), side * pitchAng);
+              animItems.push({ obj: p, target: 1, mode: 'scaleY' });
+              p.scale.y = 0.02;
+            } else {
+              addBox(layerGroup, L, 0.03, zR, 0, yRoof(zR / 2) - 0.03, zR / 2, stdMat(0xe8e2d4, 0.8), side * pitchAng);
+            }
+            grp.add(layerGroup);
+            // Battens
+            const battenMat = stdMat(0xa97c50, 0.85);
+            for (let b = 0; b < 6; b++) {
+              const bz = 0.2 + b * (zR - 0.35) / 5;
+              addBox(grp, L, 0.035, 0.05, 0, yRoof(bz) - 0.012, bz, battenMat, side * pitchAng);
+            }
+            // Ceramic tile courses (leaving a cutaway strip at the right end)
+            const tileMat = stdMat(0x1e2226, 0.34, 0.14);
+            for (let z = 0.1; z <= zR; z += 0.22) {
+              for (let x = -L / 2 + 0.11; x <= L / 2 - cut; x += 0.22) {
+                const t = new TH.Group();
+                t.rotation.x = side * pitchAng;
+                t.position.set(x, yRoof(z), z);
+                const pan = new TH.Mesh(new TH.BoxGeometry(0.21, 0.018, 0.235), tileMat);
+                t.add(pan);
+                const rib = new TH.Mesh(new TH.CylinderGeometry(0.03, 0.03, 0.21, 10), tileMat);
+                rib.rotation.z = Math.PI / 2;
+                rib.position.y = 0.018;
+                t.add(rib);
+                grp.add(t);
+              }
+            }
+            return grp;
+          };
+          g.add(slopeMat(1));
+          g.add(slopeMat(-1));
 
-        let courses = '';
-        [8, 16, 24, 32].forEach((o) => {
-          courses += `<line x1="80" y1="${s(80) + o}" x2="720" y2="${s(720) + o}" stroke="#1f2429" stroke-width="1.6"/>`;
+          // Zinc gutters at both eaves (bright metallic when renewed)
+          const gutterMat = goten ? stdMat(0xd7dee5, 0.22, 0.85) : stdMat(0x6f767e, 0.5, 0.4);
+          addBox(g, L, 0.09, 0.1, 0, yRoof(zR) - 0.05, zR + 0.05, gutterMat);
+          addBox(g, L, 0.09, 0.1, 0, yRoof(zR) - 0.05, -zR - 0.05, gutterMat);
+          // Gable end wall showing the cutaway
+          addBox(g, 0.06, 0.05, zR * 2 + 0.1, L / 2 - cut, yRoof(0.02) - 0.02, 0, stdMat(0xf3f4f6, 0.9));
+          if (lood) {
+            // Chimney base with lead flashing collar
+            addBox(g, 0.55, 0.9, 0.55, -L / 4, 0.42, -0.45, stdMat(0x8c5a3d, 0.8));
+            addBox(g, 0.72, 0.08, 0.72, -L / 4, 0.14, -0.45, stdMat(0xa6adb6, 0.35, 0.6));
+          }
+          if (koepel) {
+            // Flush roof window on the front slope
+            const rz = 0.75;
+            const ry = yRoof(rz);
+            addBox(g, 0.85, 0.05, 0.6, L / 4, ry + 0.01, rz, stdMat(0x383e42, 0.5), pitchAng);
+            addBox(g, 0.75, 0.03, 0.5, L / 4, ry + 0.045, rz, new TH.MeshPhysicalMaterial({ color: new TH.Color(0xcbd5e1), transparent: true, opacity: 0.42, roughness: 0.08, metalness: 0.1 }), pitchAng);
+          }
+        }
+        return g;
+      }
+
+      function rebuildModel(): void {
+        if (!scene) return;
+        if (modelGroup) {
+          scene.remove(modelGroup);
+          modelGroup.traverse((o: any) => { if (o.geometry) o.geometry.dispose(); });
+        }
+        animItems = [];
+        modelGroup = state.flow === 'dakkapel' ? buildDakkapel() : buildDak();
+        scene.add(modelGroup);
+      }
+
+      function setCamPill(): void {
+        qa('.cam-pill').forEach((p) => {
+          const active = ((p as HTMLElement).dataset.cam === 'voor') === (Math.abs(camTarget) < 0.01);
+          p.classList.toggle('bg-white', active);
+          p.classList.toggle('text-slate-700', active);
+          p.classList.toggle('shadow-xs', active);
+          p.classList.toggle('text-slate-500', !active);
         });
-        let joints = '';
-        for (let jx = 96; jx < 720; jx += 46) joints += `<line x1="${jx}" y1="${s(jx)}" x2="${jx}" y2="${s(jx) + 34}" stroke="#1f2429" stroke-width="1.2" opacity="0.9"/>`;
-        let ridgecaps = '';
-        for (let rx = 80; rx < 690; rx += 40) ridgecaps += `<line x1="${rx}" y1="${s(rx)}" x2="${rx + 40}" y2="${s(rx + 40)}" stroke="#343c44" stroke-width="11" stroke-linecap="round"/>`;
-        let rafters = '';
-        for (let rx2 = 110; rx2 < 720; rx2 += 90) rafters += `<line x1="${rx2}" y1="${s(rx2) + 66}" x2="${rx2}" y2="${s(rx2) + 94}" stroke="#8f6543" stroke-width="5"/>`;
-
-        return `<svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" class="w-full aspect-[16/9] block" role="img" aria-label="3D dwarsprofiel schuin dak">
-          <defs>
-            <linearGradient id="${c}-sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#dceafc"/><stop offset="1" stop-color="#f4f8fc"/>
-            </linearGradient>
-            <linearGradient id="${c}-zinc" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#c8cfd6"/><stop offset="1" stop-color="#7d858e"/>
-            </linearGradient>
-            <linearGradient id="${c}-lead" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#a6adb6"/><stop offset="1" stop-color="#71787f"/>
-            </linearGradient>
-            <linearGradient id="${c}-glass" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#dcecf7"/><stop offset="1" stop-color="#8fb4d6"/>
-            </linearGradient>
-            <filter id="${c}-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
-          </defs>
-          <rect width="800" height="440" fill="url(#${c}-sky)"/>
-          <polygon points="80,${s(80) + 94} 720,${s(720) + 94} 720,440 80,440" fill="#f1f5f9"/>
-          ${band(66, 94, '#b98a5a')}
-          ${rafters}
-          ${pir ? band(42, 66, '#f59e0b') + `<line x1="80" y1="${s(80) + 42}" x2="720" y2="${s(720) + 42}" stroke="#fbbf24" stroke-width="2.5"/>` : band(42, 66, '#e8e2d4')}
-          ${band(34, 42, '#8a6a48')}
-          ${band(0, 34, '#2b3137')}
-          ${courses}
-          ${joints}
-          ${ridgecaps}
-          ${raam ? `<polygon points="470,${s(470)} 560,${s(560)} 560,${s(560) + 30} 470,${s(470) + 30}" fill="url(#${c}-glass)" stroke="#e5e7eb" stroke-width="4"/><line x1="515" y1="${s(515) + 2}" x2="515" y2="${s(515) + 28}" stroke="#e5e7eb" stroke-width="2.5"/>` : ''}
-          <rect x="270" y="70" width="70" height="${s(305) - 70 + 10}" fill="#8c5a3d"/>
-          <line x1="270" y1="110" x2="340" y2="110" stroke="#6f4530" stroke-width="1.5"/>
-          <line x1="270" y1="150" x2="340" y2="150" stroke="#6f4530" stroke-width="1.5"/>
-          <line x1="270" y1="190" x2="340" y2="190" stroke="#6f4530" stroke-width="1.5"/>
-          <rect x="262" y="58" width="86" height="12" rx="2" fill="#6f4530"/>
-          <polygon points="262,${s(268) + 2} 270,${s(268)} 270,${s(268) + 14} 262,${s(268) + 12}" fill="url(#${c}-lead)" ${lood ? 'stroke="#6ee7b7" stroke-width="2"' : ''}/>
-          <polygon points="348,${s(340) + 2} 340,${s(340)} 340,${s(340) + 14} 348,${s(340) + 12}" fill="url(#${c}-lead)" ${lood ? 'stroke="#6ee7b7" stroke-width="2"' : ''}/>
-          ${goten ? `<rect x="44" y="350" width="56" height="23" rx="8" fill="#dbe4ec" opacity="0.6" filter="url(#${c}-glow)"/>` : ''}
-          <rect x="48" y="354" width="48" height="15" rx="6" fill="url(#${c}-zinc)"/>
-          <rect x="58" y="369" width="9" height="61" fill="#9aa2ab"/>
-          ${pir ? `<line x1="240" y1="${s(240) + 54}" x2="150" y2="90" stroke="#fbbf24" stroke-width="1.3"/><text x="145" y="86" text-anchor="end" font-size="11" font-weight="700" fill="#b45309" font-family="inherit">PIR-isolatie 120 mm</text>` : ''}
-        </svg>`;
       }
 
-      /* ---------- Stage rendering ---------- */
-      function dkChips(): string {
-        const items = [
-          dk.model,
-          fmtM(dk.breedte) + ' m',
-          dk.materiaal,
-          'Buiten: ' + dk.kleurBuiten,
-          'Kozijnen: ' + dk.kleurKozijn,
-          dk.vakken + ' raamvakken',
-          dk.afwerking,
-          ...dk.extras,
-        ];
-        return items.map((i) => `<span class="bg-slate-950/50 px-1.5 py-0.5 rounded">${esc(i)}</span>`).join('');
-      }
-
-      function dkStageHtml(): string {
-        const pill = (view: 'buiten' | 'binnen', label: string): string =>
-          `<button type="button" data-dk-view="${view}" style="${dk.view === view ? 'background:var(--brand)' : ''}" class="text-[11px] font-bold px-2.5 py-1 rounded ${dk.view === view ? 'text-white' : 'text-white/70 hover:text-white'} transition-colors">${label}</button>`;
-        const overlay = `<div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
-          <span data-dk-live class="text-[11px] font-bold text-white/90 bg-slate-950/60 px-2.5 py-1 rounded-md backdrop-blur-sm">${esc(dk.model)} • ${fmtM(dk.breedte)} m</span>
-          <div class="flex gap-0.5 bg-slate-950/60 rounded-md p-0.5 backdrop-blur-sm">${pill('buiten', 'Buitenkant')}${pill('binnen', 'Binnenkant')}</div>
-        </div>`;
-        const svg = dk.view === 'binnen' ? dkInteriorSvg() : dkExteriorSvg();
-        const summary = `<div class="bg-slate-800 px-3 py-2 text-[11px] text-slate-200 font-medium flex flex-wrap gap-x-2 gap-y-1">${dkChips()}</div>`;
-        return `<div class="relative">${overlay}${svg}</div>${summary}`;
-      }
-
-      function dakStageHtml(): string {
-        const pir = dak.isolatie === 'Inclusief PIR-dakisolatie';
-        const overlay = `<div class="absolute top-3 left-3 z-10 flex flex-col items-start gap-2">
-          <span class="text-[11px] font-bold text-white/90 bg-slate-950/60 px-2.5 py-1 rounded-md backdrop-blur-sm">${esc(dak.type)} • ca. ${dak.m2} m²</span>
-          ${pir ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-600 text-white">✓ ISDE-subsidie voordeel actief</span>' : ''}
-        </div>`;
-        const svg = dak.type === 'Plat dak (EPDM / Bitumen)' ? dakFlatSvg() : dakPitchedSvg();
-        return `<div class="relative">${overlay}${svg}</div>`;
-      }
-
-      function renderStage(): void {
-        if (!stageEl || !stageView) return;
-        const dkSteps = ['dk_1', 'dk_2', 'dk_3'];
-        const dakSteps = ['dak_1', 'dak_2', 'dak_3'];
-        const active = (state.flow === 'dakkapel' && dkSteps.includes(state.step)) || (state.flow === 'dak' && dakSteps.includes(state.step));
+      function updateStage(): void {
+        const active = stageActive();
         stageEl.classList.toggle('hidden', !active);
         if (!active) return;
-        if (state.flow === 'dakkapel') stageView.innerHTML = dkStageHtml();
-        else stageView.innerHTML = dakStageHtml();
+        if (labelEl) {
+          labelEl.textContent = state.flow === 'dakkapel'
+            ? `${fmtM(dk.breedte)} m • ${dk.model}`
+            : `${dak.type.split(' (')[0]} • ${dak.m2} m²`;
+        }
+        if (specsEl) {
+          specsEl.textContent = state.flow === 'dakkapel'
+            ? `${dk.kleurBuiten} • ${dk.materiaal} • kozijnen ${dk.kleurKozijn} • ${dk.vakken} vakken`
+            : `${dak.isolatie || 'Geen isolatie'}${dak.extras.length ? ' • ' + dak.extras.join(', ') : ''}`;
+        }
+        ensureThree().then(() => {
+          rebuildModel();
+          requestAnimationFrame(() => resizeRenderer());
+        });
       }
+
+      qa('.cam-pill').forEach((b) => b.addEventListener('click', () => {
+        camTarget = (b as HTMLElement).dataset.cam === 'voor' ? 0 : -0.62;
+        setCamPill();
+      }));
 
       /* ---------- Config summary ---------- */
       function configText(): string {
@@ -1001,7 +1091,7 @@ const dakTypes = [
         backBtn.classList.toggle('hidden', !showBack);
         backBtn.classList.toggle('flex', showBack);
         if (step === 'contact' || step === 'snel_contact') checkBlocks();
-        renderStage();
+        updateStage();
       }
 
       backBtn.addEventListener('click', () => {
@@ -1037,72 +1127,63 @@ const dakTypes = [
       /* ---------- Configurator interactions ---------- */
       qa('[data-dk-model]').forEach((b) => b.addEventListener('click', () => {
         dk.model = (b as HTMLElement).dataset.dkModel || dk.model;
-        syncConfigUI(); renderStage();
+        syncConfigUI(); updateStage();
       }));
       qa('[data-dk-materiaal]').forEach((b) => b.addEventListener('click', () => {
         dk.materiaal = (b as HTMLElement).dataset.dkMateriaal || dk.materiaal;
-        syncConfigUI(); renderStage();
+        syncConfigUI(); updateStage();
       }));
       qa('[data-dk-kleur]').forEach((b) => b.addEventListener('click', () => {
         const el = b as HTMLElement;
         dk.kleurBuitenHex = el.dataset.dkKleur || dk.kleurBuitenHex;
         dk.kleurBuiten = el.dataset.name || dk.kleurBuiten;
-        syncConfigUI(); renderStage();
+        syncConfigUI(); updateStage();
       }));
       qa('[data-dk-kozijn]').forEach((b) => b.addEventListener('click', () => {
         const el = b as HTMLElement;
         dk.kleurKozijnHex = el.dataset.dkKozijn || dk.kleurKozijnHex;
         dk.kleurKozijn = el.dataset.name || dk.kleurKozijn;
-        syncConfigUI(); renderStage();
+        syncConfigUI(); updateStage();
       }));
       qa('[data-dk-afwerking]').forEach((b) => b.addEventListener('click', () => {
         dk.afwerking = (b as HTMLElement).dataset.dkAfwerking || dk.afwerking;
-        syncConfigUI(); renderStage();
+        syncConfigUI(); updateStage();
       }));
       qa('[data-dk-extra]').forEach((b) => b.addEventListener('click', () => {
         const v = (b as HTMLElement).dataset.dkExtra || '';
         if (dk.extras.includes(v)) dk.extras = dk.extras.filter((e) => e !== v);
         else dk.extras.push(v);
-        syncConfigUI(); renderStage();
+        syncConfigUI(); updateStage();
       }));
       (q('[data-dk-vakken-dec]') as HTMLElement | null)?.addEventListener('click', () => {
         dk.vakken = Math.max(2, dk.vakken - 1);
-        syncConfigUI(); renderStage();
+        syncConfigUI(); updateStage();
       });
       (q('[data-dk-vakken-inc]') as HTMLElement | null)?.addEventListener('click', () => {
         dk.vakken = Math.min(5, dk.vakken + 1);
-        syncConfigUI(); renderStage();
+        syncConfigUI(); updateStage();
       });
       (q('[data-dk-breedte]') as HTMLInputElement | null)?.addEventListener('input', (e) => {
         dk.breedte = Number((e.target as HTMLInputElement).value) || dk.breedte;
-        syncConfigUI(); renderStage();
+        syncConfigUI(); updateStage();
       });
       qa('[data-dak-type]').forEach((b) => b.addEventListener('click', () => {
         dak.type = (b as HTMLElement).dataset.dakType || dak.type;
-        syncConfigUI(); renderStage();
-        window.setTimeout(() => show('dak_2'), 260);
+        syncConfigUI(); updateStage();
       }));
       qa('[data-dak-isolatie]').forEach((b) => b.addEventListener('click', () => {
         dak.isolatie = (b as HTMLElement).dataset.dakIsolatie || dak.isolatie;
-        syncConfigUI(); renderStage();
+        syncConfigUI(); updateStage();
       }));
       qa('[data-dak-extra]').forEach((b) => b.addEventListener('click', () => {
         const v = (b as HTMLElement).dataset.dakExtra || '';
         if (dak.extras.includes(v)) dak.extras = dak.extras.filter((e) => e !== v);
         else dak.extras.push(v);
-        syncConfigUI(); renderStage();
+        syncConfigUI(); updateStage();
       }));
       (q('[data-dak-m2]') as HTMLInputElement | null)?.addEventListener('input', (e) => {
         dak.m2 = Number((e.target as HTMLInputElement).value) || dak.m2;
-        syncConfigUI(); renderStage();
-      });
-
-      stageEl.addEventListener('click', (e) => {
-        const t = (e.target as HTMLElement).closest('[data-dk-view]') as HTMLElement | null;
-        if (t) {
-          dk.view = t.dataset.dkView === 'binnen' ? 'binnen' : 'buiten';
-          renderStage();
-        }
+        syncConfigUI(); updateStage();
       });
 
       qa('[data-final]').forEach((b) => b.addEventListener('click', () => {
@@ -1115,7 +1196,7 @@ const dakTypes = [
           state.vraag1_antwoord = `${dk.model} • breedte ${fmtM(dk.breedte)} m`;
           state.vraag2_tekst = 'Materiaal & Kleuren';
           state.vraag2_antwoord = `${dk.materiaal} • buitenzijde ${dk.kleurBuiten} • kozijnen ${dk.kleurKozijn}`;
-          state.vraag3_tekst = 'Ramen, Binnenkant & Opties';
+          state.vraag3_tekst = 'Ramen & Opties';
           const ex = dk.extras.length ? ' • opties: ' + dk.extras.join(', ') : '';
           state.vraag3_antwoord = `${dk.vakken} raamvakken • ${dk.afwerking}${ex}`;
           lastConfigStep = 'dk_3';
@@ -1388,10 +1469,12 @@ const dakTypes = [
         block2Unlocked = false; block3Unlocked = false;
         lastConfigStep = '';
         dk.model = 'Traditioneel'; dk.breedte = 3500; dk.materiaal = 'Keralit';
-        dk.kleurBuiten = 'Antraciet RAL 7016'; dk.kleurBuitenHex = '#383E42';
-        dk.kleurKozijn = 'Wit RAL 9010'; dk.kleurKozijnHex = '#F1ECE1';
-        dk.vakken = 3; dk.afwerking = 'Compleet afgewerkt'; dk.extras = []; dk.view = 'buiten';
+        dk.kleurBuiten = 'Wit RAL 9010'; dk.kleurBuitenHex = '#F1ECE1';
+        dk.kleurKozijn = 'Antraciet RAL 7016'; dk.kleurKozijnHex = '#383E42';
+        dk.vakken = 3; dk.afwerking = 'Compleet afgewerkt'; dk.extras = [];
         dak.type = 'Plat dak (EPDM / Bitumen)'; dak.m2 = 55; dak.isolatie = ''; dak.extras = [];
+        camTarget = -0.62;
+        setCamPill();
         qa('input').forEach((i) => { (i as HTMLInputElement).value = ''; });
         qa('textarea').forEach((t) => { (t as HTMLTextAreaElement).value = ''; });
         qa('input[type="checkbox"]').forEach((c) => { (c as HTMLInputElement).checked = false; });
@@ -1418,19 +1501,7 @@ const dakTypes = [
         show('0');
       }
       syncConfigUI();
-      renderStage();
-
-      /* Optional photoreal roof base layer behind the dormer */
-      if (stageBase) {
-        const probe = new Image();
-        probe.onload = () => {
-          baseReady = true;
-          stageBase.src = '/dak-3d-base.webp';
-          stageBase.classList.remove('hidden');
-          renderStage();
-        };
-        probe.src = '/dak-3d-base.webp';
-      }
+      updateStage();
     }
   })();
 </script>

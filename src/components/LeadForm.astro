@@ -1,0 +1,933 @@
+---
+import { company, services } from '@/lib/data';
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  preselectedService?: string;
+  formId?: string;
+}
+
+const { preselectedService = '', formId = 'lead-form' } = Astro.props;
+
+const vraag1: Record<string, { tekst: string; opties: { label: string; icon: string }[] }> = {
+  default: {
+    tekst: 'Wat is de situatie?',
+    opties: [
+      { label: 'Acuut probleem / schade', icon: 'alert' },
+      { label: 'Probleem dat verergert', icon: 'clock' },
+      { label: 'Renovatie of verbouwing', icon: 'home' },
+      { label: 'Oriënterend advies', icon: 'clipboard' },
+    ],
+  },
+};
+
+const vraag2: Record<string, { tekst: string; opties: { label: string; icon: string }[] }> = {
+  default: {
+    tekst: 'Om wat voor woning gaat het?',
+    opties: [
+      { label: 'Eigen huis', icon: 'home' },
+      { label: 'Huurwoning', icon: 'user' },
+      { label: 'Bedrijf / commerciël', icon: 'construction' },
+      { label: 'Verenigingsgebouw / VvE', icon: 'list' },
+    ],
+  },
+};
+---
+
+<div class="lead-form-card relative z-10 bg-white rounded-2xl shadow-[0_18px_45px_rgba(15,23,42,0.14)] border border-slate-300 overflow-hidden" id={formId} data-leadform data-preselected={preselectedService}>
+  <div class="h-1.5 bg-gray-100">
+    <div id="lf-progress" class="h-full transition-all duration-500 ease-out bg-brand-primary" style="width: 8%;"></div>
+  </div>
+
+  <div class="p-6 sm:p-7">
+    <div class="flex items-center justify-between mb-4" id="lf-progress-header">
+      <button type="button" id="lf-back" class="hidden items-center gap-1 text-xs font-semibold text-gray-500 hover:text-brand-primary transition-colors">
+        <Icon name="chevronLeft" class="w-3.5 h-3.5" />
+        Terug
+      </button>
+      <span class="text-xs text-gray-500 font-semibold" id="lf-step-label">Stap 1 van 6</span>
+      <span class="text-xs font-bold text-brand-primary" id="lf-progress-pct">8%</span>
+    </div>
+
+    <div id="lf-views">
+      {/* Stap 0 */}
+      <div data-step="0">
+        <h3 class="font-extrabold text-lg text-text-dark">Hoe kunnen wij u helpen?</h3>
+        <p class="text-sm text-gray-500 mb-4">Kies een optie om verder te gaan.</p>
+        <div class="space-y-2.5">
+          <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="w-full flex items-center gap-4 p-4 border-2 border-red-500 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-red-500/20 transition-all text-left group hover:bg-red-50">
+            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-red-100 text-red-600 group-hover:bg-red-200 transition-colors"><Icon name="phone" class="w-5 h-5" /></span>
+            <span class="flex-1 min-w-0">
+              <span class="block font-extrabold text-sm text-red-700">24/7 spoed? Bel direct</span>
+              <span class="block text-red-600/80 text-xs">Bij lekkage, gaslucht of acute storing</span>
+            </span>
+            <Icon name="arrowRight" class="w-4 h-4 text-red-400 group-hover:translate-x-0.5 transition-all" />
+          </button>
+
+          <button type="button" data-goto="intake_start" class="w-full flex items-center gap-4 p-4 border-2 border-gray-200 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all text-left group hover:border-brand-primary hover:bg-brand-tint">
+            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-brand-tint text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-colors"><Icon name="clipboard" class="w-5 h-5" /></span>
+            <span class="flex-1 min-w-0">
+              <span class="block font-bold text-sm text-text-dark">Aanvraag starten</span>
+              <span class="block text-gray-500 text-xs">Beantwoord een paar korte vragen</span>
+            </span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary group-hover:translate-x-0.5 transition-all" />
+          </button>
+
+          <button type="button" data-goto="snel_contact" class="w-full flex items-center gap-4 p-4 border-2 border-gray-200 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all text-left group hover:border-green-500 hover:bg-green-50">
+            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-green-50 text-green-600 group-hover:bg-green-100 transition-colors"><Icon name="phone" class="w-5 h-5" /></span>
+            <span class="flex-1 min-w-0">
+              <span class="block font-bold text-sm text-text-dark">Terugbelverzoek</span>
+              <span class="block text-gray-500 text-xs">Snel uw contactgegevens achterlaten</span>
+            </span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-green-600 group-hover:translate-x-0.5 transition-all" />
+          </button>
+
+          <button type="button" class="btn-whatsapp w-full flex items-center gap-4 p-4 border-2 border-gray-200 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all text-left group hover:border-[#25D366] hover:bg-green-50">
+            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-green-50 text-[#25D366] group-hover:bg-green-100 transition-colors"><Icon name="whatsapp" class="w-5 h-5" /></span>
+            <span class="flex-1 min-w-0">
+              <span class="block font-bold text-sm text-text-dark">Aanvragen via WhatsApp</span>
+              <span class="block text-gray-500 text-xs">In 1 klik informatie aanvragen</span>
+            </span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-[#16a34a] group-hover:translate-x-0.5 transition-all" />
+          </button>
+
+          <button type="button" data-goto="besparing_check" class="w-full flex items-center gap-4 p-4 border-2 border-gray-200 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all text-left group hover:border-amber-500 hover:bg-amber-50">
+            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-amber-50 text-amber-600 group-hover:bg-amber-100 transition-colors"><Icon name="calculator" class="w-5 h-5" /></span>
+            <span class="flex-1 min-w-0">
+              <span class="block font-bold text-sm text-text-dark">Besparingscheck</span>
+              <span class="block text-gray-500 text-xs">Bereken uw mogelijke besparing</span>
+            </span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" />
+          </button>
+        </div>
+      </div>
+
+      <div data-step="besparing_check" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Wat wilt u berekenen?</h3>
+        <p class="text-sm text-gray-500 mb-4">Kies een maatregel voor een persoonlijke indicatie.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" data-savings-options>
+          <button type="button" data-savings-type="zonnepanelen" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Zonnepanelen</span><span class="block text-xs text-gray-500 mt-1">Opbrengst en dekking</span></button>
+          <button type="button" data-savings-type="laadpaal" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Laadpaal</span><span class="block text-xs text-gray-500 mt-1">Thuisladen en mobiliteit</span></button>
+          <button type="button" data-savings-type="airco" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Airco (verwarmen)</span><span class="block text-xs text-gray-500 mt-1">Besparing op gas</span></button>
+          <button type="button" data-savings-type="spouw" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Spouwmuurisolatie</span><span class="block text-xs text-gray-500 mt-1">Besparing en subsidie</span></button>
+          <button type="button" data-savings-type="vloer" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Vloerisolatie</span><span class="block text-xs text-gray-500 mt-1">Besparing en terugverdientijd</span></button>
+          <button type="button" data-savings-type="gevel" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Gevelisolatie</span><span class="block text-xs text-gray-500 mt-1">Buitenzijde van de gevel</span></button>
+          <button type="button" data-savings-type="kruipruimte" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Kruipruimte isolatie</span><span class="block text-xs text-gray-500 mt-1">Bodemisolatie</span></button>
+          <button type="button" data-savings-type="glas" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">HR++ &amp; triple glas</span><span class="block text-xs text-gray-500 mt-1">Kozijnen en glas</span></button>
+          <button type="button" data-savings-type="warmtepomp" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Warmtepomp</span><span class="block text-xs text-gray-500 mt-1">Gasbesparing en subsidie</span></button>
+          <button type="button" data-savings-type="batterij" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Thuisbatterij</span><span class="block text-xs text-gray-500 mt-1">Opslag en zelfvoorzienendheid</span></button>
+          <button type="button" data-savings-type="dak" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Dakisolatie</span><span class="block text-xs text-gray-500 mt-1">Besparing en subsidie</span></button>
+          <button type="button" data-savings-type="zonneboiler" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Zonneboiler</span><span class="block text-xs text-gray-500 mt-1">Warm water en subsidie</span></button>
+        </div>
+      </div>
+
+      <div data-step="besparing_form" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1" data-savings-title></h3>
+        <p class="text-sm text-gray-500 mb-4" data-savings-description></p>
+        <div class="space-y-3" data-savings-fields></div>
+        <button type="button" data-savings-calculate class="mt-4 w-full bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md transition-all flex items-center justify-center gap-2">
+          <Icon name="calculator" class="w-4 h-4" />
+          Bereken mijn besparing
+        </button>
+        <div data-savings-result class="hidden mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4"></div>
+      </div>
+
+      {/* Stap 1: dienstkeuze */}
+      <div data-step="intake_start" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Waar gaat uw aanvraag over?</h3>
+        <p class="text-sm text-gray-500 mb-4">Kies de dienst die u nodig heeft.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1">
+          {services.map((s) => (
+            <button type="button" data-service={s.slug} data-service-name={s.name} class="service-btn w-full flex items-center gap-2.5 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <Icon name={s.icon} class="w-4.5 h-4.5 w-5 h-5 text-brand-primary shrink-0" />
+              <span class="text-xs font-bold text-text-dark leading-tight">{s.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Stap 2-3: vragen */}
+      <div data-step="vraag1" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-4" data-vraag1-tekst>Wat is de situatie?</h3>
+        <div class="space-y-2.5" data-vraag1-opties>
+          {vraag1.default.opties.map((o) => (
+            <button type="button" data-choice={o.label} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name={o.icon} class="w-4.5 h-4.5 w-5 h-5" /></span>
+              <span class="text-sm font-bold text-text-dark flex-1">{o.label}</span>
+              <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div data-step="vraag2" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-4" data-vraag2-tekst>Om wat voor woning gaat het?</h3>
+        <div class="space-y-2.5" data-vraag2-opties>
+          {vraag2.default.opties.map((o) => (
+            <button type="button" data-choice={o.label} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name={o.icon} class="w-5 h-5" /></span>
+              <span class="text-sm font-bold text-text-dark flex-1">{o.label}</span>
+              <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Stap 4: urgentie */}
+      <div data-step="vraag3" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-4">Wanneer wilt u geholpen worden?</h3>
+        <div class="space-y-2.5">
+          <button type="button" data-choice="Met spoed (vandaag)" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <span class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><Icon name="bolt" class="w-5 h-5" /></span>
+            <span class="text-sm font-bold text-text-dark flex-1">Met spoed (vandaag)</span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+          </button>
+          <button type="button" data-choice="Binnen 24-48 uur" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <span class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><Icon name="clock" class="w-5 h-5" /></span>
+            <span class="text-sm font-bold text-text-dark flex-1">Binnen 24-48 uur</span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+          </button>
+          <button type="button" data-choice="Binnenkort" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="calendar" class="w-5 h-5" /></span>
+            <span class="text-sm font-bold text-text-dark flex-1">Binnenkort</span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+          </button>
+          <button type="button" data-choice="Geen haast / Oriënterend" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <span class="w-9 h-9 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center shrink-0"><Icon name="clipboard" class="w-5 h-5" /></span>
+            <span class="text-sm font-bold text-text-dark flex-1">Geen haast / Oriënterend</span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+          </button>
+        </div>
+      </div>
+
+      {/* Stap 5: contact */}
+      <div data-step="contact" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Waar mogen wij de offerte heen sturen?</h3>
+        <p class="text-sm text-gray-500 mb-4">Wij nemen zo snel mogelijk contact met u op.</p>
+
+        <div class="flex items-center gap-2 mb-2.5">
+          <span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[11px] font-bold flex items-center justify-center" data-block-badge="1">1</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Uw contactgegevens</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="lf-field">
+            <input placeholder=" " class="lf-input" type="text" name="voornaam" autocomplete="given-name" required />
+            <label class="lf-label" for="lf-voornaam">Voornaam</label>
+          </div>
+          <div class="lf-field">
+            <input placeholder=" " class="lf-input" type="text" name="achternaam" autocomplete="family-name" required />
+            <label class="lf-label">Achternaam</label>
+          </div>
+        </div>
+        <div class="mt-2.5 lf-field">
+          <input placeholder=" " class="lf-input" type="tel" name="telefoonnummer" autocomplete="tel" required />
+          <label class="lf-label">Telefoonnummer</label>
+        </div>
+        <div class="mt-2.5 lf-field">
+          <input placeholder=" " class="lf-input" type="email" name="emailadres" autocomplete="email" required />
+          <label class="lf-label">E-mailadres</label>
+        </div>
+
+        <div id="lf-block-2" class="lf-collapse">
+          <div class="lf-collapse-inner">
+            <div class="pt-3.5 mt-3.5 border-t border-gray-100">
+              <div class="flex items-center gap-2 mb-2.5">
+                <span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[11px] font-bold flex items-center justify-center" data-block-badge="2">2</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Locatie van de aanvraag</span>
+              </div>
+              <div class="lf-field">
+                <input placeholder=" " class="lf-input" type="text" name="adres" autocomplete="street-address" required />
+                <label class="lf-label">Straat + huisnummer</label>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+                <div class="lf-field">
+                  <input placeholder=" " class="lf-input" type="text" name="postcode" autocomplete="postal-code" required />
+                  <label class="lf-label">Postcode</label>
+                </div>
+                <div class="lf-field">
+                  <input placeholder=" " class="lf-input" type="text" name="woonplaats" autocomplete="address-level2" required />
+                  <label class="lf-label">Woonplaats</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="lf-block-3" class="lf-collapse">
+          <div class="lf-collapse-inner">
+            <div class="pt-3.5 mt-3.5 border-t border-gray-100">
+              <div class="flex items-center gap-2 mb-2.5">
+                <span class="w-5 h-5 rounded-full bg-brand-primary text-white text-[11px] font-bold flex items-center justify-center" data-block-badge="3">3</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Toelichting & foto (optioneel)</span>
+              </div>
+              <div class="lf-field">
+                <textarea placeholder=" " class="lf-input" name="omschrijving" rows="3"></textarea>
+                <label class="lf-label">Korte omschrijving van de situatie (optioneel)</label>
+              </div>
+              <label for="lf-foto" class="mt-2.5 flex items-center gap-3 p-3.5 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-brand-primary hover:bg-brand-tint/50 transition-all">
+                <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="upload" class="w-4.5 h-4.5 w-5 h-5" /></span>
+                <span class="text-xs font-semibold text-gray-600">Foto toevoegen (optioneel)</span>
+              </label>
+              <input type="file" id="lf-foto" accept="image/*" class="hidden" />
+              <div id="lf-foto-preview" class="hidden mt-2.5 flex items-center gap-2.5 p-2.5 bg-gray-50 rounded-xl border border-gray-100"></div>
+
+              <div style="position: absolute; left: -9999px; top: -9999px; width: 0; height: 0; opacity: 0; pointer-events: none; overflow: hidden;" aria-hidden="true" tabindex="-1">
+                <label for="fax_number">Laat dit veld leeg</label>
+                <input type="text" id="fax_number" name="fax_number" value="" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" />
+              </div>
+
+              <label class="flex items-start gap-2.5 mt-3.5 cursor-pointer">
+                <input type="checkbox" id="lf-privacy" required class="mt-0.5 w-4 h-4 rounded border-gray-300 text-brand-primary focus:ring-brand-primary" />
+                <span class="text-xs text-gray-500 leading-relaxed">Ik ga akkoord met de <a href="/privacy" class="text-brand-primary font-semibold underline">privacyverklaring</a></span>
+              </label>
+
+              <button type="submit" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                <Icon name="send" class="w-4 h-4" />
+                Aanvraag versturen
+              </button>
+              <p id="lf-error" class="hidden mt-3 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-lg p-3"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Snel contact */}
+      <div data-step="snel_contact" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Wij bellen u terug</h3>
+        <p class="text-sm text-gray-500 mb-4">Laat uw gegevens achter en wij bellen u zo snel mogelijk.</p>
+        <div class="lf-field">
+          <input placeholder=" " class="lf-input" type="text" name="sc_voornaam" autocomplete="given-name" required />
+          <label class="lf-label">Voornaam</label>
+        </div>
+        <div class="mt-2.5 lf-field">
+          <input placeholder=" " class="lf-input" type="tel" name="sc_telefoon" autocomplete="tel" required />
+          <label class="lf-label">Telefoonnummer</label>
+        </div>
+        <div class="mt-2.5 lf-field">
+          <input placeholder=" " class="lf-input" type="email" name="sc_email" autocomplete="email" />
+          <label class="lf-label">E-mailadres (optioneel)</label>
+        </div>
+        <div class="mt-2.5 lf-field">
+          <textarea placeholder=" " class="lf-input" name="sc_omschrijving" rows="2"></textarea>
+          <label class="lf-label">Waar mag het over gaan? (optioneel)</label>
+        </div>
+
+        <div style="position: absolute; left: -9999px; top: -9999px; width: 0; height: 0; opacity: 0; pointer-events: none; overflow: hidden;" aria-hidden="true" tabindex="-1">
+          <label for="fax_number_sc">Laat dit veld leeg</label>
+          <input type="text" id="fax_number_sc" name="fax_number" value="" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other" />
+        </div>
+
+        <label class="flex items-start gap-2.5 mt-3.5 cursor-pointer">
+          <input type="checkbox" id="lf-privacy-sc" required class="mt-0.5 w-4 h-4 rounded border-gray-300 text-brand-primary focus:ring-brand-primary" />
+          <span class="text-xs text-gray-500 leading-relaxed">Ik ga akkoord met de <a href="/privacy" class="text-brand-primary font-semibold underline">privacyverklaring</a></span>
+        </label>
+
+        <button type="submit" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+          <Icon name="phone" class="w-4 h-4" />
+          Bel mij terug
+        </button>
+        <p id="lf-error-sc" class="hidden mt-3 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-lg p-3"></p>
+      </div>
+
+      {/* Success */}
+      <div data-step="success" class="hidden text-center py-4">
+        <div class="w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto mb-4">
+          <Icon name="check" class="w-8 h-8" />
+        </div>
+        <h3 class="font-extrabold text-xl text-text-dark">Bedankt voor uw aanvraag!</h3>
+        <p class="text-sm text-gray-500 mt-2 mb-6">Wij hebben uw gegevens goed ontvangen en nemen zo snel mogelijk contact met u op.</p>
+        <p id="lf-fallback-note" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">Uw foto was te groot om mee te sturen. U kunt deze alsnog delen via WhatsApp of per e-mail.</p>
+        <button type="button" id="lf-whatsapp-confirm" data-wa-direct="true" class="w-full bg-[#25D366] hover:bg-[#1fb857] text-white font-bold text-sm rounded-xl py-3.5 px-4 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 mb-3">
+          <Icon name="whatsapp" class="w-5 h-5" />
+          Bevestig via WhatsApp
+        </button>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3 px-4 flex items-center justify-center gap-2 transition-all">
+            <Icon name="phone" class="w-4 h-4" />
+            Bel direct
+          </button>
+          <button type="button" id="lf-reset-form" class="bg-gray-100 hover:bg-gray-200 text-text-dark font-bold text-sm rounded-xl py-3 px-4 flex items-center justify-center gap-2 transition-all">
+            <Icon name="refresh" class="w-4 h-4" />
+            Nieuwe aanvraag
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex gap-3 mt-5 pt-4 border-t border-gray-100" id="lf-footer">
+      <button type="button" class="btn-whatsapp flex-1 bg-[#25D366] hover:bg-[#1fb857] text-white font-bold text-sm rounded-xl py-2.5 flex items-center justify-center gap-2 transition-colors">
+        <Icon name="whatsapp" class="w-4 h-4" />
+        WhatsApp
+      </button>
+      <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="flex-1 bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-2.5 flex items-center justify-center gap-2 transition-colors">
+        <Icon name="phone" class="w-4 h-4" />
+        Bellen
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { company } from '@/lib/data';
+
+  // LeadForm logic — instantiated per component via data attributes on wrapper
+  (function initLeadForm() {
+    const widgets = document.querySelectorAll('[data-leadform]');
+    widgets.forEach(initWidget);
+    function initWidget(scope: Element) {
+      if (!scope) return;
+      const q = <T extends Element>(sel: string): T => scope.querySelector(sel) as T;
+      const qa = (sel: string): NodeListOf<Element> => scope.querySelectorAll(sel);
+
+      const progressBar = q('#lf-progress') as HTMLElement;
+      const pctEl = q('#lf-progress-pct') as HTMLElement;
+      const backBtn = q('#lf-back') as HTMLElement;
+      const stepLabel = q('#lf-step-label') as HTMLElement;
+      const views = qa('[data-step]');
+      const footer = q('#lf-footer') as HTMLElement;
+
+      const state = {
+        step: '0',
+        flow: 'standaard',
+        service: '',
+        serviceSlug: '',
+        voornaam: '', achternaam: '', telefoonnummer: '', emailadres: '',
+        adres: '', postcode: '', woonplaats: '', omschrijving: '',
+        vraag1_tekst: '', vraag1_antwoord: '',
+        vraag2_tekst: '', vraag2_antwoord: '',
+        vraag3_tekst: '', vraag3_antwoord: '',
+        fax_number: '',
+      };
+      let compressedPhotoBase64: string | null = null;
+      let selectedFileName = '';
+      let lastSubmittedPayload: any = null;
+      let block2Unlocked = false;
+      let block3Unlocked = false;
+
+      const stepOrder = ['0', 'intake_start', 'vraag1', 'vraag2', 'vraag3', 'contact', 'snel_contact', 'success'];
+      const stepProgress: Record<string, number> = {
+        '0': 8, 'intake_start': 25, 'vraag1': 45, 'vraag2': 60, 'vraag3': 75,
+        'contact': 80, 'snel_contact': 80, 'besparing_check': 45, 'besparing_form': 65, 'success': 100,
+      };
+      const stepLabelMap: Record<string, string> = {
+        '0': 'Stap 1 van 6', 'intake_start': 'Stap 2 van 6', 'vraag1': 'Stap 3 van 6',
+        'vraag2': 'Stap 4 van 6', 'vraag3': 'Stap 5 van 6', 'contact': 'Laatste stap',
+        'snel_contact': 'Laatste stap', 'besparing_check': 'Besparingscheck', 'besparing_form': 'Berekening', 'success': 'Voltooid',
+      };
+
+      type SavingsField = {
+        name: string;
+        label: string;
+        type?: 'number' | 'select';
+        min?: string;
+        step?: string;
+        placeholder?: string;
+        options?: { value: string; label: string }[];
+      };
+      type SavingsCalculation = { title: string; description: string; fields: SavingsField[] };
+      const savingsConfigs: Record<string, SavingsCalculation> = {
+        zonnepanelen: {
+          title: 'Zonnepanelen', description: 'Vul uw situatie in voor een indicatie van opbrengst en dekking.',
+          fields: [
+            { name: 'aantal', label: 'Aantal panelen', type: 'number', min: '1', step: '1', placeholder: 'bijv. 10' },
+            { name: 'richting', label: 'Ligging', type: 'select', options: [{ value: 'zuid', label: 'Zuid' }, { value: 'oostwest', label: 'Oost / West' }, { value: 'noord', label: 'Noord' }] },
+            { name: 'verbruik', label: 'Jaarlijks stroomverbruik (kWh)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 3500' },
+          ],
+        },
+        laadpaal: {
+          title: 'Laadpaal', description: 'Vergelijk thuisladen met openbaar laden en brandstof.',
+          fields: [
+            { name: 'km', label: 'Kilometers per week', type: 'number', min: '1', step: '1', placeholder: 'bijv. 300' },
+            { name: 'autotype', label: 'Type auto', type: 'select', options: [{ value: 'elektrisch', label: 'Elektrisch' }, { value: 'hybride', label: 'Hybride' }] },
+          ],
+        },
+        airco: {
+          title: 'Airco (verwarmen)', description: 'Bereken uw mogelijke jaarlijkse gasbesparing.',
+          fields: [{ name: 'gas', label: 'Huidig gasverbruik per jaar (m³)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 1200' }],
+        },
+        spouw: {
+          title: 'Spouwmuurisolatie', description: 'Bereken besparing, subsidie, kosten en terugverdientijd.',
+          fields: [{ name: 'm2', label: 'Te isoleren oppervlak (m²)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 80' }, { name: 'meerdere', label: 'Combineert u meerdere maatregelen?', type: 'select', options: [{ value: 'nee', label: 'Nee' }, { value: 'ja', label: 'Ja' }] }],
+        },
+        vloer: {
+          title: 'Vloerisolatie', description: 'Bereken besparing, subsidie, kosten en terugverdientijd.',
+          fields: [{ name: 'm2', label: 'Te isoleren oppervlak (m²)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 60' }, { name: 'meerdere', label: 'Combineert u meerdere maatregelen?', type: 'select', options: [{ value: 'nee', label: 'Nee' }, { value: 'ja', label: 'Ja' }] }],
+        },
+        gevel: {
+          title: 'Gevelisolatie (buitenzijde)', description: 'Bereken besparing, subsidie, kosten en terugverdientijd.',
+          fields: [{ name: 'm2', label: 'Te isoleren oppervlak (m²)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 100' }, { name: 'meerdere', label: 'Combineert u meerdere maatregelen?', type: 'select', options: [{ value: 'nee', label: 'Nee' }, { value: 'ja', label: 'Ja' }] }],
+        },
+        kruipruimte: {
+          title: 'Kruipruimte isolatie (bodemisolatie)', description: 'Bereken besparing, subsidie, kosten en terugverdientijd.',
+          fields: [{ name: 'm2', label: 'Te isoleren oppervlak (m²)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 50' }, { name: 'meerdere', label: 'Combineert u meerdere maatregelen?', type: 'select', options: [{ value: 'nee', label: 'Nee' }, { value: 'ja', label: 'Ja' }] }],
+        },
+        glas: {
+          title: 'HR++ & triple glas', description: 'Bereken besparing, subsidie, kosten en terugverdientijd.',
+          fields: [{ name: 'm2', label: 'Oppervlak glas (m²)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 25' }, { name: 'glastype', label: 'Type glas', type: 'select', options: [{ value: 'hrplus', label: 'HR++' }, { value: 'triple', label: 'Triple glas' }] }, { name: 'meerdere', label: 'Combineert u meerdere maatregelen?', type: 'select', options: [{ value: 'nee', label: 'Nee' }, { value: 'ja', label: 'Ja' }] }],
+        },
+        warmtepomp: {
+          title: 'Warmtepomp', description: 'Bereken gasbesparing, netto besparing, subsidie en terugverdientijd.',
+          fields: [{ name: 'gas', label: 'Huidig gasverbruik per jaar (m³)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 1400' }, { name: 'pomptype', label: 'Type warmtepomp', type: 'select', options: [{ value: 'hybride', label: 'Hybride' }, { value: 'all-electric', label: 'All-electric' }] }],
+        },
+        batterij: {
+          title: 'Thuisbatterij', description: 'Bereken jaarlijkse besparing, terugverdientijd en zelfvoorzienendheid.',
+          fields: [{ name: 'capaciteit', label: 'Opslagcapaciteit (kWh)', type: 'number', min: '1', step: '0.1', placeholder: 'bijv. 10' }, { name: 'dekking', label: 'Huidige zelfvoorzienendheid (%)', type: 'number', min: '0', step: '1', placeholder: 'bijv. 30' }],
+        },
+        dak: {
+          title: 'Dakisolatie', description: 'Bereken besparing, subsidie, kosten en terugverdientijd.',
+          fields: [{ name: 'm2', label: 'Te isoleren oppervlak (m²)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 80' }, { name: 'isde', label: 'Heeft u eerder ISDE ontvangen?', type: 'select', options: [{ value: 'nee', label: 'Nee' }, { value: 'ja', label: 'Ja' }] }],
+        },
+        zonneboiler: {
+          title: 'Zonneboiler', description: 'Bereken gasbesparing, subsidie, installatiekosten en terugverdientijd.',
+          fields: [{ name: 'personen', label: 'Aantal personen in het huishouden', type: 'number', min: '1', step: '1', placeholder: 'bijv. 4' }, { name: 'systeem', label: 'Type systeem', type: 'select', options: [{ value: 'standaard', label: 'Standaard' }, { value: 'groot', label: 'Groot' }] }],
+        },
+      };
+      let savingsType = '';
+
+      function savingsNumber(name: string): number {
+        const input = q<HTMLInputElement>(`[data-savings-field="${name}"]`);
+        return Math.max(0, Number(input?.value || 0));
+      }
+      function euro(value: number): string {
+        return new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Math.max(0, value));
+      }
+      function number(value: number, digits = 0): string {
+        return new Intl.NumberFormat('nl-NL', { maximumFractionDigits: digits }).format(Math.max(0, value));
+      }
+      function years(value: number): string {
+        return value > 0 ? `${number(value, 1)} jaar` : 'Niet berekenbaar';
+      }
+      function savingsResult(title: string, rows: { label: string; value: string }[]): void {
+        const result = q<HTMLElement>('[data-savings-result]');
+        result.innerHTML = `<p class="text-sm font-extrabold text-text-dark mb-3">${title}</p><div class="space-y-2">${rows.map((row) => `<div class="flex items-center justify-between gap-4 border-b border-amber-200/70 pb-2 text-sm"><span class="text-gray-600">${row.label}</span><strong class="text-text-dark text-right">${row.value}</strong></div>`).join('')}</div><p class="text-[11px] text-gray-500 mt-3">Indicatieve berekening. De werkelijke besparing hangt af van uw woning, verbruik en installatie.</p>`;
+        result.classList.remove('hidden');
+      }
+      function calculateSavings(): void {
+        const multiple = q<HTMLSelectElement>('[data-savings-field="meerdere"]')?.value === 'ja';
+        const type = savingsType;
+        if (type === 'zonnepanelen') {
+          const factor = ({ zuid: 0.95, oostwest: 0.85, noord: 0.60 } as Record<string, number>)[q<HTMLSelectElement>('[data-savings-field="richting"]')?.value || 'zuid'];
+          const opbrengst = savingsNumber('aantal') * 400 * factor;
+          const verbruik = savingsNumber('verbruik');
+          savingsResult('Uw indicatie voor zonnepanelen', [{ label: 'Jaarlijkse opbrengst', value: `${number(opbrengst)} kWh` }, { label: 'Jaarlijkse besparing', value: euro(opbrengst * 0.30) }, { label: 'Verbruiksdekking', value: `${number(verbruik > 0 ? Math.min(100, opbrengst / verbruik * 100) : 0, 0)}%` }]);
+        } else if (type === 'laadpaal') {
+          const hybrid = q<HTMLSelectElement>('[data-savings-field="autotype"]')?.value === 'hybride';
+          const jaarverbruik = ((savingsNumber('km') * 52) / 100) * (hybrid ? 12 : 18);
+          const kosten = jaarverbruik * 0.30;
+          savingsResult('Uw indicatie voor een laadpaal', [{ label: 'Jaarlijks stroomverbruik auto', value: `${number(jaarverbruik)} kWh` }, { label: 'Kosten thuisladen', value: euro(kosten) }, { label: 'Besparing t.o.v. openbaar laden', value: euro((jaarverbruik * 0.65) - kosten) }, { label: 'Besparing t.o.v. brandstof', value: euro((((savingsNumber('km') * 52) / 100) * (hybrid ? 5 : 7) * 1.85) - kosten) }]);
+        } else if (type === 'airco') {
+          savingsResult('Uw indicatie voor verwarmen met airco', [{ label: 'Jaarlijkse gasbesparing', value: euro(Math.round(savingsNumber('gas') * 1.35 * 0.35)) }]);
+        } else if (['spouw', 'vloer', 'gevel', 'kruipruimte'].includes(type)) {
+          const factors: Record<string, number> = { spouw: 9, vloer: 7, gevel: 11, kruipruimte: 4 };
+          const rates: Record<string, [number, number]> = { spouw: [4, 8], vloer: [5.5, 11], gevel: [19, 38], kruipruimte: [3, 6] };
+          const costs: Record<string, number> = { spouw: 26, vloer: 40, gevel: 130, kruipruimte: 25 };
+          const m2 = savingsNumber('m2');
+          const savingM3 = m2 * factors[type];
+          const savingEuro = savingM3 * 1.35;
+          const subsidy = m2 * rates[type][multiple ? 1 : 0];
+          const install = m2 * costs[type];
+          savingsResult(`Uw indicatie voor ${savingsConfigs[type].title.toLowerCase()}`, [{ label: 'Jaarlijkse gasbesparing', value: `${number(savingM3)} m³` }, { label: 'Jaarlijkse besparing', value: euro(savingEuro) }, { label: 'Totale subsidie', value: euro(subsidy) }, { label: 'Installatiekosten', value: euro(install) }, { label: 'Terugverdientijd', value: years((install - subsidy) / savingEuro) }]);
+        } else if (type === 'glas') {
+          const triple = q<HTMLSelectElement>('[data-savings-field="glastype"]')?.value === 'triple';
+          const m2 = savingsNumber('m2');
+          const savingM3 = m2 * (triple ? 28 : 23);
+          const savingEuro = savingM3 * 1.35;
+          const subsidy = m2 * (triple ? 65.5 : 23) * (multiple ? 2 : 1);
+          const install = m2 * (triple ? 800 : 600);
+          savingsResult('Uw indicatie voor glas', [{ label: 'Jaarlijkse gasbesparing', value: `${number(savingM3)} m³` }, { label: 'Jaarlijkse besparing', value: euro(savingEuro) }, { label: 'Totale subsidie', value: euro(subsidy) }, { label: 'Installatiekosten', value: euro(install) }, { label: 'Terugverdientijd', value: years((install - subsidy) / savingEuro) }]);
+        } else if (type === 'warmtepomp') {
+          const allElectric = q<HTMLSelectElement>('[data-savings-field="pomptype"]')?.value === 'all-electric';
+          const gas = savingsNumber('gas');
+          const savedGas = gas * (allElectric ? 1 : 0.60);
+          const extra = savedGas * 2.5;
+          const annual = (savedGas * 1.35) - (extra * 0.30);
+          const subsidy = allElectric ? 3000 : 2400;
+          const install = allElectric ? 12000 : 6000;
+          savingsResult('Uw indicatie voor een warmtepomp', [{ label: 'Bespaard gas', value: `${number(savedGas)} m³` }, { label: 'Extra stroomverbruik', value: `${number(extra)} kWh` }, { label: 'Netto jaarlijkse besparing', value: euro(annual) }, { label: 'Subsidie', value: euro(subsidy) }, { label: 'Installatiekosten', value: euro(install) }, { label: 'Terugverdientijd', value: years((install - subsidy) / annual) }]);
+        } else if (type === 'batterij') {
+          const capacity = savingsNumber('capaciteit');
+          const annual = capacity * 300 * 0.15;
+          const install = capacity * 650;
+          savingsResult('Uw indicatie voor een thuisbatterij', [{ label: 'Opslagcapaciteit', value: `${number(capacity, 1)} kWh` }, { label: 'Jaarlijkse besparing', value: euro(annual) }, { label: 'Installatiekosten', value: euro(install) }, { label: 'Terugverdientijd', value: years(install / annual) }, { label: 'Zelfvoorzienendheid', value: `${number(Math.min(100, savingsNumber('dekking') + capacity * 2.5), 0)}%` }]);
+        } else if (type === 'dak') {
+          const m2 = savingsNumber('m2');
+          const subsidy = m2 * (q<HTMLSelectElement>('[data-savings-field="isde"]')?.value === 'ja' ? 16.25 : 32.5);
+          const annual = m2 * 18;
+          const install = m2 * 55;
+          savingsResult('Uw indicatie voor dakisolatie', [{ label: 'Totale subsidie', value: euro(subsidy) }, { label: 'Jaarlijkse besparing', value: euro(annual) }, { label: 'Installatiekosten', value: euro(install) }, { label: 'Terugverdientijd', value: years((install - subsidy) / annual) }]);
+        } else if (type === 'zonneboiler') {
+          const large = q<HTMLSelectElement>('[data-savings-field="systeem"]')?.value === 'groot';
+          const savedGas = savingsNumber('personen') * 50;
+          const annual = savedGas * 1.35;
+          const subsidy = large ? 1500 : 1000;
+          const install = large ? 4500 : 3000;
+          savingsResult('Uw indicatie voor een zonneboiler', [{ label: 'Bespaard gas', value: `${number(savedGas)} m³` }, { label: 'Jaarlijkse besparing', value: euro(annual) }, { label: 'Subsidie', value: euro(subsidy) }, { label: 'Installatiekosten', value: euro(install) }, { label: 'Terugverdientijd', value: years((install - subsidy) / annual) }]);
+        }
+      }
+
+      function renderSavingsForm(type: string): void {
+        const config = savingsConfigs[type];
+        const title = q<HTMLElement>('[data-savings-title]');
+        const description = q<HTMLElement>('[data-savings-description]');
+        const fields = q<HTMLElement>('[data-savings-fields]');
+        const result = q<HTMLElement>('[data-savings-result]');
+        title.textContent = config.title;
+        description.textContent = config.description;
+        result.classList.add('hidden');
+        fields.innerHTML = config.fields.map((field) => {
+          if (field.type === 'select') {
+            return `<label class="block"><span class="block text-xs font-bold text-gray-600 mb-1.5">${field.label}</span><select data-savings-field="${field.name}" class="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-sm text-text-dark focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20">${(field.options || []).map((option) => `<option value="${option.value}">${option.label}</option>`).join('')}</select></label>`;
+          }
+          return `<label class="block"><span class="block text-xs font-bold text-gray-600 mb-1.5">${field.label}</span><input data-savings-field="${field.name}" type="number" min="${field.min || '0'}" step="${field.step || '1'}" placeholder="${field.placeholder || ''}" class="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-sm text-text-dark placeholder:text-gray-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20" /></label>`;
+        }).join('');
+      }
+
+      function show(step: string) {
+        state.step = step;
+        views.forEach((v) => {
+          const s = (v as HTMLElement).dataset.step;
+          (v as HTMLElement).classList.toggle('hidden', s !== step);
+        });
+        const p = stepProgress[step] ?? 8;
+        progressBar.style.width = p + '%';
+        pctEl.textContent = p + '%';
+        stepLabel.textContent = stepLabelMap[step] ?? '';
+        footer.style.display = step === 'success' ? 'none' : 'flex';
+        const showBack = step !== '0' && step !== 'success';
+        backBtn.classList.toggle('hidden', !showBack);
+        backBtn.classList.toggle('flex', showBack);
+        if (step === 'contact' || step === 'snel_contact') checkBlocks();
+      }
+
+      backBtn.addEventListener('click', () => {
+        if (state.step === 'besparing_form') {
+          show('besparing_check');
+          return;
+        }
+        if (state.step === 'besparing_check') {
+          show('0');
+          return;
+        }
+        const flow = state.flow === 'snel' ? ['0', 'snel_contact'] : ['0', 'intake_start', 'vraag1', 'vraag2', 'vraag3', 'contact'];
+        const idx = flow.indexOf(state.step);
+        if (idx > 0) show(flow[idx - 1]);
+      });
+
+      qa('[data-goto]').forEach((b) => b.addEventListener('click', () => {
+        const target = (b as HTMLElement).dataset.goto!;
+        if (target === 'intake_start' && preselectedService) {
+          show('vraag1');
+          return;
+        }
+        state.flow = target === 'snel_contact' ? 'snel' : 'standaard';
+        show(target);
+      }));
+
+      // Service selection
+      qa('.service-btn').forEach((b) => b.addEventListener('click', () => {
+        state.serviceSlug = (b as HTMLElement).dataset.service!;
+        state.service = (b as HTMLElement).dataset.serviceName!;
+        show('vraag1');
+      }));
+
+      // Savings calculator flow
+      qa('[data-savings-type]').forEach((button) => {
+        button.addEventListener('click', () => {
+          savingsType = (button as HTMLElement).dataset.savingsType || '';
+          if (!savingsConfigs[savingsType]) return;
+          renderSavingsForm(savingsType);
+          show('besparing_form');
+        });
+      });
+      q('[data-savings-calculate]')?.addEventListener('click', () => {
+        if (savingsType) calculateSavings();
+      });
+
+      // Question answers
+      q('[data-step="vraag1"]')?.querySelectorAll('[data-choice]').forEach((b) =>
+        b.addEventListener('click', () => {
+          state.vraag1_tekst = (q('[data-vraag1-tekst]') as HTMLElement)?.textContent?.trim() || '';
+          state.vraag1_antwoord = (b as HTMLElement).dataset.choice!;
+          show('vraag2');
+        }));
+      q('[data-step="vraag2"]')?.querySelectorAll('[data-choice]').forEach((b) =>
+        b.addEventListener('click', () => {
+          state.vraag2_tekst = (q('[data-vraag2-tekst]') as HTMLElement)?.textContent?.trim() || '';
+          state.vraag2_antwoord = (b as HTMLElement).dataset.choice!;
+          show('vraag3');
+        }));
+      q('[data-step="vraag3"]')?.querySelectorAll('[data-choice]').forEach((b) =>
+        b.addEventListener('click', () => {
+          state.vraag3_tekst = 'Wanneer wilt u geholpen worden?';
+          state.vraag3_antwoord = (b as HTMLElement).dataset.choice!;
+          show('contact');
+        }));
+
+      // Progressive disclosure
+      const block2 = q('#lf-block-2') as HTMLElement;
+      const block3 = q('#lf-block-3') as HTMLElement;
+      const phoneRe = /(\+31|0)\s?6?\s?[\d\s-]{8,}/;
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const postcodeRe = /^[1-9][0-9]{3}\s?[A-Za-z]{2}$/;
+
+      function validPhone(v: string) { return (v.replace(/\D/g, '').length >= 10) && phoneRe.test(v.trim()); }
+
+      function checkBlocks() {
+        if (state.flow === 'snel') return;
+        const b1ok = state.voornaam.length >= 2 && state.achternaam.length >= 2 && validPhone(state.telefoonnummer) && emailRe.test(state.emailadres);
+        if (b1ok) {
+          progressBar.style.width = '90%'; pctEl.textContent = '90%';
+          if (!block2Unlocked) { block2Unlocked = true; }
+          block2.classList.add('is-open');
+        }
+        const b2ok = state.adres.length >= 3 && postcodeRe.test(state.postcode) && state.woonplaats.length >= 2;
+        if (b1ok && b2ok) {
+          progressBar.style.width = '96%'; pctEl.textContent = '96%';
+          if (!block3Unlocked) { block3Unlocked = true; }
+          block3.classList.add('is-open');
+        }
+      }
+
+      const bindInputs = (names: string[]) => {
+        names.forEach((n) => {
+          const el = scope.querySelector(`[name="${n}"]`) as HTMLInputElement | null;
+          if (!el) return;
+          const update = () => {
+            (state as any)[n] = el.value;
+            if (n === 'fax_number') return;
+            checkBlocks();
+          };
+          el.addEventListener('input', update);
+          el.addEventListener('change', update);
+          el.addEventListener('blur', update);
+        });
+      };
+      bindInputs(['voornaam', 'achternaam', 'telefoonnummer', 'emailadres', 'adres', 'postcode', 'woonplaats', 'omschrijving', 'fax_number']);
+      bindInputs(['sc_voornaam', 'sc_telefoon', 'sc_email', 'sc_omschrijving']);
+
+      // Photo upload + compression
+      const fotoInput = q('#lf-foto') as HTMLInputElement;
+      const fotoPreview = q('#lf-foto-preview') as HTMLElement;
+      if (fotoInput) {
+        fotoInput.addEventListener('change', () => {
+          const file = fotoInput.files?.[0];
+          if (!file) return;
+          if (file.size > 10 * 1024 * 1024) { showError('De foto is groter dan 10MB. Kies een kleinere foto.'); return; }
+          selectedFileName = file.name;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width, h = img.height;
+              const max = 1200;
+              if (w > max || h > max) {
+                if (w > h) { h = Math.round((h / w) * max); w = max; }
+                else { w = Math.round((w / h) * max); h = max; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w; canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) return;
+              ctx.drawImage(img, 0, 0, w, h);
+              compressedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.75);
+              fotoPreview.classList.remove('hidden');
+              fotoPreview.innerHTML = `
+                <img src="${compressedPhotoBase64}" alt="Voorbeeld foto" width="48" height="48" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" />
+                <span style="flex:1;min-width:0;font-size:12px;color:#374151;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${selectedFileName.replace(/</g, '&lt;')}</span>
+                <button type="button" id="lf-foto-remove" style="font-size:12px;font-weight:700;color:#dc2626;background:none;border:0;cursor:pointer;">Verwijderen</button>`;
+              fotoPreview.querySelector('#lf-foto-remove')?.addEventListener('click', () => {
+                compressedPhotoBase64 = null;
+                selectedFileName = '';
+                fotoInput.value = '';
+                fotoPreview.classList.add('hidden');
+                fotoPreview.innerHTML = '';
+              });
+            };
+            img.src = (e.target as FileReader).result as string;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function showError(msg: string, elId = 'lf-error') {
+        const el = q(`#${elId}`) as HTMLElement;
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+      function hideError(elId = 'lf-error') { q(`#${elId}`)?.classList.add('hidden'); }
+
+      function buildPayload() {
+        return {
+          lead_id: 'lead_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
+          submitted_at: new Date().toISOString(),
+          lead_type: 'website',
+          client_id: company.clientId,
+          bedrijfsnaam: company.name,
+          ontvanger_email: company.leadEmail,
+          telegram_chat_id: company.telegramChatId || '',
+          portal_url: company.portalUrl || ('https://' + company.clientId + '.leadswebdashagency.nl/api/leads'),
+          review_url: company.reviewUrl || (window.location.origin + '/review'),
+          source_url: window.location.href,
+          naam: ((state as any).voornaam || (state as any).sc_voornaam || '') + ' ' + ((state as any).achternaam || ''),
+          voornaam: (state as any).voornaam || (state as any).sc_voornaam || '',
+          achternaam: (state as any).achternaam || '',
+          telefoon: (state as any).telefoonnummer || (state as any).sc_telefoon || '',
+          telefoonnummer: (state as any).telefoonnummer || (state as any).sc_telefoon || '',
+          email: (state as any).emailadres || (state as any).sc_email || '',
+          emailadres: (state as any).emailadres || (state as any).sc_email || '',
+          straat: (state as any).adres || '',
+          postcode: (state as any).postcode || '',
+          woonplaats: (state as any).woonplaats || '',
+          omschrijving: (state as any).omschrijving || (state as any).sc_omschrijving || '',
+          service: state.service,
+          serviceSlug: state.serviceSlug,
+          flow: state.flow || 'standaard',
+          vraag1_tekst: state.vraag1_tekst || '',
+          vraag1_antwoord: state.vraag1_antwoord || '',
+          vraag2_tekst: state.vraag2_tekst || '',
+          vraag2_antwoord: state.vraag2_antwoord || '',
+          vraag3_tekst: state.vraag3_tekst || '',
+          vraag3_antwoord: state.vraag3_antwoord || '',
+          foto_base64: (compressedPhotoBase64 && compressedPhotoBase64.length <= 5242880) ? compressedPhotoBase64 : null,
+          foto_naam: selectedFileName || 'bijlage.jpg',
+          fax_number: state.fax_number || '',
+        };
+      }
+
+      function queueOffline(payload: any) {
+        try {
+          const qKey = 'lead_offline_queue';
+          const queue = JSON.parse(localStorage.getItem(qKey) || '[]');
+          queue.push(payload);
+          localStorage.setItem(qKey, JSON.stringify(queue));
+        } catch { /* quota exceeded — drop */ }
+      }
+      function flushQueue() {
+        try {
+          const qKey = 'lead_offline_queue';
+          const queue: any[] = JSON.parse(localStorage.getItem(qKey) || '[]');
+          if (!queue.length) return;
+          const remaining: any[] = [];
+          queue.forEach((p) => {
+            fetch(company.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
+              .then((r) => { if (!r.ok) remaining.push(p); })
+              .catch(() => remaining.push(p));
+          });
+          localStorage.setItem(qKey, JSON.stringify(remaining));
+        } catch { /* noop */ }
+      }
+      window.addEventListener('online', flushQueue);
+      flushQueue();
+
+      // Submit handlers
+      const form = scope as HTMLElement;
+      form.querySelectorAll('button[type="submit"]').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          const isSnel = state.step === 'snel_contact';
+          const errId = isSnel ? 'lf-error-sc' : 'lf-error';
+          hideError(errId);
+
+          // Validation
+          if (isSnel) {
+            if (((state as any).sc_voornaam || '').length < 2) return showError('Vul uw voornaam in.', errId);
+            if (!validPhone((state as any).sc_telefoon || '')) return showError('Vul een geldig telefoonnummer in.', errId);
+            const privacy = q('#lf-privacy-sc') as HTMLInputElement;
+            if (privacy && !privacy.checked) return showError('Ga akkoord met de privacyverklaring om verder te gaan.', errId);
+          } else {
+            if ((state as any).voornaam.length < 2) return showError('Vul uw voornaam in.', errId);
+            if ((state as any).achternaam.length < 2) return showError('Vul uw achternaam in.', errId);
+            if (!validPhone((state as any).telefoonnummer)) return showError('Vul een geldig telefoonnummer in (06..., 0... of +31...).', errId);
+            if (!emailRe.test((state as any).emailadres)) return showError('Vul een geldig e-mailadres in.', errId);
+            if ((state as any).adres.length < 3) return showError('Vul uw straat en huisnummer in.', errId);
+            if (!postcodeRe.test((state as any).postcode)) return showError('Vul een geldige postcode in (bijv. 6417 CA).', errId);
+            if ((state as any).woonplaats.length < 2) return showError('Vul uw woonplaats in.', errId);
+            const privacy = q('#lf-privacy') as HTMLInputElement;
+            if (privacy && !privacy.checked) return showError('Ga akkoord met de privacyverklaring om verder te gaan.', errId);
+          }
+
+          if (state.fax_number) return; // honeypot filled: silently discard
+
+          const payload = buildPayload();
+          lastSubmittedPayload = payload;
+          const submitBtn = btn as HTMLButtonElement;
+          submitBtn.disabled = true;
+          const orig = submitBtn.innerHTML;
+          submitBtn.innerHTML = '<span style="opacity:.7">Versturen…</span>';
+
+          try {
+            const res = await fetch(company.webhook, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            if (payload.foto_base64 === null && compressedPhotoBase64) {
+              (q('#lf-fallback-note') as HTMLElement)?.classList.remove('hidden');
+            }
+            compressedPhotoBase64 = payload.foto_base64;
+            show('success');
+          } catch {
+            queueOffline(payload);
+            showError('Verzenden mislukt door een netwerkfout. Probeer het later opnieuw of bel/mail ons direct.', errId);
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = orig;
+          }
+        });
+      });
+
+      // WhatsApp direct confirm on success
+      (q('#lf-whatsapp-confirm') as HTMLElement)?.addEventListener('click', () => {
+        if (!lastSubmittedPayload) return;
+        const p = lastSubmittedPayload;
+        const lines: string[] = [];
+        lines.push(`Hallo ${company.name}, ik heb zojuist een aanvraag ingediend via de website:`);
+        lines.push('*Klantgegevens:*');
+        if (p.naam) lines.push(`Naam: ${p.naam}`);
+        if (p.telefoon) lines.push(`Telefoon: ${p.telefoon}`);
+        if (p.email) lines.push(`E-mail: ${p.email}`);
+        if (p.straat || p.postcode || p.woonplaats) lines.push(`Adres: ${[p.straat, p.postcode, p.woonplaats].filter(Boolean).join(', ')}`);
+        lines.push('*Aanvraagdetails:*');
+        if (p.service) lines.push(`Dienst: ${p.service}`);
+        if (p.flow) lines.push(`Type: ${p.flow}`);
+        if (p.vraag1_tekst) lines.push(`${p.vraag1_tekst}: ${p.vraag1_antwoord}`);
+        if (p.vraag2_tekst) lines.push(`${p.vraag2_tekst}: ${p.vraag2_antwoord}`);
+        if (p.vraag3_tekst) lines.push(`${p.vraag3_tekst}: ${p.vraag3_antwoord}`);
+        if (p.omschrijving) lines.push(`Toelichting: ${p.omschrijving}`);
+        if (p.foto_base64) lines.push('Foto bijgevoegd: Ja');
+        const url = company.whatsapp + (company.whatsapp.includes('?') ? '&' : '?') + 'text=' + encodeURIComponent(lines.join('\n'));
+        window.open(url, '_blank');
+      });
+
+      // Reset
+      (q('#lf-reset-form') as HTMLElement)?.addEventListener('click', () => {
+        state.step = '0'; state.flow = 'standaard'; state.service = ''; state.serviceSlug = '';
+        state.vraag1_tekst = ''; state.vraag1_antwoord = '';
+        state.vraag2_tekst = ''; state.vraag2_antwoord = '';
+        state.vraag3_tekst = ''; state.vraag3_antwoord = '';
+        compressedPhotoBase64 = null; selectedFileName = ''; lastSubmittedPayload = null;
+        block2Unlocked = false; block3Unlocked = false;
+        qa('input').forEach((i) => { (i as HTMLInputElement).value = ''; });
+        qa('textarea').forEach((t) => { (t as HTMLTextAreaElement).value = ''; });
+        qa('input[type="checkbox"]').forEach((c) => { (c as HTMLInputElement).checked = false; });
+        block2.classList.remove('is-open');
+        block3.classList.remove('is-open');
+        fotoPreview.classList.add('hidden');
+        fotoPreview.innerHTML = '';
+        show('0');
+      });
+
+      // Preselect service
+      const preselectedService = (scope as HTMLElement).dataset.preselected || '';
+      if (preselectedService) {
+        state.serviceSlug = preselectedService;
+        const btn = scope.querySelector(`.service-btn[data-service="${preselectedService}"]`) as HTMLElement | null;
+        if (btn) state.service = btn.dataset.serviceName || '';
+      }
+
+      show('0');
+    }
+  })();
+</script>

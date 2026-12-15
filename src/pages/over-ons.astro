@@ -1,0 +1,68 @@
+---
+import { company, specializations } from '@/lib/data';
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import '@/styles/globals.css';
+
+const title = `Over Ons | ${company.name} — Loodgietersbedrijf Heerlen`;
+const description = `Leer ${company.name} kennen: uw loodgietersbedrijf in Heerlen met vakmanschap, 24/7 spoedservice en garantie op al het werk. Ontdek ons verhaal en onze werkwijze.`;
+const keywords = `over loodgieter Heerlen, loodgietersbedrijf Heerlen, ABC Loodgieter, vakmanschap loodgieter Parkstad`;
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Over Ons', href: '/over-ons' },
+];
+---
+
+<Layout title={title} description={description} keywords={keywords} breadcrumbs={breadcrumbs}>
+  <section class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider bg-brand-tint text-brand-primary-dark">
+          <span class="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
+          Over ons
+        </span>
+        <h1 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark">Vakmanschap uit <span class="text-brand-primary">{company.city}</span></h1>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">Uw vaste loodgieter in Heerlen en heel Parkstad — persoonlijk, betrokken en altijd bereikbaar.</p>
+      </div>
+
+      <div class="max-w-4xl mx-auto px-4 pb-24 prose prose-lg">
+        <p>
+          {company.name} is een loodgietersbedrijf uit {company.city}, geworteld in de regio Parkstad. Wat begon als een eenmanszaak met een bestelwagen en een koffer vol gereedschap, groeide uit tot een compleet installatiebedrijf dat dagelijks honderden huishoudens en bedrijven in Limburg helpt — zonder het persoonlijke karakter te verliezen.
+        </p>
+        <p>
+          Onze missie is eenvoudig: <strong>degelijk loodgieterswerk waar u op kunt rekenen, zonder gedoe.</strong> Geen wachttijden van weken, geen vage beloftes en geen verrassingen op de rekening. Wat wij beloven, houden wij — en wat wij plaatsen, dat doen wij goed.
+        </p>
+
+        <h2>Onze specialisaties</h2>
+        <p>
+          Wij zijn een breed installatiebedrijf met zes kernspecialisaties: lekkages opsporen en verhelpen (met 24/7 spoedservice), verstoppingen en rioolontstopping, cv-ketelinstallatie en -onderhoud, water- en gasleidingen, sanitair- en badkamerinstallaties, en vloerverwarming met radiatoren. Elke specialisatie wordt uitgevoerd door monteurs die daar dagelijks in doorleren.
+        </p>
+        <ul>
+          {specializations.map((s) => (
+            <li><a href={`/diensten/${s.slug}`}>{s.name}</a></li>
+          ))}
+        </ul>
+
+        <h2>Waarom klanten ons kiezen</h2>
+        <p>
+          Onze klanten geven aan vooral waarde te hechten aan drie dingen: <strong>snelheid</strong> (bij spoed staan wij in {company.city} doorgaans binnen een uur aan de deur), <strong>vakmanschap</strong> (gecertificeerde eigen monteurs, geen onderaannemers) en <strong>duidelijkheid</strong> (een heldere maatwerkofferte vooraf, met garantie op materiaal en montage achteraf).
+        </p>
+
+        <h2>Geworteld in Parkstad</h2>
+        <p>
+          Wij wonen en werken hier zelf. Vanuit {company.city} bedienen wij de hele regio: Kerkrade, Brunssum, Landgraaf, Hoensbroek, Sittard, Vaals, Simpelveld, Voerendaal, Nuth, Gulpen en alle kernen daartussen. Die lokale kennis maakt het verschil — wij kennen de woningbouw, de installaties en de mensen.
+        </p>
+        <p>
+          Twijfelt u of wij uw klus kunnen doen? Bel ons gerust op {company.phone} of mail naar {company.email}. Wij denken graag met u mee.
+        </p>
+      </div>
+
+      <div class="text-center pb-24">
+        <a href="/contact" class="bg-brand-primary text-white font-bold px-8 py-4 rounded-xl inline-flex items-center gap-2 hover:bg-brand-primary-dark transition-all no-underline">
+          Neem contact op
+          <Icon name="arrowRight" class="w-4 h-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

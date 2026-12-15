@@ -1,0 +1,201 @@
+---
+import { company, locations } from '@/lib/data';
+import Icon from '@/components/Icon.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import Layout from '@/layouts/Layout.astro';
+import '@/styles/globals.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  keywords?: string;
+  ogImage?: string;
+  heading: string;
+  subheading?: string;
+  badge?: string;
+  benefits: string[];
+  backLabel?: string;
+  backHref?: string;
+  sectionLabel?: string;
+  sectionHref?: string;
+  preselectedService?: string;
+  tocItems?: { id: string; label: string }[];
+  faqs?: { question: string; answer: string }[];
+  relatedLinks?: { label: string; href: string }[];
+  crossSiloLinks?: { title: string; links: { label: string; href: string }[] };
+  latestBlog?: { title: string; href: string; category?: string };
+  mapEmbedCity?: string;
+}
+
+const {
+  title, description, keywords, ogImage, heading, subheading, badge, benefits,
+  backLabel = 'Terug', backHref = '/', sectionLabel, sectionHref, preselectedService, tocItems, faqs,
+  relatedLinks, crossSiloLinks, latestBlog, mapEmbedCity,
+} = Astro.props;
+
+const canonicalURL = company.domain + Astro.url.pathname;
+const midLabel = sectionLabel
+  ?? (backHref.includes('diensten') ? 'Diensten' : backHref.includes('locaties') ? 'Werkgebied' : 'Blog');
+const midHref = sectionHref ?? backHref;
+const breadcrumbTrail = [
+  { name: 'Home', href: '/' },
+  { name: midLabel, href: midHref },
+  { name: heading, href: canonicalURL },
+];
+---
+
+<Layout title={title} description={description} keywords={keywords} ogImage={ogImage} faqs={faqs} breadcrumbs={breadcrumbTrail}>
+  <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 12px 24px;">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+      <a href={backHref} style="color: var(--brand); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+        <Icon name="chevronLeft" class="w-3.5 h-3.5" />
+        {backLabel}
+      </a>
+      <nav aria-label="Kruimelpad" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); flex-wrap: wrap;">
+        <a href="/" style="color: var(--brand); font-weight: 600;">Home</a>
+        <span>/</span>
+        <a href={midHref} style="color: var(--brand); font-weight: 600;">{midLabel}</a>
+        <span>/</span>
+        <span style="font-weight: 600; color: var(--text-dark);">{heading}</span>
+      </nav>
+    </div>
+  </div>
+
+  <div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 88px;">
+    <div class="spl-grid">
+      <div>
+        {badge && (
+          <span style="display: inline-flex; align-items: center; gap: 8px; background: var(--brand-tint); color: var(--brand-dark); font-weight: 700; font-size: 12px; border-radius: 50px; padding: 6px 14px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: .05em;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--brand); animation: pulse 2s infinite;"></span>
+            {badge}
+          </span>
+        )}
+        <h1 style="font-weight: 800; font-size: clamp(28px, 4vw, 42px); color: var(--text-dark); line-height: 1.15; margin-bottom: 14px;">{heading}</h1>
+        {subheading && <p style="font-size: 17px; color: var(--text-muted); margin-bottom: 28px; line-height: 1.7;">{subheading}</p>}
+
+        {(tocItems && tocItems.length > 0) && (
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 20px; margin-bottom: 32px;">
+            <p style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-dark); margin-bottom: 10px;">
+              <Icon name="list" class="w-4 h-4" style="color: var(--brand);" />
+              Op deze pagina
+            </p>
+            <ul style="display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; padding: 0; margin: 0;">
+              {tocItems.map((t) => (
+                <li><a href={`#${t.id}`} style="color: var(--brand); font-size: 14px; font-weight: 600; text-decoration: none;">{t.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div id="spl-content">
+          <slot name="content" />
+        </div>
+
+        <div class="spl-mobile-form">
+          <LeadForm preselectedService={preselectedService} formId="lead-form-mobile" />
+        </div>
+
+        {faqs && faqs.length > 0 && (
+          <div style="margin-top: 48px;">
+            <h2 style="font-weight: 800; font-size: 26px; color: var(--text-dark); margin-bottom: 20px;">Veelgestelde vragen</h2>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              {faqs.map((f) => (
+                <details style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden;">
+                  <summary style="padding: 16px 20px; cursor: pointer; font-weight: 700; font-size: 15px; color: var(--text-dark);">{f.question}</summary>
+                  <div style="padding: 0 20px 16px; font-size: 15px; color: var(--text-muted); line-height: 1.7;">{f.answer}</div>
+                </details>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div style="margin-top: 48px;">
+          <h2 style="font-weight: 800; font-size: 26px; color: var(--text-dark); margin-bottom: 20px;">Waarom kiezen voor {company.name}?</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;">
+            {benefits.map((b) => (
+              <div style="display: flex; align-items: center; gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
+                <span style="width: 32px; height: 32px; background: var(--brand); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <Icon name="check" class="w-4 h-4" style="color: #ffffff;" />
+                </span>
+                <span style="font-weight: 700; font-size: 14px; color: var(--text-dark);">{b}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {mapEmbedCity && (
+          <div style="border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; margin-top: 32px;">
+            <iframe
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(mapEmbedCity + ', Nederland')}&t=&z=12&ie=UTF8&iwloc=&output=embed`}
+              width="100%" height="280" style="border: 0; display: block;" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title={`Kaart werkgebied ${mapEmbedCity}`}></iframe>
+          </div>
+        )}
+
+        {relatedLinks && relatedLinks.length > 0 && (
+          <div style="margin-top: 48px;">
+            <h3 style="font-weight: 800; font-size: 20px; color: var(--text-dark); margin-bottom: 14px;">Gerelateerde diensten</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              {relatedLinks.map((l) => (
+                <a href={l.href} style="display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 50px; padding: 9px 18px; font-size: 14px; font-weight: 600; color: var(--text-dark); text-decoration: none; transition: all .2s;">
+                  {l.label}
+                  <Icon name="arrowRight" class="w-3.5 h-3.5" style="color: var(--brand);" />
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {crossSiloLinks && (
+          <div style="margin-top: 36px;">
+            <h3 style="font-weight: 800; font-size: 20px; color: var(--text-dark); margin-bottom: 14px;">{crossSiloLinks.title}</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              {crossSiloLinks.links.map((l) => (
+                <a href={l.href} style="display: inline-flex; align-items: center; gap: 6px; background: var(--brand-tint); border: 1px solid transparent; border-radius: 50px; padding: 9px 18px; font-size: 14px; font-weight: 600; color: var(--brand-dark); text-decoration: none; transition: all .2s;">
+                  <Icon name="mapPin" class="w-3.5 h-3.5" />
+                  {l.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {latestBlog && (
+          <div style="margin-top: 36px; background: linear-gradient(135deg, var(--brand-tint), #ffffff); border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+            <div>
+              {latestBlog.category && (
+                <p style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-dark); margin-bottom: 4px;">{latestBlog.category}</p>
+              )}
+              <p style="font-weight: 700; font-size: 16px; color: var(--text-dark);">{latestBlog.title}</p>
+            </div>
+            <a href={latestBlog.href} style="display: inline-flex; align-items: center; gap: 6px; background: var(--brand); color: #fff; font-weight: 700; font-size: 14px; padding: 10px 20px; border-radius: 10px; text-decoration: none; white-space: nowrap;">
+              Lees artikel
+              <Icon name="arrowRight" class="w-4 h-4" />
+            </a>
+          </div>
+        )}
+      </div>
+
+      <div class="spl-sidebar">
+        <div class="spl-sidebar-sticky">
+          <LeadForm preselectedService={preselectedService} formId="lead-form-sidebar" />
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style is:global>
+  .spl-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 48px; align-items: stretch; }
+  .spl-sidebar { display: block; position: relative; z-index: 2; }
+  .spl-sidebar-sticky { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
+  .lead-form-card { background-color: #ffffff; }
+  @media (max-width: 900px) {
+    .spl-grid { grid-template-columns: 1fr; }
+    .spl-mobile-form { display: block; margin-top: 36px; }
+    .spl-sidebar { display: none; }
+  }
+  @media (min-width: 901px) {
+    .spl-mobile-form { display: none; }
+  }
+</style>

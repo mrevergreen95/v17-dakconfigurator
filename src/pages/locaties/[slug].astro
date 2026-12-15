@@ -1,0 +1,127 @@
+---
+import { company, services, locations } from '@/lib/data';
+import ServicePageLayout from '@/components/ServicePageLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return locations.map((loc) => ({
+    params: { slug: loc.slug },
+    props: { location: loc, latestPost: posts[0] ?? null },
+  }));
+}
+
+const { location, latestPost } = Astro.props;
+const name = location.name;
+const isHQ = location.slug === 'heerlen';
+const topServices = services.slice(0, 6);
+
+const title = `Loodgieter ${name} | ${company.name} — 24/7 spoedservice`;
+const description = `Loodgieter in ${name} voor lekkages, verstoppingen, cv-ketels en badkamers. ${company.name} is 24/7 bereikbaar en snel ter plaatse in ${name} en omstreken. Vraag vandaag uw offerte aan.`;
+const keywords = `loodgieter ${name}, ${name} loodgieter, spoed loodgieter ${name}, lekkage ${name}, cv-ketel ${name}, ontstoppen ${name}, sanitair ${name}`;
+
+const heading = isHQ ? `Uw loodgieter in ${name}` : `Loodgieter in ${name} en omstreken`;
+const subheading = `${company.name} verzorgt al het loodgieterswerk in ${name} en de rest van Parkstad. Van acute lekkage tot complete badkamerinstallatie — vakwerk van eigen monteurs, 24/7 bereikbaar.`;
+
+const tocItems = [
+  { id: 'werkzaamheden', label: `Loodgieterswerk in ${name}` },
+  { id: 'wijken', label: 'Wijken en buurten' },
+  { id: 'snelheid', label: 'Aankomsttijd' },
+  { id: 'woningtypen', label: 'Woningtypen in ' + name },
+];
+
+const arrivalTime = isHQ ? 'binnen 30 minuten' : 'binnen één uur';
+
+const faqs = [
+  {
+    question: `Hoe snel kan een loodgieter in ${name} zijn?`,
+    answer: `Bij spoed staan wij in ${name} doorgaans ${arrivalTime} ter plaatse. Onze monteurs rijden dagelijks in de regio, waardoor wij ook voor geplande klussen snel een passend moment kunnen inplannen.`,
+  },
+  {
+    question: `Wat doen jullie in ${name}?`,
+    answer: `Alles op het gebied van loodgieterswerk: lekkages opsporen en verhelpen, afvoeren en riolen ontstoppen, water- en gasleidingen aanleggen, cv-ketels installeren en onderhouden, en sanitair of complete badkamers plaatsen.`,
+  },
+  {
+    question: `Werken jullie ook in de wijken rondom ${name}?`,
+    answer: `Ja, wij bedienen de hele kernen van ${name}${location.neighborhoods ? `, waaronder ${location.neighborhoods.slice(0, 4).join(', ')}` : ''} en alle omliggende dorpen en buurtschappen.`,
+  },
+  {
+    question: `Wat kost een loodgieter in ${name}?`,
+    answer: `De kosten hangen af van de klus. Wij werken met heldere maatwerkoffertes vooraf — u weet dus altijd waar u aan toe bent. Voor spoedservice gelden gelijke, transparante tarieven.`,
+  },
+];
+
+const relatedLinks = locations
+  .filter((l) => l.slug !== location.slug)
+  .slice(0, 6)
+  .map((l) => ({ label: `Loodgieter ${l.name}`, href: `/locaties/${l.slug}` }));
+
+const crossSiloLinks = {
+  title: `Onze diensten in ${name}`,
+  links: topServices.map((s) => ({ label: s.name, href: `/diensten/${s.slug}` })),
+};
+
+const latestBlog = latestPost
+  ? { title: latestPost.data.title, href: `/blog/${latestPost.slug}`, category: latestPost.data.category }
+  : undefined;
+
+const benefits = [
+  `Snel ter plaatse in ${name}`,
+  '24/7 spoedservice, ook nachten en weekends',
+  'Eigen gecertificeerde monteurs',
+  'Heldere maatwerkofferte vooraf',
+  'Garantie op materiaal en montage',
+  'Kennis van lokale woningbouw',
+];
+---
+
+<ServicePageLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  badge={`${company.name} in ${name}`}
+  heading={heading}
+  subheading={subheading}
+  benefits={benefits}
+  backLabel="Heel werkgebied"
+  backHref="/#werkgebied"
+  sectionLabel="Werkgebied"
+  sectionHref="/#werkgebied"
+  tocItems={tocItems}
+  faqs={faqs}
+  relatedLinks={relatedLinks}
+  crossSiloLinks={crossSiloLinks}
+  latestBlog={latestBlog}
+  mapEmbedCity={name}
+>
+  <Fragment slot="content">
+    <h2 id="werkzaamheden" style="font-weight: 800; font-size: 26px; color: var(--text-dark); margin: 0 0 16px;">Loodgieterswerk in {name}</h2>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 16px;">
+      {company.name} is dé loodgieter van {name} en omstreken. Vanuit onze vestiging in {company.city} bedienen wij dagelijks de hele regio Parkstad met een compleet aanbod aan loodgieterswerk: lekkages opsporen en verhelpen, afvoeren en riolen ontstoppen, water- en gasleidingen aanleggen of vervangen, cv-ketels plaatsen en onderhouden, en sanitair tot complete badkamers installeren.
+    </p>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 24px;">
+      Onze monteurs zijn geen onderaannemers maar eigen vakmensen met certificering en jarenlange ervaring. Dat merkt u aan het resultaat: strak afgewerkt werk, A-merk materialen en een oplossing die jaren meegaat. U ontvangt vooraf altijd een heldere maatwerkofferte, zodat u precies weet waar u aan toe bent.
+    </p>
+
+    <h2 id="wijken" style="font-weight: 800; font-size: 26px; color: var(--text-dark); margin: 32px 0 16px;">Wijken en buurten in {name}</h2>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 16px;">
+      Wij werken in heel {name}{location.neighborhoods ? `, waaronder de wijken en buurten ${location.neighborhoods.join(', ')}` : ''} en de omliggende kernen. Omdat onze monteurs dagelijks in de regio rijden, kennen zij de buurt, de woningbouw en de meest voorkomende installaties als geen ander.
+    </p>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 24px;">
+      Of u nu in het centrum woont of net buiten de kern: wij plannen de werkzaamheden op een moment dat u uitkomt en komen altijd op het afgesproken tijdstip.
+    </p>
+
+    <h2 id="snelheid" style="font-weight: 800; font-size: 26px; color: var(--text-dark); margin: 32px 0 16px;">Hoe snel zijn wij ter plaatse?</h2>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 24px;">
+      Bij spoed — een lekkende leiding, een verstopt riool of een cv-ketel die uitvalt — staan wij in {name} doorgaans {arrivalTime} aan uw deur. Onze storingsdienst is 24/7 bereikbaar, ook 's avonds, 's nachts en in het weekend. Voor geplande werkzaamheden kiest u zelf een moment dat u uitkomt; wij houden die afspraak altijd.
+    </p>
+
+    <h2 id="woningtypen" style="font-weight: 800; font-size: 26px; color: var(--text-dark); margin: 32px 0 16px;">Woningtypen in {name}</h2>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 16px;">
+      {name} kent een gevarieerde woningvoorraad: van karakteristieke oude woningen met gedateerd leidingwerk tot moderne nieuwbouw met vloerverwarming en slimme thermostaten. Onze monteurs zijn bedreven in beide werelden. Voor oudere woningen verzorgen wij bijvoorbeeld complete leidingwerkvervangingen en rioleringssaneringen; voor nieuwbouw verzorgen wij de eerste installatie van leidingen, sanitair en verwarming tot in het kleinste detail.
+    </p>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 24px;">
+      Ook voor bedrijven, verenigingsgebouwen en VvE's in {name} zijn wij de vaste partner voor onderhoud, storingen en renovaties. Vraag gerust een vrijblijvende offerte aan via het formulier op deze pagina of bel ons direct op {company.phone}.
+    </p>
+  </Fragment>
+</ServicePageLayout>

@@ -1,0 +1,135 @@
+---
+import { company, services, locations, specializations, serviceCategories } from '@/lib/data';
+import ServicePageLayout from '@/components/ServicePageLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service, latestPost: posts[0] ?? null },
+  }));
+}
+
+const { service, latestPost } = Astro.props;
+const category = serviceCategories.find((c) => c.slug === service.category);
+
+const specInfo = specializations.find((s) => s.slug === service.slug);
+const city = company.city;
+const name = service.name;
+
+const title = `${name} in ${city} | ${company.name}`;
+const description = `${name} in ${city} en heel Parkstad door ${company.name}. Snel ter plaatse, vakwerk met garantie en een heldere maatwerkofferte. Bel 24/7 of vraag direct een offerte aan.`;
+const keywords = `${name}, ${name} ${city}, loodgieter ${city}, ${name} Parkstad, specialist ${name.toLowerCase()}, ${category?.name.toLowerCase() ?? 'loodgieterswerk'} ${city}`;
+
+const heading = `${name} in ${city} en omstreken`;
+const subheading = `Wij verzorgen ${name.toLowerCase()} in ${city}, Kerkrade, Brunssum, Landgraaf en de rest van Parkstad. Gecertificeerde vakmensen, scherpe planning en altijd een duidelijke offerte vooraf.`;
+
+const tocItems = [
+  { id: 'aanpak', label: 'Onze aanpak' },
+  { id: 'werkzaamheden', label: 'Wat wij voor u doen' },
+  { id: 'tarieven', label: 'Offerte & planning' },
+  { id: 'spoed', label: 'Spoedservice 24/7' },
+];
+
+const faqs = [
+  {
+    question: `Wat kost ${name.toLowerCase()} in ${city}?`,
+    answer: `De kosten zijn afhankelijk van de aard en omvang van de klus. Wij werken altijd met een heldere maatwerkofferte vooraf, zodat u nooit voor verrassingen komt te staan. Neem contact op voor een vrijblijvende prijsindicatie.`,
+  },
+  {
+    question: 'Hoe snel kunnen jullie ter plaatse komen?',
+    answer: `In ${city} en de directe omgeving zijn wij bij spoed doorgaans binnen een uur ter plaatse. Voor geplande werkzaamheden plannen wij een moment dat u het beste uitkomt, ook buiten kantooruren.`,
+  },
+  {
+    question: 'Werken jullie ook buiten ' + city + '?',
+    answer: `Ja, wij werken in heel Parkstad en omstreken: onder andere in Kerkrade, Brunssum, Landgraaf, Hoensbroek, Sittard, Vaals, Simpelveld, Voerendaal, Nuth en Gulpen.`,
+  },
+  {
+    question: 'Zit er garantie op het werk?',
+    answer: 'Absoluut. Al het werk wordt uitgevoerd door eigen gecertificeerde vakmensen en valt onder onze garantie op zowel materiaal als montage. Wij leggen de voorwaarden altijd vooraf schriftelijk vast.',
+  },
+  {
+    question: 'Kan ik ook buiten kantooruren terecht?',
+    answer: `Ja. ${company.name} is 24/7 bereikbaar voor spoedservice — ook 's avonds, 's nachts en in het weekend. Bij acute problemen belt u ons beste nummer: ${company.phone}.`,
+  },
+];
+
+const relatedLinks = services
+  .filter((s) => s.slug !== service.slug && s.category === service.category)
+  .slice(0, 4)
+  .map((s) => ({ label: s.name, href: `/diensten/${s.slug}` }));
+
+const crossSiloLinks = {
+  title: `Ook actief in de regio`,
+  links: locations.slice(0, 5).map((l) => ({ label: `${name.split(' ').slice(0, 2).join(' ')} in ${l.name}`, href: `/locaties/${l.slug}` })),
+};
+
+const latestBlog = latestPost
+  ? { title: latestPost.data.title, href: `/blog/${latestPost.slug}`, category: latestPost.data.category }
+  : undefined;
+
+const benefits = [
+  'Gecertificeerde eigen vakmensen',
+  '24/7 bereikbaar voor spoed',
+  'Duidelijke maatwerkofferte vooraf',
+  'Garantie op materiaal en montage',
+  'Snel ter plaatse in heel Parkstad',
+  'Netjes en stofvrij werken',
+];
+---
+
+<ServicePageLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  badge={category?.name ?? 'Loodgieterswerk'}
+  heading={heading}
+  subheading={subheading}
+  benefits={benefits}
+  backLabel="Alle diensten"
+  backHref="/#alle-diensten"
+  sectionLabel="Diensten"
+  sectionHref="/#alle-diensten"
+  preselectedService={service.slug}
+  tocItems={tocItems}
+  faqs={faqs}
+  relatedLinks={relatedLinks}
+  crossSiloLinks={crossSiloLinks}
+  latestBlog={latestBlog}
+>
+  <Fragment slot="content">
+    <h2 id="aanpak" style="font-weight: 800; font-size: 26px; color: var(--text-dark); margin: 0 0 16px;">Onze aanpak</h2>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 16px;">
+      Bij {company.name} begint elke opdracht met een zorgvuldige analyse van uw situatie. Onze monteurs in {city} nemen de tijd om het probleem of de wens volledig in kaart te brengen, zodat er geen verrassingen ontstaan tijdens de uitvoering. U krijgt vooraf een duidelijke uitleg van de werkwijze, de planning en de kosten.
+    </p>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 24px;">
+      {specInfo?.desc ?? `Wij werken uitsluitend met eigen, gecertificeerde vakmensen die dagelijks ${name.toLowerCase()} verzorgen in ${city} en heel Parkstad.`} Dat betekent: strak werk, nette afwerking en materialen van A-merken met volledige garantie.
+    </p>
+
+    <h2 id="werkzaamheden" style="font-weight: 800; font-size: 26px; color: var(--text-dark); margin: 32px 0 16px;">Wat wij voor u doen</h2>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 14px;">
+      Onze dienst {name.toLowerCase()} omvat onder andere:
+    </p>
+    <ul style="font-size: 16px; color: var(--text-muted); line-height: 1.9; padding-left: 22px; margin-bottom: 24px; list-style: disc;">
+      <li>Vrijblijvende inspectie en advies aan huis</li>
+      <li>Professionele uitvoering met A-merk materialen</li>
+      <li>Nette afwerking en volledige oplevering met u samen</li>
+      <li>Garantie op zowel materiaal als montage</li>
+      <li>Optioneel onderhoud voor langdurige prestaties</li>
+    </ul>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 24px;">
+      Heeft u een specifieke wens of een complexe situatie? Wij denken graag mee en bieden maatwerkoplossingen die passen bij uw woning, budget en planning.
+    </p>
+
+    <h2 id="tarieven" style="font-weight: 800; font-size: 26px; color: var(--text-dark); margin: 32px 0 16px;">Offerte & planning</h2>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 24px;">
+      U ontvangt van ons altijd eerst een heldere maatwerkofferte. Daarin staat precies wat wij doen, welke materialen wij gebruiken en wat de klus kost. Pas nadat u akkoord gaat, plannen wij de werkzaamheden in — op het moment dat u het beste uitkomt, inclusief avonduren indien gewenst. Vraag eenvoudig uw offerte aan via het formulier op deze pagina of bel ons direct.
+    </p>
+
+    <h2 id="spoed" style="font-weight: 800; font-size: 26px; color: var(--text-dark); margin: 32px 0 16px;">Spoedservice 24/7</h2>
+    <p style="font-size: 16px; color: var(--text-muted); line-height: 1.8; margin-bottom: 24px;">
+      Acuut probleem? {company.name} is dag en nacht bereikbaar voor spoedservice in {city} en omstreken. Bij lekkages, verstoppingen of uitgevallen verwarming staan wij ook 's nachts en in weekenden voor u klaar — doorgaans binnen een uur ter plaatse. Bel {company.phone} en wij komen direct in actie.
+    </p>
+  </Fragment>
+</ServicePageLayout>

@@ -1,0 +1,73 @@
+---
+import { company } from '@/lib/data';
+import Layout from '@/layouts/Layout.astro';
+import '@/styles/globals.css';
+
+const title = `Privacyverklaring | ${company.name}`;
+const description = `Privacyverklaring van ${company.name}: hoe wij uw persoonsgegevens verzamelen, gebruiken en beschermen. Volledig conform de AVG/GDPR.`;
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Privacy', href: '/privacy' },
+];
+---
+
+<Layout title={title} description={description} breadcrumbs={breadcrumbs}>
+  <div class="max-w-3xl mx-auto px-4 py-20 prose prose-lg">
+    <h1>Privacyverklaring</h1>
+    <p><em>Laatst bijgewerkt: {new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}</em></p>
+
+    <h2>1. Algemeen</h2>
+    <p>
+      {company.name}, gevestigd te {company.address}, {company.postalCode} {company.city} (hierna: "{company.name}"), hecht grote waarde aan de bescherming van uw persoonsgegevens. In deze privacyverklaring leggen wij uit welke gegevens wij verzamelen, waarom wij dat doen en welke rechten u heeft. Wij handelen hierbij volledig in overeenstemming met de Algemene Verordening Gegevensbescherming (AVG).
+    </p>
+
+    <h2>2. Welke gegevens wij verzamelen</h2>
+    <p>Wij verwerken de volgende categorieën gegevens:</p>
+    <ul>
+      <li><strong>Contactgegevens</strong> die u zelf aan ons doorgeeft via de website, telefonisch of per e-mail: voornaam, achternaam, telefoonnummer, e-mailadres, adres en postcode.</li>
+      <li><strong>Aanvraaggegevens</strong>: de door u gekozen dienst, uw antwoorden op de aanvraagvragen, uw omschrijving van de situatie en eventueel geüploade foto's.</li>
+      <li><strong>WhatsApp-contactgegevens</strong>: naam en telefoonnummer wanneer u via WhatsApp contact met ons opneemt.</li>
+      <li><strong>Technische gegevens</strong>: uw IP-adres en browsergegevens worden door onze websiteprovider verwerkt ten behoeve van beveiliging en functionaliteit.</li>
+    </ul>
+
+    <h2>3. Waarvoor wij gegevens gebruiken</h2>
+    <p>Wij gebruiken uw gegevens uitsluitend voor:</p>
+    <ul>
+      <li>Het behandelen en opvolgen van uw aanvraag of contactverzoek;</li>
+      <li>Het maken en toesturen van offertes;</li>
+      <li>Het inplannen en uitvoeren van werkzaamheden;</li>
+      <li>Het kunnen bereiken van u over uw lopende opdracht;</li>
+      <li>Onze administratie en boekhouding, indien wettelijk vereist.</li>
+    </ul>
+    <p>Wij verkopen uw gegevens nooit aan derden en gebruiken deze niet voor ongevraagde marketing.</p>
+
+    <h2>4. Bewaartermijn</h2>
+    <p>
+      Wij bewaren uw gegevens niet langer dan noodzakelijk. Aanvraag- en offertedossiers bewaren wij tot maximaal 12 maanden na uw laatste contactmoment, tenzij er een opdracht uitvoortvloeit; dan bewaren wij de gegevens gedurende de wettelijk vereiste bewaartermijn (onder meer 7 jaar voor fiscale administratie).
+    </p>
+
+    <h2>5. Uw rechten</h2>
+    <p>U heeft het recht om:</p>
+    <ul>
+      <li>Inzage te krijgen in de gegevens die wij van u verwerken;</li>
+      <li>Correctie of verwijdering van uw gegevens te verzoeken;</li>
+      <li>Bezwaar te maken tegen de verwerking;</li>
+      <li>Beperking van de verwerking te verzoeken;</li>
+      <li>Uw gegevens in een gangbaar formaat te ontvangen (dataportabiliteit).</li>
+    </ul>
+    <p>Om van deze rechten gebruik te maken, mailt u naar {company.email}. Wij reageren binnen 4 weken. Bent u niet tevreden over onze reactie, dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+
+    <h2>6. Beveiliging</h2>
+    <p>
+      Wij treffen passende technische en organisatorische maatregelen om uw gegevens te beveiligen tegen verlies of onrechtmatige verwerking. Toegang tot uw gegevens is beperkt tot medewerkers die deze voor hun werk nodig hebben. Aan onze verwerkers (waaronder onze leveranciers voor e-mail en leadnotificaties) leggen wij verwerkersovereenkomsten op.
+    </p>
+
+    <h2>7. Contactgegevens</h2>
+    <p>
+      Vragen over deze privacyverklaring? Neem contact op:<br />
+      {company.name} — {company.address}, {company.postalCode} {company.city}<br />
+      Telefoon: {company.phone}<br />
+      E-mail: {company.email}
+    </p>
+  </div>
+</Layout>

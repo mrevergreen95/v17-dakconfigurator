@@ -1,0 +1,177 @@
+---
+import { company, locations } from '@/lib/data';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import ChatWidget from '@/components/ChatWidget.astro';
+import WhatsAppModal from '@/components/WhatsAppModal.astro';
+import Icon from '@/components/Icon.astro';
+import '@/styles/globals.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  keywords?: string;
+  ogImage?: string;
+  preloadImage?: string;
+  faqs?: { question: string; answer: string }[];
+  breadcrumbs?: { name: string; href: string }[];
+}
+
+const {
+  title,
+  description = 'ABC Loodgieter in Heerlen: 24/7 spoedservice voor lekkages, verstoppingen, cv-ketels en badkamers in heel Parkstad. Vakwerk met garantie.',
+  keywords = company.defaultKeywords,
+  ogImage = '/og-image.webp',
+  preloadImage,
+  faqs,
+  breadcrumbs,
+} = Astro.props;
+
+const canonicalURL = company.domain + Astro.url.pathname;
+const fullOgImage = company.domain + ogImage;
+
+const dayMap: Record<string, string> = {
+  Maandag: 'Monday',
+  Dinsdag: 'Tuesday',
+  Woensdag: 'Wednesday',
+  Donderdag: 'Thursday',
+  Vrijdag: 'Friday',
+  Zaterdag: 'Saturday',
+  Zondag: 'Sunday',
+};
+
+const schemaGraph: Record<string, unknown>[] = [
+  {
+    '@type': 'LocalBusiness',
+    '@id': company.domain,
+    name: company.name,
+    image: fullOgImage,
+    url: company.domain,
+    telephone: '+31612342596',
+    email: company.email,
+    priceRange: '$$',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: company.address,
+      postalCode: company.postalCode,
+      addressLocality: company.city,
+      addressRegion: company.region,
+      addressCountry: 'NL',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng },
+    areaServed: locations.map((l) => l.name),
+    openingHoursSpecification: company.openingHours
+      .filter((h) => h.hours !== 'Gesloten')
+      .map((h) => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: dayMap[h.day] || h.day,
+        opens: '00:00',
+        closes: '23:59',
+      })),
+    sameAs: company.reviewUrl ? [company.reviewUrl] : [],
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  schemaGraph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      item: b.href.startsWith('http') ? b.href : company.domain + b.href,
+    })),
+  });
+}
+
+if (faqs && faqs.length > 0) {
+  schemaGraph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  });
+}
+---
+
+<!doctype html>
+<html lang="nl" data-skin={company.skin}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schemaGraph })} />
+  </head>
+  <body>
+    <Header />
+    <slot />
+    <Footer />
+
+    {/* Mobile bottom CTA bar — global, reveals on scroll past hero */}
+    <div id="mobile-cta-bar" class="md:hidden fixed bottom-3.5 left-3.5 right-3.5 z-[9998] rounded-2xl bg-brand-dark/95 backdrop-blur-md border border-white/15 shadow-2xl p-2.5 transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="bg-white/12 hover:bg-white/20 text-white font-bold text-xs sm:text-sm py-3 px-3 rounded-xl flex items-center justify-center gap-2 border border-white/10 transition-colors">
+          <Icon name="phone" class="w-4 h-4" />
+          Bel Direct
+        </button>
+        <button type="button" data-mobile-scroll-form class="bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-xs sm:text-sm py-3 px-3 rounded-xl shadow-md flex items-center justify-center gap-1.5 transition-colors">
+          <Icon name="clipboard" class="w-4 h-4" />
+          Offerte Aanvragen
+        </button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        const bar = document.getElementById('mobile-cta-bar');
+        if (!bar) return;
+        const threshold = window.location.pathname === '/' ? 520 : 150;
+        const update = () => {
+          const past = window.scrollY > threshold;
+          bar.classList.toggle('translate-y-28', !past);
+          bar.classList.toggle('opacity-0', !past);
+          bar.classList.toggle('pointer-events-none', !past);
+          bar.classList.toggle('translate-y-0', past);
+          bar.classList.toggle('opacity-100', past);
+          bar.classList.toggle('pointer-events-auto', past);
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+        bar.querySelector('[data-mobile-scroll-form]')?.addEventListener('click', () => {
+          const visible = Array.from(document.querySelectorAll<HTMLElement>('[data-leadform]'))
+            .find((f) => f.offsetParent !== null);
+          if (visible) visible.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          else window.location.href = '/#lead-form';
+        });
+      })();
+    </script>
+
+    <ChatWidget />
+    <WhatsAppModal />
+  </body>
+</html>

@@ -1,0 +1,95 @@
+---
+import { company, services, serviceCategories, locations } from '@/lib/data';
+import Icon from '@/components/Icon.astro';
+import '@/styles/globals.css';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-brand-dark text-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style="padding: 52px 24px 0;">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-3">
+        <span class="bg-white rounded-xl inline-block" style="padding: 8px 12px;">
+          <span class="font-extrabold text-brand-dark text-lg whitespace-nowrap">ABC <span class="text-brand-primary">Loodgieter</span></span>
+        </span>
+        <p class="text-sm text-gray-400 leading-relaxed mt-4">
+          Uw loodgieter in {company.city} en heel Parkstad. 24/7 spoedservice voor lekkages, verstoppingen, cv-onderhoud en complete badkamerinstallaties. Vakwerk met garantie.
+        </p>
+        <div class="mt-5 space-y-2.5 text-sm">
+          <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="flex items-center gap-2.5 text-gray-300 hover:text-white transition-colors font-semibold">
+            <Icon name="phone" class="w-4 h-4 text-brand-primary" />
+            {company.phone}
+          </button>
+          <a href={`mailto:${company.email}`} class="flex items-center gap-2.5 text-gray-300 hover:text-white transition-colors">
+            <Icon name="mail" class="w-4 h-4 text-brand-primary" />
+            {company.email}
+          </a>
+          <p class="flex items-start gap-2.5 text-gray-300">
+            <Icon name="mapPin" class="w-4 h-4 text-brand-primary mt-0.5 shrink-0" />
+            <span>{company.address}<br />{company.postalCode} {company.city}</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4">
+        <h3 class="font-extrabold text-sm uppercase tracking-wider mb-2 text-white">Diensten</h3>
+        {serviceCategories.map((cat) => (
+          <details class="group border-b border-white/10 py-2">
+            <summary class="flex items-center justify-between gap-2 cursor-pointer list-none font-semibold text-sm text-gray-300 hover:text-white transition-colors select-none">
+              <span class="flex items-center gap-2 min-w-0">
+                <Icon name={cat.icon} class="w-4 h-4 text-brand-primary shrink-0" />
+                <span class="truncate">{cat.name}</span>
+                <span class="text-[10px] font-bold text-brand-primary bg-brand-primary/15 rounded-full px-1.5 py-0.5">{services.filter((s) => s.category === cat.slug).length}</span>
+              </span>
+              <Icon name="chevronDown" class="w-4 h-4 text-gray-500 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <ul class="mt-2 space-y-1.5 pb-1">
+              {services.filter((s) => s.category === cat.slug).map((s) => (
+                <li><a href={`/diensten/${s.slug}`} class="text-sm text-gray-400 hover:text-brand-primary transition-colors">{s.name}</a></li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </div>
+
+      <div class="lg:col-span-3">
+        <h3 class="font-extrabold text-sm uppercase tracking-wider mb-4 text-white">Werkgebied</h3>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+          {locations.map((l) => (
+            <a href={`/locaties/${l.slug}`} class="text-sm text-gray-400 hover:text-brand-primary transition-colors">{l.name}</a>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h3 class="font-extrabold text-sm uppercase tracking-wider mb-3 text-white">Bereikbaarheid</h3>
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3.5 mb-4">
+          <p class="flex items-center gap-2 text-sm font-bold text-white">
+            <Icon name="clock" class="w-4 h-4 text-brand-primary" />
+            24/7 bereikbaar
+          </p>
+          <p class="text-xs text-gray-400 mt-1 leading-snug">Ook 's nachts, weekends en feestdagen — spoed doorgaans binnen een uur ter plaatse.</p>
+        </div>
+        <h3 class="font-extrabold text-sm uppercase tracking-wider mb-3 text-white">Pagina's</h3>
+        <ul class="space-y-2">
+          <li><a href="/over-ons" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Over Ons</a></li>
+          <li><a href="/contact" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Contact</a></li>
+          <li><a href="/blog" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Blog</a></li>
+          <li><a href="/review" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Review</a></li>
+          <li><a href="/privacy" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Privacybeleid</a></li>
+          <li><a href="/algemene-voorwaarden" class="text-sm text-gray-400 hover:text-brand-primary transition-colors">Algemene Voorwaarden</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3" style="border-top: 1px solid rgba(255,255,255,0.08); margin-top: 36px; padding: 22px 0;">
+      <p class="text-sm text-gray-500">© {year} {company.name}. Alle rechten voorbehouden.</p>
+      <div class="flex items-center gap-5">
+        <a href="/privacy" class="text-sm text-gray-500 hover:text-brand-primary transition-colors">Privacy</a>
+        <a href="/algemene-voorwaarden" class="text-sm text-gray-500 hover:text-brand-primary transition-colors">Voorwaarden</a>
+        <a href="/review" class="text-sm text-gray-500 hover:text-brand-primary transition-colors">Review</a>
+      </div>
+    </div>
+  </div>
+</footer>

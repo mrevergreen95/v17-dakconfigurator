@@ -1,0 +1,122 @@
+---
+import { company } from '@/lib/data';
+import '@/styles/globals.css';
+---
+
+<div id="wa-modal" class="fixed inset-0 hidden items-center justify-center p-4" style="z-index: 10000; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 relative">
+    <button type="button" id="wa-modal-close" class="absolute top-3 right-3 p-1.5 text-gray-400 hover:text-gray-700 transition-colors" aria-label="Sluiten">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <h3 class="font-extrabold text-lg text-text-dark pr-6">💬 Direct WhatsApp contact met de specialist</h3>
+    <p class="text-sm text-gray-500 mt-1 mb-5">Vul uw naam en 06-nummer in, dan opent WhatsApp direct.</p>
+    <form id="wa-modal-form">
+      <div class="lf-field">
+        <input placeholder=" " class="lf-input" type="text" id="wa-naam" name="wa_naam" autocomplete="name" required autofocus />
+        <label class="lf-label" for="wa-naam">Naam</label>
+      </div>
+      <div class="lf-field mt-2.5">
+        <input placeholder=" " class="lf-input" type="tel" id="wa-telefoon" name="wa_telefoon" autocomplete="tel" required />
+        <label class="lf-label" for="wa-telefoon">Telefoonnummer</label>
+      </div>
+      <p id="wa-modal-error" class="hidden mt-2.5 text-xs font-semibold text-red-600"></p>
+      <button type="submit" class="mt-4 w-full bg-[#25D366] hover:bg-[#1fb857] text-white font-bold py-3.5 rounded-xl shadow-md transition-all">Start WhatsApp Gesprek 🚀</button>
+    </form>
+  </div>
+</div>
+
+<script define:vars={{ company }}>
+  (function () {
+    const modal = document.getElementById('wa-modal');
+    const form = document.getElementById('wa-modal-form');
+    const closeBtn = document.getElementById('wa-modal-close');
+    const errorEl = document.getElementById('wa-modal-error');
+    const naamEl = document.getElementById('wa-naam');
+    const telEl = document.getElementById('wa-telefoon');
+    let targetUrl = '';
+    let isOpen = false;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('wa_contact') || 'null');
+      if (saved) {
+        if (naamEl && !naamEl.value) naamEl.value = saved.naam || '';
+        if (telEl && !telEl.value) telEl.value = saved.telefoon || '';
+      }
+    } catch (e) {}
+
+    function openModal(url) {
+      targetUrl = url;
+      isOpen = true;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (naamEl) naamEl.focus();
+    }
+    function closeModal() {
+      isOpen = false;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (errorEl) errorEl.classList.add('hidden');
+    }
+
+    document.addEventListener('click', function (e) {
+      const el = e.target.closest ? e.target.closest('a[href*="wa.me"]:not([data-wa-direct="true"]), .btn-whatsapp:not([data-wa-direct="true"])') : null;
+      if (!el) return;
+      e.preventDefault();
+      var href = el.getAttribute('href') || '';
+      var url = href.indexOf('wa.me') !== -1 ? href : company.whatsapp;
+      openModal(url);
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen) closeModal(); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var naam = naamEl ? naamEl.value.trim() : '';
+      var tel = telEl ? telEl.value.trim() : '';
+      var digits = tel.replace(/\D/g, '');
+      if (naam.length < 2) {
+        errorEl.textContent = 'Vul uw naam in.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      if (digits.length < 10) {
+        errorEl.textContent = 'Vul een geldig Nederlands telefoonnummer in.';
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      errorEl.classList.add('hidden');
+
+      try { localStorage.setItem('wa_contact', JSON.stringify({ naam: naam, telefoon: tel })); } catch (err) {}
+
+      var waPayload = {
+        lead_id: 'wa_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
+        submitted_at: new Date().toISOString(),
+        lead_type: 'whatsapp',
+        client_id: company.clientId,
+        bedrijfsnaam: company.name,
+        ontvanger_email: company.leadEmail,
+        telegram_chat_id: company.telegramChatId || '',
+        portal_url: company.portalUrl || ('https://' + company.clientId + '.leadswebdashagency.nl/api/leads'),
+        source_url: window.location.href,
+        naam: naam,
+        telefoon: tel,
+        telefoonnummer: tel,
+        omschrijving: 'WhatsApp contact geopend vanaf pagina: ' + window.location.pathname,
+        fax_number: ''
+      };
+      fetch(company.webhook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(waPayload)
+      }).catch(function () {});
+
+      var url = targetUrl || company.whatsapp;
+      window.open(url, '_blank');
+      closeModal();
+    });
+  })();
+</script>

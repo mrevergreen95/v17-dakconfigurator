@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import { company, services } from '@/lib/data';
+import Layout from '@/layouts/Layout.astro';
+import Icon from '@/components/Icon.astro';
+import '@/styles/globals.css';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await post.render();
+const tocHeadings = headings.filter((h) => h.depth === 2);
+
+const heroImage = post.data.heroImage ?? `/blog-${post.slug}-hero.webp`;
+const title = `${post.data.title} | ${company.name}`;
+const description = post.data.description;
+const keywords = `${post.data.title.toLowerCase()}, ${post.data.category.toLowerCase()}, loodgieter Heerlen, loodgietersadvies Parkstad`;
+const fmt = (d: Date) => d.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Blog', href: '/blog' },
+  { name: post.data.title, href: `/blog/${post.slug}` },
+];
+
+const relatedServices = services.slice(0, 3);
+---
+
+<Layout title={title} description={description} keywords={keywords} ogImage={heroImage} breadcrumbs={breadcrumbs}>
+  <div style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 12px 24px;">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+      <a href="/blog" style="color: var(--brand); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+        <Icon name="chevronLeft" class="w-3.5 h-3.5" />
+        Alle artikelen
+      </a>
+      <nav aria-label="Kruimelpad" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); flex-wrap: wrap;">
+        <a href="/" style="color: var(--brand); font-weight: 600;">Home</a>
+        <span>/</span>
+        <a href="/blog" style="color: var(--brand); font-weight: 600;">Blog</a>
+        <span>/</span>
+        <span style="font-weight: 600; color: var(--text-dark);">{post.data.title}</span>
+      </nav>
+    </div>
+  </div>
+
+  <article class="py-14 lg:py-16">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="rounded-2xl aspect-video max-h-[420px] w-full object-cover shadow-md overflow-hidden bg-gray-100 mb-10">
+        <img src={heroImage} alt={post.data.title} width="1200" height="675" fetchpriority="high" decoding="async" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='/hero-bg.webp';" />
+      </div>
+
+      <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-4 bg-brand-tint text-brand-primary-dark">{post.data.category}</span>
+      <h1 class="font-extrabold text-3xl lg:text-4xl mb-4 text-text-dark leading-tight">{post.data.title}</h1>
+      <p class="text-sm text-gray-400 mb-10">
+        Gepubliceerd op <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time> door {company.name}
+      </p>
+
+      {tocHeadings.length > 0 && (
+        <div class="bg-[#f8fafc] border border-gray-200 rounded-2xl p-5 mb-10">
+          <p class="flex items-center gap-2 font-extrabold text-xs uppercase tracking-wider text-text-dark mb-3">
+            <Icon name="list" class="w-4 h-4 text-brand-primary" />
+            Inhoudsopgave
+          </p>
+          <ul class="space-y-2">
+            {tocHeadings.map((h) => (
+              <li>
+                <a href={`#${h.slug}`} class="text-sm font-semibold text-brand-primary hover:underline">{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div class="prose prose-lg max-w-none">
+        <Content />
+      </div>
+
+      <div class="mt-14 rounded-2xl bg-brand-tint/60 border border-brand-primary/20 p-7">
+        <p class="font-extrabold text-lg text-text-dark mb-2">Hulp nodig van een vakman?</p>
+        <p class="text-sm text-gray-600 mb-5">Onze monteurs in {company.city} en heel Parkstad helpen u direct verder — 24/7 bereikbaar voor spoed.</p>
+        <div class="flex flex-wrap gap-3">
+          {relatedServices.map((s) => (
+            <a href={`/diensten/${s.slug}`} class="inline-flex items-center gap-2 bg-white border border-brand-primary/30 rounded-full px-4 py-2 text-sm font-bold text-brand-primary hover:bg-brand-primary hover:text-white transition-all no-underline">
+              {s.name}
+              <Icon name="arrowRight" class="w-3.5 h-3.5" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-10">
+        <a href="/blog" class="inline-flex items-center gap-2 font-bold text-brand-primary hover:underline">
+          <Icon name="chevronLeft" class="w-4 h-4" />
+          Alle artikelen
+        </a>
+      </div>
+    </div>
+  </article>
+</Layout>

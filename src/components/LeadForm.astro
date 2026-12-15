@@ -9,29 +9,29 @@ interface Props {
 
 const { preselectedService = '', formId = 'lead-form' } = Astro.props;
 
-const vraag1: Record<string, { tekst: string; opties: { label: string; icon: string }[] }> = {
-  default: {
-    tekst: 'Wat is de situatie?',
-    opties: [
-      { label: 'Acuut probleem / schade', icon: 'alert' },
-      { label: 'Probleem dat verergert', icon: 'clock' },
-      { label: 'Renovatie of verbouwing', icon: 'home' },
-      { label: 'Oriënterend advies', icon: 'clipboard' },
-    ],
-  },
-};
+const ralBuiten = [
+  { name: 'Antraciet RAL 7016', hex: '#383E42' },
+  { name: 'Zwart RAL 9005', hex: '#1B1D1F' },
+  { name: 'Wit RAL 9010', hex: '#F1ECE1' },
+  { name: 'Crème RAL 9001', hex: '#E9E0C9' },
+  { name: 'Groen RAL 6009', hex: '#27352A' },
+];
 
-const vraag2: Record<string, { tekst: string; opties: { label: string; icon: string }[] }> = {
-  default: {
-    tekst: 'Om wat voor woning gaat het?',
-    opties: [
-      { label: 'Eigen huis', icon: 'home' },
-      { label: 'Huurwoning', icon: 'user' },
-      { label: 'Bedrijf / commerciël', icon: 'construction' },
-      { label: 'Verenigingsgebouw / VvE', icon: 'list' },
-    ],
-  },
-};
+const ralKozijn = [
+  { name: 'Wit RAL 9010', hex: '#F1ECE1' },
+  { name: 'Antraciet RAL 7016', hex: '#383E42' },
+  { name: 'Zwart RAL 9005', hex: '#1B1D1F' },
+  { name: 'Crème RAL 9001', hex: '#E9E0C9' },
+];
+
+const dkMaterialen = ['Keralit', 'Trespa', 'Hout'];
+const dkExtras = ['Elektrisch rolluik', 'Inzethorren', 'Ventilatieroosters', 'Ledspots', 'Triple HR+++ glas'];
+const dakExtraOpties = ['Lood- & zinkwerk', 'Dakgoten vernieuwen', 'Lichtkoepel / Dakraam', 'Schoorsteen renovatie', 'Oude daklaag afvoeren'];
+const dakTypes = [
+  { name: 'Plat dak (EPDM / Bitumen)', sub: 'Strak vernieuwd met EPDM of bitumen' },
+  { name: 'Schuin pannendak', sub: 'Nieuwe pannen, onderbouw en nokvorsten' },
+  { name: 'Aanbouw / Schuur', sub: 'Kleine schuine daken en aanbouwen' },
+];
 ---
 
 <div class="lead-form-card relative z-10 bg-white rounded-2xl shadow-[0_18px_45px_rgba(15,23,42,0.14)] border border-slate-300 overflow-hidden" id={formId} data-leadform data-preselected={preselectedService}>
@@ -45,163 +45,249 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         <Icon name="chevronLeft" class="w-3.5 h-3.5" />
         Terug
       </button>
-      <span class="text-xs text-gray-500 font-semibold" id="lf-step-label">Stap 1 van 6</span>
+      <span class="text-xs text-gray-500 font-semibold" id="lf-step-label">Start</span>
       <span class="text-xs font-bold text-brand-primary" id="lf-progress-pct">8%</span>
     </div>
 
+    <div data-visual-stage class="hidden relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900 mb-4 shadow-inner">
+      <img data-stage-base src="" alt="" width="800" height="440" class="hidden absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
+      <div data-stage-view class="relative"></div>
+    </div>
+
     <div id="lf-views">
-      {/* Stap 0 */}
+      {/* Stap 0 — Configurator hub */}
       <div data-step="0">
-        <h3 class="font-extrabold text-lg text-text-dark">Hoe kunnen wij u helpen?</h3>
-        <p class="text-sm text-gray-500 mb-4">Kies een optie om verder te gaan.</p>
-        <div class="space-y-2.5">
-          <button type="button" onclick={`window.location.href='${company.phoneLink}'`} class="w-full flex items-center gap-4 p-4 border-2 border-red-500 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-red-500/20 transition-all text-left group hover:bg-red-50">
-            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-red-100 text-red-600 group-hover:bg-red-200 transition-colors"><Icon name="phone" class="w-5 h-5" /></span>
-            <span class="flex-1 min-w-0">
-              <span class="block font-extrabold text-sm text-red-700">24/7 spoed? Bel direct</span>
-              <span class="block text-red-600/80 text-xs">Bij lekkage, gaslucht of acute storing</span>
+        <h3 class="font-extrabold text-lg text-text-dark">Stel uw dakproject samen</h3>
+        <p class="text-sm text-gray-500 mb-4">Kies een onderdeel voor een direct live voorbeeld op maat.</p>
+
+        <div class="grid grid-cols-2 gap-3 mb-3">
+          <button type="button" data-start-flow="dakkapel" class="flex flex-col justify-between p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
+            <span class="w-full h-20 rounded-lg bg-slate-800 mb-2.5 overflow-hidden relative flex items-end justify-center p-2">
+              <svg viewBox="0 0 120 60" class="w-full h-full block" aria-hidden="true">
+                <rect width="120" height="60" fill="#2b3137"></rect>
+                <g stroke="#1f2429" stroke-width="1">
+                  <line x1="0" y1="14" x2="120" y2="14"></line>
+                  <line x1="0" y1="26" x2="120" y2="26"></line>
+                  <line x1="0" y1="38" x2="120" y2="38"></line>
+                  <line x1="0" y1="50" x2="120" y2="50"></line>
+                </g>
+                <rect x="30" y="11" width="60" height="5" rx="1" fill="#22272c"></rect>
+                <rect x="35" y="16" width="50" height="33" fill="#383E42"></rect>
+                <rect x="40" y="22" width="12.6" height="20" fill="#a9c8e0"></rect>
+                <rect x="53.6" y="22" width="12.6" height="20" fill="#a9c8e0"></rect>
+                <rect x="67.2" y="22" width="12.6" height="20" fill="#a9c8e0"></rect>
+                <rect x="30" y="47" width="60" height="4" fill="#8f979f"></rect>
+              </svg>
+              <span class="absolute top-1.5 right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-primary text-white">Live 3D</span>
             </span>
-            <Icon name="arrowRight" class="w-4 h-4 text-red-400 group-hover:translate-x-0.5 transition-all" />
+            <span class="font-extrabold text-xs sm:text-sm text-text-dark block">Dakkapel samenstellen</span>
+            <span class="flex items-center gap-1.5 mt-1.5 flex-wrap">
+              <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#383E42"></span>
+              <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#1B1D1F"></span>
+              <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#F1ECE1"></span>
+              <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#E9E0C9"></span>
+              <span class="text-[10px] text-gray-500 font-semibold ml-0.5">Maten & kleuren</span>
+            </span>
           </button>
 
-          <button type="button" data-goto="intake_start" class="w-full flex items-center gap-4 p-4 border-2 border-gray-200 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-brand-primary/20 transition-all text-left group hover:border-brand-primary hover:bg-brand-tint">
-            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-brand-tint text-brand-primary group-hover:bg-brand-primary group-hover:text-white transition-colors"><Icon name="clipboard" class="w-5 h-5" /></span>
-            <span class="flex-1 min-w-0">
-              <span class="block font-bold text-sm text-text-dark">Aanvraag starten</span>
-              <span class="block text-gray-500 text-xs">Beantwoord een paar korte vragen</span>
+          <button type="button" data-start-flow="dak" class="flex flex-col justify-between p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
+            <span class="w-full h-20 rounded-lg bg-slate-800 mb-2.5 overflow-hidden relative flex items-center justify-center p-2">
+              <svg viewBox="0 0 120 60" class="w-full h-full block" aria-hidden="true">
+                <polygon points="20,26 60,14 100,26 60,38" fill="#262b30"></polygon>
+                <polygon points="20,26 60,38 60,42.5 20,30.5" fill="#1a1f24"></polygon>
+                <polygon points="100,26 60,38 60,42.5 100,30.5" fill="#14181c"></polygon>
+                <polygon points="20,30.5 60,42.5 60,47 20,35" fill="#f59e0b"></polygon>
+                <polygon points="100,30.5 60,42.5 60,47 100,35" fill="#d97706"></polygon>
+                <polygon points="20,35 60,47 60,54 20,42" fill="#8f6543"></polygon>
+                <polygon points="100,35 60,47 60,54 100,42" fill="#7a563a"></polygon>
+                <ellipse cx="60" cy="24" rx="16" ry="6.5" fill="#a9c8e0" opacity="0.9"></ellipse>
+              </svg>
+              <span class="absolute top-1.5 right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white">Subsidie</span>
             </span>
-            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary group-hover:translate-x-0.5 transition-all" />
-          </button>
-
-          <button type="button" data-goto="snel_contact" class="w-full flex items-center gap-4 p-4 border-2 border-gray-200 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all text-left group hover:border-green-500 hover:bg-green-50">
-            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-green-50 text-green-600 group-hover:bg-green-100 transition-colors"><Icon name="phone" class="w-5 h-5" /></span>
-            <span class="flex-1 min-w-0">
-              <span class="block font-bold text-sm text-text-dark">Terugbelverzoek</span>
-              <span class="block text-gray-500 text-xs">Snel uw contactgegevens achterlaten</span>
-            </span>
-            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-green-600 group-hover:translate-x-0.5 transition-all" />
-          </button>
-
-          <button type="button" class="btn-whatsapp w-full flex items-center gap-4 p-4 border-2 border-gray-200 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-green-500/20 transition-all text-left group hover:border-[#25D366] hover:bg-green-50">
-            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-green-50 text-[#25D366] group-hover:bg-green-100 transition-colors"><Icon name="whatsapp" class="w-5 h-5" /></span>
-            <span class="flex-1 min-w-0">
-              <span class="block font-bold text-sm text-text-dark">Aanvragen via WhatsApp</span>
-              <span class="block text-gray-500 text-xs">In 1 klik informatie aanvragen</span>
-            </span>
-            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-[#16a34a] group-hover:translate-x-0.5 transition-all" />
-          </button>
-
-          <button type="button" data-goto="besparing_check" class="w-full flex items-center gap-4 p-4 border-2 border-gray-200 bg-white rounded-xl active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition-all text-left group hover:border-amber-500 hover:bg-amber-50">
-            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-amber-50 text-amber-600 group-hover:bg-amber-100 transition-colors"><Icon name="calculator" class="w-5 h-5" /></span>
-            <span class="flex-1 min-w-0">
-              <span class="block font-bold text-sm text-text-dark">Besparingscheck</span>
-              <span class="block text-gray-500 text-xs">Bereken uw mogelijke besparing</span>
-            </span>
-            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" />
+            <span class="font-extrabold text-xs sm:text-sm text-text-dark block">Dak samenstellen</span>
+            <span class="text-xs text-gray-500 mt-1 block">Plat, pannen & isolatie</span>
           </button>
         </div>
-      </div>
 
-      <div data-step="besparing_check" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Wat wilt u berekenen?</h3>
-        <p class="text-sm text-gray-500 mb-4">Kies een maatregel voor een persoonlijke indicatie.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" data-savings-options>
-          <button type="button" data-savings-type="zonnepanelen" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Zonnepanelen</span><span class="block text-xs text-gray-500 mt-1">Opbrengst en dekking</span></button>
-          <button type="button" data-savings-type="laadpaal" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Laadpaal</span><span class="block text-xs text-gray-500 mt-1">Thuisladen en mobiliteit</span></button>
-          <button type="button" data-savings-type="airco" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Airco (verwarmen)</span><span class="block text-xs text-gray-500 mt-1">Besparing op gas</span></button>
-          <button type="button" data-savings-type="spouw" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Spouwmuurisolatie</span><span class="block text-xs text-gray-500 mt-1">Besparing en subsidie</span></button>
-          <button type="button" data-savings-type="vloer" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Vloerisolatie</span><span class="block text-xs text-gray-500 mt-1">Besparing en terugverdientijd</span></button>
-          <button type="button" data-savings-type="gevel" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Gevelisolatie</span><span class="block text-xs text-gray-500 mt-1">Buitenzijde van de gevel</span></button>
-          <button type="button" data-savings-type="kruipruimte" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Kruipruimte isolatie</span><span class="block text-xs text-gray-500 mt-1">Bodemisolatie</span></button>
-          <button type="button" data-savings-type="glas" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">HR++ &amp; triple glas</span><span class="block text-xs text-gray-500 mt-1">Kozijnen en glas</span></button>
-          <button type="button" data-savings-type="warmtepomp" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Warmtepomp</span><span class="block text-xs text-gray-500 mt-1">Gasbesparing en subsidie</span></button>
-          <button type="button" data-savings-type="batterij" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Thuisbatterij</span><span class="block text-xs text-gray-500 mt-1">Opslag en zelfvoorzienendheid</span></button>
-          <button type="button" data-savings-type="dak" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Dakisolatie</span><span class="block text-xs text-gray-500 mt-1">Besparing en subsidie</span></button>
-          <button type="button" data-savings-type="zonneboiler" class="savings-option w-full p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-amber-500 hover:bg-amber-50"><span class="block text-sm font-bold text-text-dark">Zonneboiler</span><span class="block text-xs text-gray-500 mt-1">Warm water en subsidie</span></button>
-        </div>
-      </div>
-
-      <div data-step="besparing_form" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1" data-savings-title></h3>
-        <p class="text-sm text-gray-500 mb-4" data-savings-description></p>
-        <div class="space-y-3" data-savings-fields></div>
-        <button type="button" data-savings-calculate class="mt-4 w-full bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md transition-all flex items-center justify-center gap-2">
-          <Icon name="calculator" class="w-4 h-4" />
-          Bereken mijn besparing
+        <button type="button" data-goto="snel_contact" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
+          <span class="w-10 h-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0"><Icon name="wrench" class="w-5 h-5" /></span>
+          <span class="flex-1 min-w-0">
+            <span class="font-bold text-sm text-text-dark block">Lekkage, reparatie of terugbelverzoek</span>
+            <span class="text-xs text-gray-500 block">Direct hulp bij schade, loodwerk of snel overleg</span>
+          </span>
+          <Icon name="arrowRight" class="w-4 h-4 text-gray-400 group-hover:text-brand-primary transition-all" />
         </button>
-        <div data-savings-result class="hidden mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4"></div>
       </div>
 
-      {/* Stap 1: dienstkeuze */}
-      <div data-step="intake_start" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Waar gaat uw aanvraag over?</h3>
-        <p class="text-sm text-gray-500 mb-4">Kies de dienst die u nodig heeft.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1">
-          {services.map((s) => (
-            <button type="button" data-service={s.slug} data-service-name={s.name} class="service-btn w-full flex items-center gap-2.5 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
-              <Icon name={s.icon} class="w-4.5 h-4.5 w-5 h-5 text-brand-primary shrink-0" />
-              <span class="text-xs font-bold text-text-dark leading-tight">{s.name}</span>
+      {/* Dakkapel — stap 1 */}
+      <div data-step="dk_1" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Kies uw model & breedte</h3>
+        <p class="text-sm text-gray-500 mb-4">Het live voorbeeld update direct mee.</p>
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          <button type="button" data-dk-model="Traditioneel" class="p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary">
+            <span class="block font-extrabold text-sm text-text-dark">Traditioneel model</span>
+            <span class="block text-xs text-gray-500 mt-0.5">Met overstek & boeiboord</span>
+          </button>
+          <button type="button" data-dk-model="Modern kadermodel" class="p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary">
+            <span class="block font-extrabold text-sm text-text-dark">Modern kadermodel</span>
+            <span class="block text-xs text-gray-500 mt-0.5">Strak omlijst kader</span>
+          </button>
+        </div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-gray-600">Breedte (bandenmaat)</span>
+          <span data-dk-breedte-readout class="text-xs font-extrabold text-white bg-brand-primary rounded-lg px-2.5 py-1">3,50 m</span>
+        </div>
+        <input data-dk-breedte type="range" min="2000" max="5500" step="250" value="3500" class="w-full accent-brand-primary" aria-label="Breedte dakkapel" />
+        <div class="flex justify-between text-[10px] text-gray-400 font-semibold mb-4"><span>2,00 m</span><span>5,50 m</span></div>
+        <button type="button" data-next="dk_2" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+          Volgende: Materiaal & Kleur
+          <Icon name="arrowRight" class="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Dakkapel — stap 2 */}
+      <div data-step="dk_2" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Materiaal & RAL-kleuren</h3>
+        <p class="text-sm text-gray-500 mb-4">Stel de buitenzijde volledig naar wens in.</p>
+        <div class="grid grid-cols-3 gap-2 mb-3.5">
+          {dkMaterialen.map((m) => (
+            <button type="button" data-dk-materiaal={m} class="p-2.5 border-2 border-gray-200 bg-white rounded-xl text-xs font-bold text-text-dark transition-all hover:border-brand-primary">{m}</button>
+          ))}
+        </div>
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Kleur buitenzijde</p>
+        <div class="flex flex-wrap gap-2.5 mb-3.5">
+          {ralBuiten.map((c) => (
+            <button type="button" data-dk-kleur={c.hex} data-name={c.name} class="flex flex-col items-center gap-1 w-16">
+              <span class="w-8 h-8 rounded-full border-2 border-gray-300 transition-all" style={`background:${c.hex}`}></span>
+              <span class="text-[10px] font-semibold text-gray-500 text-center leading-tight">{c.name}</span>
             </button>
           ))}
         </div>
-      </div>
-
-      {/* Stap 2-3: vragen */}
-      <div data-step="vraag1" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-4" data-vraag1-tekst>Wat is de situatie?</h3>
-        <div class="space-y-2.5" data-vraag1-opties>
-          {vraag1.default.opties.map((o) => (
-            <button type="button" data-choice={o.label} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
-              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name={o.icon} class="w-4.5 h-4.5 w-5 h-5" /></span>
-              <span class="text-sm font-bold text-text-dark flex-1">{o.label}</span>
-              <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Kleur kozijnen</p>
+        <div class="flex flex-wrap gap-2.5 mb-3.5">
+          {ralKozijn.map((c) => (
+            <button type="button" data-dk-kozijn={c.hex} data-name={c.name} class="flex flex-col items-center gap-1 w-16">
+              <span class="w-8 h-8 rounded-full border-2 border-gray-300 transition-all" style={`background:${c.hex}`}></span>
+              <span class="text-[10px] font-semibold text-gray-500 text-center leading-tight">{c.name}</span>
             </button>
           ))}
         </div>
+        <button type="button" data-next="dk_3" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+          Volgende: Ramen & Opties
+          <Icon name="arrowRight" class="w-4 h-4" />
+        </button>
       </div>
 
-      <div data-step="vraag2" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-4" data-vraag2-tekst>Om wat voor woning gaat het?</h3>
-        <div class="space-y-2.5" data-vraag2-opties>
-          {vraag2.default.opties.map((o) => (
-            <button type="button" data-choice={o.label} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
-              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name={o.icon} class="w-5 h-5" /></span>
-              <span class="text-sm font-bold text-text-dark flex-1">{o.label}</span>
-              <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+      {/* Dakkapel — stap 3 */}
+      <div data-step="dk_3" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Ramen, binnenkant & opties</h3>
+        <p class="text-sm text-gray-500 mb-4">Rond uw dakkapel volledig af.</p>
+        <div class="flex items-center justify-between p-3 border-2 border-gray-200 rounded-xl mb-3">
+          <span class="text-sm font-bold text-text-dark">Aantal raamvakken</span>
+          <span class="flex items-center gap-3">
+            <button type="button" data-dk-vakken-dec aria-label="Minder raamvakken" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 text-text-dark font-extrabold transition-colors">−</button>
+            <span data-dk-vakken-n class="font-extrabold text-text-dark w-5 text-center">3</span>
+            <button type="button" data-dk-vakken-inc aria-label="Meer raamvakken" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 text-text-dark font-extrabold transition-colors">+</button>
+          </span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 my-3">
+          <button type="button" data-dk-afwerking="Compleet afgewerkt" class="p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary">
+            <span class="block font-bold text-xs text-text-dark">Compleet afgewerkt</span>
+            <span class="block text-[11px] text-gray-500 mt-0.5">Wanden, plafond & dorpel</span>
+          </button>
+          <button type="button" data-dk-afwerking="Casco oplevering" class="p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary">
+            <span class="block font-bold text-xs text-text-dark">Casco oplevering</span>
+            <span class="block text-[11px] text-gray-500 mt-0.5">Konstructie & isolatie</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          {dkExtras.map((e) => (
+            <button type="button" data-dk-extra={e} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary">
+              <span class="text-xs font-bold text-text-dark">{e}</span>
+              <span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span>
             </button>
           ))}
         </div>
+        <button type="button" data-final="dakkapel" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+          Laatste stap: Gegevens
+          <Icon name="arrowRight" class="w-4 h-4" />
+        </button>
       </div>
 
-      {/* Stap 4: urgentie */}
-      <div data-step="vraag3" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-4">Wanneer wilt u geholpen worden?</h3>
+      {/* Dak — stap 1 */}
+      <div data-step="dak_1" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Type dak</h3>
+        <p class="text-sm text-gray-500 mb-4">Kies uw daktype — het 3D dwarsprofiel update direct.</p>
         <div class="space-y-2.5">
-          <button type="button" data-choice="Met spoed (vandaag)" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
-            <span class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><Icon name="bolt" class="w-5 h-5" /></span>
-            <span class="text-sm font-bold text-text-dark flex-1">Met spoed (vandaag)</span>
-            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
-          </button>
-          <button type="button" data-choice="Binnen 24-48 uur" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
-            <span class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0"><Icon name="clock" class="w-5 h-5" /></span>
-            <span class="text-sm font-bold text-text-dark flex-1">Binnen 24-48 uur</span>
-            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
-          </button>
-          <button type="button" data-choice="Binnenkort" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
-            <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="calendar" class="w-5 h-5" /></span>
-            <span class="text-sm font-bold text-text-dark flex-1">Binnenkort</span>
-            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
-          </button>
-          <button type="button" data-choice="Geen haast / Oriënterend" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
-            <span class="w-9 h-9 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center shrink-0"><Icon name="clipboard" class="w-5 h-5" /></span>
-            <span class="text-sm font-bold text-text-dark flex-1">Geen haast / Oriënterend</span>
-            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
-          </button>
+          {dakTypes.map((t) => (
+            <button type="button" data-dak-type={t.name} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="home" class="w-5 h-5" /></span>
+              <span class="flex-1 min-w-0">
+                <span class="block text-sm font-bold text-text-dark">{t.name}</span>
+                <span class="block text-xs text-gray-500">{t.sub}</span>
+              </span>
+              <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Stap 5: contact */}
+      {/* Dak — stap 2 */}
+      <div data-step="dak_2" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Oppervlakte & isolatie</h3>
+        <p class="text-sm text-gray-500 mb-4">Bepaal de oppervlakte en kies voor isolatie.</p>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-gray-600">Oppervlakte dak</span>
+          <span data-dak-m2-readout class="text-xs font-extrabold text-white bg-brand-primary rounded-lg px-2.5 py-1">ca. 55 m²</span>
+        </div>
+        <input data-dak-m2 type="range" min="15" max="180" step="5" value="55" class="w-full accent-brand-primary" aria-label="Oppervlakte dak" />
+        <div class="flex justify-between text-[10px] text-gray-400 font-semibold mb-3"><span>15 m²</span><span>180 m²</span></div>
+        <div class="grid grid-cols-1 gap-2 my-3">
+          <button type="button" data-dak-isolatie="Inclusief PIR-dakisolatie" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary group">
+            <span class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><Icon name="leaf" class="w-5 h-5" /></span>
+            <span class="flex-1 min-w-0">
+              <span class="block text-sm font-bold text-text-dark">Inclusief PIR-dakisolatie</span>
+              <span class="block text-xs text-gray-500">Hoogste energiebesparing + ISDE-subsidie mogelijk</span>
+            </span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+          </button>
+          <button type="button" data-dak-isolatie="Alleen dakbedekking vernieuwen" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary group">
+            <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="clipboard" class="w-5 h-5" /></span>
+            <span class="flex-1 min-w-0">
+              <span class="block text-sm font-bold text-text-dark">Alleen dakbedekking vernieuwen</span>
+              <span class="block text-xs text-gray-500">Bestaande ondergrond behouden</span>
+            </span>
+            <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary transition-colors" />
+          </button>
+        </div>
+        <p data-isde-note class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-3">✓ U komt mogelijk in aanmerking voor ISDE-isolatiesubsidie</p>
+        <button type="button" data-next="dak_3" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+          Volgende: Extra opties
+          <Icon name="arrowRight" class="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Dak — stap 3 */}
+      <div data-step="dak_3" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Extra werkzaamheden</h3>
+        <p class="text-sm text-gray-500 mb-4">Vink aan wat wij direct mee kunnen nemen.</p>
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          {dakExtraOpties.map((e) => (
+            <button type="button" data-dak-extra={e} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary">
+              <span class="text-xs font-bold text-text-dark">{e}</span>
+              <span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span>
+            </button>
+          ))}
+        </div>
+        <button type="button" data-final="dak" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+          Laatste stap: Gegevens
+          <Icon name="arrowRight" class="w-4 h-4" />
+        </button>
+      </div>
+
+      {/* Contact */}
       <div data-step="contact" class="hidden">
+        <div data-config-summary class="hidden bg-brand-tint/60 border border-brand-primary/20 rounded-xl p-3 mb-4 text-xs text-text-dark"></div>
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Waar mogen wij de offerte heen sturen?</h3>
         <p class="text-sm text-gray-500 mb-4">Wij nemen zo snel mogelijk contact met u op.</p>
 
@@ -265,7 +351,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
                 <label class="lf-label">Korte omschrijving van de situatie (optioneel)</label>
               </div>
               <label for="lf-foto" class="mt-2.5 flex items-center gap-3 p-3.5 border-2 border-dashed border-gray-200 rounded-xl cursor-pointer hover:border-brand-primary hover:bg-brand-tint/50 transition-all">
-                <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="upload" class="w-4.5 h-4.5 w-5 h-5" /></span>
+                <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="upload" class="w-5 h-5" /></span>
                 <span class="text-xs font-semibold text-gray-600">Foto toevoegen (optioneel)</span>
               </label>
               <input type="file" id="lf-foto" accept="image/*" class="hidden" />
@@ -368,7 +454,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
 </div>
 
 <script>
-  import { company } from '@/lib/data';
+  import { company, services } from '@/lib/data';
 
   // LeadForm logic — instantiated per component via data attributes on wrapper
   (function initLeadForm() {
@@ -378,13 +464,8 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
       if (!scope) return;
       const q = <T extends Element>(sel: string): T => scope.querySelector(sel) as T;
       const qa = (sel: string): NodeListOf<Element> => scope.querySelectorAll(sel);
-
-      const progressBar = q('#lf-progress') as HTMLElement;
-      const pctEl = q('#lf-progress-pct') as HTMLElement;
-      const backBtn = q('#lf-back') as HTMLElement;
-      const stepLabel = q('#lf-step-label') as HTMLElement;
-      const views = qa('[data-step]');
-      const footer = q('#lf-footer') as HTMLElement;
+      const uid = 'lf' + Math.random().toString(36).slice(2, 8);
+      const preselectedService = (scope as HTMLElement).dataset.preselected || '';
 
       const state = {
         step: '0',
@@ -398,191 +479,514 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         vraag3_tekst: '', vraag3_antwoord: '',
         fax_number: '',
       };
+
+      const dk = {
+        model: 'Traditioneel',
+        breedte: 3500,
+        materiaal: 'Keralit',
+        kleurBuiten: 'Antraciet RAL 7016',
+        kleurBuitenHex: '#383E42',
+        kleurKozijn: 'Wit RAL 9010',
+        kleurKozijnHex: '#F1ECE1',
+        vakken: 3,
+        afwerking: 'Compleet afgewerkt',
+        extras: [] as string[],
+        view: 'buiten' as 'buiten' | 'binnen',
+      };
+      const dak = {
+        type: 'Plat dak (EPDM / Bitumen)',
+        m2: 55,
+        isolatie: '',
+        extras: [] as string[],
+      };
+
       let compressedPhotoBase64: string | null = null;
       let selectedFileName = '';
       let lastSubmittedPayload: any = null;
       let block2Unlocked = false;
       let block3Unlocked = false;
+      let lastConfigStep = '';
+      let baseReady = false;
 
-      const stepOrder = ['0', 'intake_start', 'vraag1', 'vraag2', 'vraag3', 'contact', 'snel_contact', 'success'];
+      const progressBar = q('#lf-progress') as HTMLElement;
+      const pctEl = q('#lf-progress-pct') as HTMLElement;
+      const backBtn = q('#lf-back') as HTMLElement;
+      const stepLabel = q('#lf-step-label') as HTMLElement;
+      const views = qa('[data-step]');
+      const footer = q('#lf-footer') as HTMLElement;
+      const stageEl = q('[data-visual-stage]') as HTMLElement;
+      const stageView = q('[data-stage-view]') as HTMLElement;
+      const stageBase = q('[data-stage-base]') as HTMLImageElement | null;
+
       const stepProgress: Record<string, number> = {
-        '0': 8, 'intake_start': 25, 'vraag1': 45, 'vraag2': 60, 'vraag3': 75,
-        'contact': 80, 'snel_contact': 80, 'besparing_check': 45, 'besparing_form': 65, 'success': 100,
+        '0': 8,
+        dk_1: 25, dk_2: 45, dk_3: 65,
+        dak_1: 25, dak_2: 45, dak_3: 65,
+        contact: 80, snel_contact: 80, success: 100,
       };
       const stepLabelMap: Record<string, string> = {
-        '0': 'Stap 1 van 6', 'intake_start': 'Stap 2 van 6', 'vraag1': 'Stap 3 van 6',
-        'vraag2': 'Stap 4 van 6', 'vraag3': 'Stap 5 van 6', 'contact': 'Laatste stap',
-        'snel_contact': 'Laatste stap', 'besparing_check': 'Besparingscheck', 'besparing_form': 'Berekening', 'success': 'Voltooid',
+        '0': 'Start',
+        dk_1: 'Stap 1 van 4', dk_2: 'Stap 2 van 4', dk_3: 'Stap 3 van 4',
+        dak_1: 'Stap 1 van 4', dak_2: 'Stap 2 van 4', dak_3: 'Stap 3 van 4',
+        contact: 'Laatste stap', snel_contact: 'Laatste stap', success: 'Voltooid',
       };
 
-      type SavingsField = {
-        name: string;
-        label: string;
-        type?: 'number' | 'select';
-        min?: string;
-        step?: string;
-        placeholder?: string;
-        options?: { value: string; label: string }[];
-      };
-      type SavingsCalculation = { title: string; description: string; fields: SavingsField[] };
-      const savingsConfigs: Record<string, SavingsCalculation> = {
-        zonnepanelen: {
-          title: 'Zonnepanelen', description: 'Vul uw situatie in voor een indicatie van opbrengst en dekking.',
-          fields: [
-            { name: 'aantal', label: 'Aantal panelen', type: 'number', min: '1', step: '1', placeholder: 'bijv. 10' },
-            { name: 'richting', label: 'Ligging', type: 'select', options: [{ value: 'zuid', label: 'Zuid' }, { value: 'oostwest', label: 'Oost / West' }, { value: 'noord', label: 'Noord' }] },
-            { name: 'verbruik', label: 'Jaarlijks stroomverbruik (kWh)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 3500' },
-          ],
-        },
-        laadpaal: {
-          title: 'Laadpaal', description: 'Vergelijk thuisladen met openbaar laden en brandstof.',
-          fields: [
-            { name: 'km', label: 'Kilometers per week', type: 'number', min: '1', step: '1', placeholder: 'bijv. 300' },
-            { name: 'autotype', label: 'Type auto', type: 'select', options: [{ value: 'elektrisch', label: 'Elektrisch' }, { value: 'hybride', label: 'Hybride' }] },
-          ],
-        },
-        airco: {
-          title: 'Airco (verwarmen)', description: 'Bereken uw mogelijke jaarlijkse gasbesparing.',
-          fields: [{ name: 'gas', label: 'Huidig gasverbruik per jaar (m³)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 1200' }],
-        },
-        spouw: {
-          title: 'Spouwmuurisolatie', description: 'Bereken besparing, subsidie, kosten en terugverdientijd.',
-          fields: [{ name: 'm2', label: 'Te isoleren oppervlak (m²)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 80' }, { name: 'meerdere', label: 'Combineert u meerdere maatregelen?', type: 'select', options: [{ value: 'nee', label: 'Nee' }, { value: 'ja', label: 'Ja' }] }],
-        },
-        vloer: {
-          title: 'Vloerisolatie', description: 'Bereken besparing, subsidie, kosten en terugverdientijd.',
-          fields: [{ name: 'm2', label: 'Te isoleren oppervlak (m²)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 60' }, { name: 'meerdere', label: 'Combineert u meerdere maatregelen?', type: 'select', options: [{ value: 'nee', label: 'Nee' }, { value: 'ja', label: 'Ja' }] }],
-        },
-        gevel: {
-          title: 'Gevelisolatie (buitenzijde)', description: 'Bereken besparing, subsidie, kosten en terugverdientijd.',
-          fields: [{ name: 'm2', label: 'Te isoleren oppervlak (m²)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 100' }, { name: 'meerdere', label: 'Combineert u meerdere maatregelen?', type: 'select', options: [{ value: 'nee', label: 'Nee' }, { value: 'ja', label: 'Ja' }] }],
-        },
-        kruipruimte: {
-          title: 'Kruipruimte isolatie (bodemisolatie)', description: 'Bereken besparing, subsidie, kosten en terugverdientijd.',
-          fields: [{ name: 'm2', label: 'Te isoleren oppervlak (m²)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 50' }, { name: 'meerdere', label: 'Combineert u meerdere maatregelen?', type: 'select', options: [{ value: 'nee', label: 'Nee' }, { value: 'ja', label: 'Ja' }] }],
-        },
-        glas: {
-          title: 'HR++ & triple glas', description: 'Bereken besparing, subsidie, kosten en terugverdientijd.',
-          fields: [{ name: 'm2', label: 'Oppervlak glas (m²)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 25' }, { name: 'glastype', label: 'Type glas', type: 'select', options: [{ value: 'hrplus', label: 'HR++' }, { value: 'triple', label: 'Triple glas' }] }, { name: 'meerdere', label: 'Combineert u meerdere maatregelen?', type: 'select', options: [{ value: 'nee', label: 'Nee' }, { value: 'ja', label: 'Ja' }] }],
-        },
-        warmtepomp: {
-          title: 'Warmtepomp', description: 'Bereken gasbesparing, netto besparing, subsidie en terugverdientijd.',
-          fields: [{ name: 'gas', label: 'Huidig gasverbruik per jaar (m³)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 1400' }, { name: 'pomptype', label: 'Type warmtepomp', type: 'select', options: [{ value: 'hybride', label: 'Hybride' }, { value: 'all-electric', label: 'All-electric' }] }],
-        },
-        batterij: {
-          title: 'Thuisbatterij', description: 'Bereken jaarlijkse besparing, terugverdientijd en zelfvoorzienendheid.',
-          fields: [{ name: 'capaciteit', label: 'Opslagcapaciteit (kWh)', type: 'number', min: '1', step: '0.1', placeholder: 'bijv. 10' }, { name: 'dekking', label: 'Huidige zelfvoorzienendheid (%)', type: 'number', min: '0', step: '1', placeholder: 'bijv. 30' }],
-        },
-        dak: {
-          title: 'Dakisolatie', description: 'Bereken besparing, subsidie, kosten en terugverdientijd.',
-          fields: [{ name: 'm2', label: 'Te isoleren oppervlak (m²)', type: 'number', min: '1', step: '1', placeholder: 'bijv. 80' }, { name: 'isde', label: 'Heeft u eerder ISDE ontvangen?', type: 'select', options: [{ value: 'nee', label: 'Nee' }, { value: 'ja', label: 'Ja' }] }],
-        },
-        zonneboiler: {
-          title: 'Zonneboiler', description: 'Bereken gasbesparing, subsidie, installatiekosten en terugverdientijd.',
-          fields: [{ name: 'personen', label: 'Aantal personen in het huishouden', type: 'number', min: '1', step: '1', placeholder: 'bijv. 4' }, { name: 'systeem', label: 'Type systeem', type: 'select', options: [{ value: 'standaard', label: 'Standaard' }, { value: 'groot', label: 'Groot' }] }],
-        },
-      };
-      let savingsType = '';
-
-      function savingsNumber(name: string): number {
-        const input = q<HTMLInputElement>(`[data-savings-field="${name}"]`);
-        return Math.max(0, Number(input?.value || 0));
+      function esc(s: string): string {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       }
-      function euro(value: number): string {
-        return new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(Math.max(0, value));
-      }
-      function number(value: number, digits = 0): string {
-        return new Intl.NumberFormat('nl-NL', { maximumFractionDigits: digits }).format(Math.max(0, value));
-      }
-      function years(value: number): string {
-        return value > 0 ? `${number(value, 1)} jaar` : 'Niet berekenbaar';
-      }
-      function savingsResult(title: string, rows: { label: string; value: string }[]): void {
-        const result = q<HTMLElement>('[data-savings-result]');
-        result.innerHTML = `<p class="text-sm font-extrabold text-text-dark mb-3">${title}</p><div class="space-y-2">${rows.map((row) => `<div class="flex items-center justify-between gap-4 border-b border-amber-200/70 pb-2 text-sm"><span class="text-gray-600">${row.label}</span><strong class="text-text-dark text-right">${row.value}</strong></div>`).join('')}</div><p class="text-[11px] text-gray-500 mt-3">Indicatieve berekening. De werkelijke besparing hangt af van uw woning, verbruik en installatie.</p>`;
-        result.classList.remove('hidden');
-      }
-      function calculateSavings(): void {
-        const multiple = q<HTMLSelectElement>('[data-savings-field="meerdere"]')?.value === 'ja';
-        const type = savingsType;
-        if (type === 'zonnepanelen') {
-          const factor = ({ zuid: 0.95, oostwest: 0.85, noord: 0.60 } as Record<string, number>)[q<HTMLSelectElement>('[data-savings-field="richting"]')?.value || 'zuid'];
-          const opbrengst = savingsNumber('aantal') * 400 * factor;
-          const verbruik = savingsNumber('verbruik');
-          savingsResult('Uw indicatie voor zonnepanelen', [{ label: 'Jaarlijkse opbrengst', value: `${number(opbrengst)} kWh` }, { label: 'Jaarlijkse besparing', value: euro(opbrengst * 0.30) }, { label: 'Verbruiksdekking', value: `${number(verbruik > 0 ? Math.min(100, opbrengst / verbruik * 100) : 0, 0)}%` }]);
-        } else if (type === 'laadpaal') {
-          const hybrid = q<HTMLSelectElement>('[data-savings-field="autotype"]')?.value === 'hybride';
-          const jaarverbruik = ((savingsNumber('km') * 52) / 100) * (hybrid ? 12 : 18);
-          const kosten = jaarverbruik * 0.30;
-          savingsResult('Uw indicatie voor een laadpaal', [{ label: 'Jaarlijks stroomverbruik auto', value: `${number(jaarverbruik)} kWh` }, { label: 'Kosten thuisladen', value: euro(kosten) }, { label: 'Besparing t.o.v. openbaar laden', value: euro((jaarverbruik * 0.65) - kosten) }, { label: 'Besparing t.o.v. brandstof', value: euro((((savingsNumber('km') * 52) / 100) * (hybrid ? 5 : 7) * 1.85) - kosten) }]);
-        } else if (type === 'airco') {
-          savingsResult('Uw indicatie voor verwarmen met airco', [{ label: 'Jaarlijkse gasbesparing', value: euro(Math.round(savingsNumber('gas') * 1.35 * 0.35)) }]);
-        } else if (['spouw', 'vloer', 'gevel', 'kruipruimte'].includes(type)) {
-          const factors: Record<string, number> = { spouw: 9, vloer: 7, gevel: 11, kruipruimte: 4 };
-          const rates: Record<string, [number, number]> = { spouw: [4, 8], vloer: [5.5, 11], gevel: [19, 38], kruipruimte: [3, 6] };
-          const costs: Record<string, number> = { spouw: 26, vloer: 40, gevel: 130, kruipruimte: 25 };
-          const m2 = savingsNumber('m2');
-          const savingM3 = m2 * factors[type];
-          const savingEuro = savingM3 * 1.35;
-          const subsidy = m2 * rates[type][multiple ? 1 : 0];
-          const install = m2 * costs[type];
-          savingsResult(`Uw indicatie voor ${savingsConfigs[type].title.toLowerCase()}`, [{ label: 'Jaarlijkse gasbesparing', value: `${number(savingM3)} m³` }, { label: 'Jaarlijkse besparing', value: euro(savingEuro) }, { label: 'Totale subsidie', value: euro(subsidy) }, { label: 'Installatiekosten', value: euro(install) }, { label: 'Terugverdientijd', value: years((install - subsidy) / savingEuro) }]);
-        } else if (type === 'glas') {
-          const triple = q<HTMLSelectElement>('[data-savings-field="glastype"]')?.value === 'triple';
-          const m2 = savingsNumber('m2');
-          const savingM3 = m2 * (triple ? 28 : 23);
-          const savingEuro = savingM3 * 1.35;
-          const subsidy = m2 * (triple ? 65.5 : 23) * (multiple ? 2 : 1);
-          const install = m2 * (triple ? 800 : 600);
-          savingsResult('Uw indicatie voor glas', [{ label: 'Jaarlijkse gasbesparing', value: `${number(savingM3)} m³` }, { label: 'Jaarlijkse besparing', value: euro(savingEuro) }, { label: 'Totale subsidie', value: euro(subsidy) }, { label: 'Installatiekosten', value: euro(install) }, { label: 'Terugverdientijd', value: years((install - subsidy) / savingEuro) }]);
-        } else if (type === 'warmtepomp') {
-          const allElectric = q<HTMLSelectElement>('[data-savings-field="pomptype"]')?.value === 'all-electric';
-          const gas = savingsNumber('gas');
-          const savedGas = gas * (allElectric ? 1 : 0.60);
-          const extra = savedGas * 2.5;
-          const annual = (savedGas * 1.35) - (extra * 0.30);
-          const subsidy = allElectric ? 3000 : 2400;
-          const install = allElectric ? 12000 : 6000;
-          savingsResult('Uw indicatie voor een warmtepomp', [{ label: 'Bespaard gas', value: `${number(savedGas)} m³` }, { label: 'Extra stroomverbruik', value: `${number(extra)} kWh` }, { label: 'Netto jaarlijkse besparing', value: euro(annual) }, { label: 'Subsidie', value: euro(subsidy) }, { label: 'Installatiekosten', value: euro(install) }, { label: 'Terugverdientijd', value: years((install - subsidy) / annual) }]);
-        } else if (type === 'batterij') {
-          const capacity = savingsNumber('capaciteit');
-          const annual = capacity * 300 * 0.15;
-          const install = capacity * 650;
-          savingsResult('Uw indicatie voor een thuisbatterij', [{ label: 'Opslagcapaciteit', value: `${number(capacity, 1)} kWh` }, { label: 'Jaarlijkse besparing', value: euro(annual) }, { label: 'Installatiekosten', value: euro(install) }, { label: 'Terugverdientijd', value: years(install / annual) }, { label: 'Zelfvoorzienendheid', value: `${number(Math.min(100, savingsNumber('dekking') + capacity * 2.5), 0)}%` }]);
-        } else if (type === 'dak') {
-          const m2 = savingsNumber('m2');
-          const subsidy = m2 * (q<HTMLSelectElement>('[data-savings-field="isde"]')?.value === 'ja' ? 16.25 : 32.5);
-          const annual = m2 * 18;
-          const install = m2 * 55;
-          savingsResult('Uw indicatie voor dakisolatie', [{ label: 'Totale subsidie', value: euro(subsidy) }, { label: 'Jaarlijkse besparing', value: euro(annual) }, { label: 'Installatiekosten', value: euro(install) }, { label: 'Terugverdientijd', value: years((install - subsidy) / annual) }]);
-        } else if (type === 'zonneboiler') {
-          const large = q<HTMLSelectElement>('[data-savings-field="systeem"]')?.value === 'groot';
-          const savedGas = savingsNumber('personen') * 50;
-          const annual = savedGas * 1.35;
-          const subsidy = large ? 1500 : 1000;
-          const install = large ? 4500 : 3000;
-          savingsResult('Uw indicatie voor een zonneboiler', [{ label: 'Bespaard gas', value: `${number(savedGas)} m³` }, { label: 'Jaarlijkse besparing', value: euro(annual) }, { label: 'Subsidie', value: euro(subsidy) }, { label: 'Installatiekosten', value: euro(install) }, { label: 'Terugverdientijd', value: years((install - subsidy) / annual) }]);
-        }
+      function fmtM(mm: number): string {
+        return (mm / 1000).toFixed(2).replace('.', ',');
       }
 
-      function renderSavingsForm(type: string): void {
-        const config = savingsConfigs[type];
-        const title = q<HTMLElement>('[data-savings-title]');
-        const description = q<HTMLElement>('[data-savings-description]');
-        const fields = q<HTMLElement>('[data-savings-fields]');
-        const result = q<HTMLElement>('[data-savings-result]');
-        title.textContent = config.title;
-        description.textContent = config.description;
-        result.classList.add('hidden');
-        fields.innerHTML = config.fields.map((field) => {
-          if (field.type === 'select') {
-            return `<label class="block"><span class="block text-xs font-bold text-gray-600 mb-1.5">${field.label}</span><select data-savings-field="${field.name}" class="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-sm text-text-dark focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20">${(field.options || []).map((option) => `<option value="${option.value}">${option.label}</option>`).join('')}</select></label>`;
+      /* ---------- UI sync helpers (inline styles = deterministic) ---------- */
+      function markActive(selector: string, attr: string, current: string): void {
+        qa(selector).forEach((el) => {
+          const btn = el as HTMLElement;
+          const on = (btn.dataset[attr] || '') === current;
+          btn.style.borderColor = on ? 'var(--brand)' : '';
+          btn.style.backgroundColor = on ? 'var(--brand-tint)' : '';
+        });
+      }
+      function markSwatch(selector: string, attr: string, current: string): void {
+        qa(selector).forEach((el) => {
+          const btn = el as HTMLElement;
+          const on = (btn.dataset[attr] || '') === current;
+          const dot = btn.querySelector('span') as HTMLElement | null;
+          if (dot) dot.style.boxShadow = on ? '0 0 0 2px #ffffff, 0 0 0 4px var(--brand)' : '';
+        });
+      }
+      function markChips(selector: string, attr: string, list: string[]): void {
+        qa(selector).forEach((el) => {
+          const btn = el as HTMLElement;
+          const on = list.includes(btn.dataset[attr] || '');
+          btn.style.borderColor = on ? 'var(--brand)' : '';
+          btn.style.backgroundColor = on ? 'var(--brand-tint)' : '';
+          const chk = btn.querySelector('[data-chip-check]') as HTMLElement | null;
+          if (chk) {
+            chk.classList.toggle('hidden', !on);
+            chk.classList.toggle('flex', on);
           }
-          return `<label class="block"><span class="block text-xs font-bold text-gray-600 mb-1.5">${field.label}</span><input data-savings-field="${field.name}" type="number" min="${field.min || '0'}" step="${field.step || '1'}" placeholder="${field.placeholder || ''}" class="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-sm text-text-dark placeholder:text-gray-400 focus:border-brand-primary focus:outline-none focus:ring-2 focus:ring-brand-primary/20" /></label>`;
-        }).join('');
+        });
+      }
+      function syncConfigUI(): void {
+        markActive('[data-dk-model]', 'dkModel', dk.model);
+        markActive('[data-dk-materiaal]', 'dkMateriaal', dk.materiaal);
+        markActive('[data-dk-afwerking]', 'dkAfwerking', dk.afwerking);
+        markSwatch('[data-dk-kleur]', 'dkKleur', dk.kleurBuitenHex);
+        markSwatch('[data-dk-kozijn]', 'dkKozijn', dk.kleurKozijnHex);
+        markChips('[data-dk-extra]', 'dkExtra', dk.extras);
+        markActive('[data-dak-type]', 'dakType', dak.type);
+        markActive('[data-dak-isolatie]', 'dakIsolatie', dak.isolatie);
+        markChips('[data-dak-extra]', 'dakExtra', dak.extras);
+        const bn = q('[data-dk-vakken-n]') as HTMLElement | null;
+        if (bn) bn.textContent = String(dk.vakken);
+        const br = q('[data-dk-breedte-readout]') as HTMLElement | null;
+        if (br) br.textContent = fmtM(dk.breedte) + ' m';
+        const bs = q('[data-dk-breedte]') as HTMLInputElement | null;
+        if (bs && bs.value !== String(dk.breedte)) bs.value = String(dk.breedte);
+        const mr = q('[data-dak-m2-readout]') as HTMLElement | null;
+        if (mr) mr.textContent = 'ca. ' + dak.m2 + ' m²';
+        const ms = q('[data-dak-m2]') as HTMLInputElement | null;
+        if (ms && ms.value !== String(dak.m2)) ms.value = String(dak.m2);
+        const isde = q('[data-isde-note]') as HTMLElement | null;
+        if (isde) isde.classList.toggle('hidden', dak.isolatie !== 'Inclusief PIR-dakisolatie');
       }
 
-      function show(step: string) {
+      /* ---------- Dakkapel SVG: buitenzijde ---------- */
+      function dkExteriorSvg(): string {
+        const c = uid;
+        const w = 230 + ((dk.breedte - 2000) / 3500) * 330;
+        const x = 400 - w / 2;
+        const topY = 190, baseY = 355;
+        const wx = x + 18, ww = w - 36, wy = topY + 26, wh = 108;
+        const buiten = dk.kleurBuitenHex, kozijn = dk.kleurKozijnHex;
+        const n = dk.vakken, gap = 6;
+        const paneW = (ww - gap * (n - 1)) / n;
+        const trad = dk.model === 'Traditioneel';
+        const triple = dk.extras.includes('Triple HR+++ glas');
+        const rolluik = dk.extras.includes('Elektrisch rolluik');
+        const hor = dk.extras.includes('Inzethorren');
+        const vent = dk.extras.includes('Ventilatieroosters');
+        const spots = dk.extras.includes('Ledspots');
+
+        let ridge = '';
+        for (let rx = 0; rx < 800; rx += 42) {
+          ridge += `<rect x="${rx}" y="3" width="40" height="25" rx="7" fill="#333b42"/><rect x="${rx + 4}" y="4" width="32" height="3" rx="1.5" fill="#414b54" opacity="0.8"/>`;
+        }
+        let brackets = '';
+        for (let bx = 10; bx < 800; bx += 80) brackets += `<rect x="${bx}" y="406" width="5" height="12" fill="#6f767e"/>`;
+
+        const slats = (px: number, py: number, pw: number, ph: number): string => {
+          let s = `<rect x="${px}" y="${py}" width="${pw}" height="${(ph * 0.55).toFixed(1)}" fill="#3d444c"/>`;
+          for (let sy = py + 5; sy < py + ph * 0.55; sy += 5) s += `<line x1="${px}" y1="${sy}" x2="${px + pw}" y2="${sy}" stroke="#565f68" stroke-width="1.4"/>`;
+          return s;
+        };
+
+        let panes = '';
+        for (let i = 0; i < n; i++) {
+          const px = wx + i * (paneW + gap);
+          panes += `<g>
+            <rect x="${px.toFixed(1)}" y="${wy}" width="${paneW.toFixed(1)}" height="${wh}" fill="url(#${c}-glass)"/>
+            <polygon points="${px},${wy} ${px + paneW},${wy} ${px + paneW * 0.55},${wy + wh} ${px + paneW * 0.1},${wy + wh}" fill="#ffffff" opacity="0.14"/>
+            ${hor ? `<rect x="${px.toFixed(1)}" y="${wy}" width="${paneW.toFixed(1)}" height="${wh}" fill="url(#${c}-mesh)"/>` : ''}
+            ${rolluik ? slats(px, wy, paneW, wh) : ''}
+            ${i === 0 || i === n - 1 ? `<line x1="${(px + paneW - 14).toFixed(1)}" y1="${wy + wh - 10}" x2="${(px + paneW - 4).toFixed(1)}" y2="${wy + wh - 26}" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="4 3"/>` : ''}
+          </g>`;
+        }
+        let mullions = '';
+        for (let i = 1; i < n; i++) {
+          const mx = wx + i * (paneW + gap) - gap;
+          mullions += `<rect x="${mx.toFixed(1)}" y="${wy - 4}" width="${gap + 2}" height="${wh + 8}" fill="${kozijn}"/>`;
+        }
+
+        let matLines = '';
+        if (dk.materiaal === 'Keralit') {
+          for (let gy = topY + 12; gy < baseY; gy += 12) matLines += `<line x1="${x}" y1="${gy}" x2="${x + w}" y2="${gy}" stroke="#000" stroke-opacity="0.10" stroke-width="1"/>`;
+        } else if (dk.materiaal === 'Trespa') {
+          for (let gx = x + 44; gx < x + w; gx += 48) matLines += `<line x1="${gx.toFixed(1)}" y1="${topY}" x2="${gx.toFixed(1)}" y2="${baseY}" stroke="#000" stroke-opacity="0.12" stroke-width="1.2"/>`;
+        } else {
+          for (let gy = topY + 7; gy < baseY; gy += 7) matLines += `<line x1="${x}" y1="${gy}" x2="${x + w}" y2="${gy}" stroke="#000" stroke-opacity="0.09" stroke-width="0.8"/>`;
+        }
+
+        const ventBars = vent ? [0, 1, 2].map((i) => `<rect x="${wx}" y="${(wy - 7 + i * 3.4).toFixed(1)}" width="${ww}" height="2.4" fill="#000000" opacity="0.35"/>`).join('') : '';
+
+        let spotsHtml = '';
+        if (spots) {
+          const cy2 = trad ? topY + 7 : topY - 1;
+          const cnt = Math.max(2, Math.round(w / 180));
+          for (let i = 0; i < cnt; i++) {
+            const cx2 = x + (w * (i + 1)) / (cnt + 1);
+            spotsHtml += `<circle cx="${cx2.toFixed(1)}" cy="${cy2}" r="9" fill="url(#${c}-glow)"/><circle cx="${cx2.toFixed(1)}" cy="${cy2}" r="3.2" fill="#ffd9a3"/>`;
+          }
+        }
+
+        const overhang = trad
+          ? `<rect x="${x - 16}" y="${topY - 16}" width="${w + 38}" height="18" rx="2" fill="#23282d"/><rect x="${x - 16}" y="${topY + 0.5}" width="${w + 38}" height="3" fill="url(#${c}-zinc)"/><rect x="${x}" y="${topY + 2}" width="${w}" height="6" fill="#000" opacity="0.22"/>`
+          : `<rect x="${x - 7}" y="${topY - 7}" width="${w + 14}" height="${baseY - topY + 14}" fill="none" stroke="#000" stroke-opacity="0.22" stroke-width="1.5"/><rect x="${x - 2}" y="${topY - 2}" width="${w + 4}" height="${baseY - topY + 4}" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="1"/>`;
+
+        let scallops = '';
+        for (let sx = x - 10; sx < x + w + 10; sx += 16) scallops += `<circle cx="${(sx + 8).toFixed(1)}" cy="${baseY + 10}" r="8" fill="url(#${c}-lead)"/>`;
+
+        const dimY = 374;
+        const hideBg = baseReady ? ' style="display:none"' : '';
+
+        return `<svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" class="w-full aspect-[16/9] block" role="img" aria-label="Live voorbeeld dakkapel ${esc(dk.model)} ${fmtM(dk.breedte)} meter">
+          <defs>
+            <pattern id="${c}-tiles" width="56" height="56" patternUnits="userSpaceOnUse">
+              <rect width="56" height="56" fill="#23282d"/>
+              <rect y="1" width="56" height="26" fill="#2b3137"/>
+              <rect y="29" width="56" height="26" fill="#282e33"/>
+              <rect x="26" y="1" width="2" height="26" fill="#1c2126"/>
+              <rect x="54" y="1" width="2" height="26" fill="#1c2126"/>
+              <rect x="12" y="29" width="2" height="26" fill="#1c2126"/>
+              <rect x="40" y="29" width="2" height="26" fill="#1c2126"/>
+              <rect y="1" width="56" height="1.5" fill="#3d464e" opacity="0.7"/>
+              <rect y="29" width="56" height="1.5" fill="#3d464e" opacity="0.7"/>
+            </pattern>
+            <linearGradient id="${c}-light" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+              <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000000" stop-opacity="0.38"/>
+            </linearGradient>
+            <linearGradient id="${c}-zinc" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c8cfd6"/><stop offset="0.5" stop-color="#9aa2ab"/><stop offset="1" stop-color="#7d858e"/>
+            </linearGradient>
+            <linearGradient id="${c}-lead" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a6adb6"/><stop offset="1" stop-color="#71787f"/>
+            </linearGradient>
+            <linearGradient id="${c}-glass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="${triple ? '#d7e8e4' : '#dcecf7'}"/>
+              <stop offset="1" stop-color="${triple ? '#93b7b3' : '#8fb4d6'}"/>
+            </linearGradient>
+            <radialGradient id="${c}-glow">
+              <stop offset="0" stop-color="#ffca7a" stop-opacity="0.85"/><stop offset="1" stop-color="#ffca7a" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id="${c}-mesh" width="3" height="3" patternUnits="userSpaceOnUse">
+              <path d="M0 0L3 3M3 0L0 3" stroke="#3f4750" stroke-width="0.6"/>
+            </pattern>
+            <filter id="${c}-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+            <clipPath id="${c}-face"><rect x="${x}" y="${topY}" width="${w}" height="${baseY - topY}"/></clipPath>
+          </defs>
+          <g data-roof-bg${hideBg}>
+            <rect width="800" height="440" fill="url(#${c}-tiles)"/>
+            ${ridge}
+            <rect width="800" height="440" fill="url(#${c}-light)"/>
+          </g>
+          <g data-gutter${hideBg}>
+            <rect x="0" y="404" width="800" height="36" fill="url(#${c}-zinc)"/>
+            <rect x="0" y="404" width="800" height="4" fill="#d5dbe1"/>
+            ${brackets}
+          </g>
+          <rect x="${x + 16}" y="${topY + 16}" width="${w}" height="${baseY - topY}" fill="#0b0e12" opacity="0.5" filter="url(#${c}-blur)"/>
+          <rect x="${x + w}" y="${topY + 4}" width="22" height="${baseY - topY - 4}" fill="${buiten}"/>
+          <rect x="${x + w}" y="${topY + 4}" width="22" height="${baseY - topY - 4}" fill="#000" opacity="0.3"/>
+          <rect x="${x}" y="${topY}" width="${w}" height="${baseY - topY}" fill="${buiten}"/>
+          <g clip-path="url(#${c}-face)">${matLines}</g>
+          ${overhang}
+          <rect x="${wx - 8}" y="${wy - 8}" width="${ww + 16}" height="${wh + 16}" fill="${kozijn}"/>
+          <rect x="${wx - 8}" y="${wy - 8}" width="${ww + 16}" height="${wh + 16}" fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="1"/>
+          ${panes}
+          ${mullions}
+          ${ventBars}
+          ${spotsHtml}
+          <rect x="${x - 10}" y="${baseY}" width="${w + 20}" height="10" fill="url(#${c}-lead)"/>
+          ${scallops}
+          <g stroke="#ffffff" stroke-opacity="0.65" stroke-width="1.2">
+            <line x1="${x}" y1="${dimY}" x2="${x + w}" y2="${dimY}"/>
+            <line x1="${x}" y1="${dimY - 5}" x2="${x}" y2="${dimY + 5}"/>
+            <line x1="${x + w}" y1="${dimY - 5}" x2="${x + w}" y2="${dimY + 5}"/>
+          </g>
+          <rect x="${400 - 34}" y="${dimY - 11}" width="68" height="22" rx="11" fill="#0f172a"/>
+          <text x="400" y="${dimY + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="inherit">${fmtM(dk.breedte)} m</text>
+        </svg>`;
+      }
+
+      /* ---------- Dakkapel SVG: binnenkant ---------- */
+      function dkInteriorSvg(): string {
+        const c = uid;
+        const casco = dk.afwerking === 'Casco oplevering';
+        const kozijn = dk.kleurKozijnHex;
+        const n = dk.vakken, gap = 6;
+        const ww2 = 240, wh2 = 150, wx2 = 400 - ww2 / 2, wy2 = 118;
+        const paneW2 = (ww2 - gap * (n - 1)) / n;
+        const triple = dk.extras.includes('Triple HR+++ glas');
+
+        let panes = '';
+        for (let i = 0; i < n; i++) {
+          const px = wx2 + i * (paneW2 + gap);
+          panes += `<rect x="${px.toFixed(1)}" y="${wy2}" width="${paneW2.toFixed(1)}" height="${wh2}" fill="url(#${c}-glass)"/>
+          <polygon points="${px},${wy2} ${px + paneW2},${wy2} ${px + paneW2 * 0.55},${wy2 + wh2} ${px + paneW2 * 0.1},${wy2 + wh2}" fill="#ffffff" opacity="0.16"/>`;
+        }
+        let mullions = '';
+        for (let i = 1; i < n; i++) {
+          const mx = wx2 + i * (paneW2 + gap) - gap;
+          mullions += `<rect x="${mx.toFixed(1)}" y="${wy2 - 4}" width="${gap + 2}" height="${wh2 + 8}" fill="${kozijn}"/>`;
+        }
+
+        let floorLines = '';
+        for (let fx = 60; fx <= 740; fx += 85) {
+          const bx = 400 + (fx - 400) * 0.35;
+          floorLines += `<line x1="${fx}" y1="440" x2="${bx.toFixed(1)}" y2="330" stroke="#8f6543" stroke-opacity="0.45" stroke-width="1.4"/>`;
+        }
+        let studs = '';
+        if (casco) {
+          for (let sx = 160; sx <= 640; sx += 80) {
+            studs += `<rect x="${sx}" y="90" width="14" height="240" fill="#a97c50"/><rect x="${sx + 14}" y="95" width="66" height="230" fill="#f6c453" opacity="0.85"/><line x1="${sx + 14}" y1="130" x2="${sx + 80}" y2="130" stroke="#d9a832" stroke-width="1.5"/><line x1="${sx + 14}" y1="210" x2="${sx + 80}" y2="210" stroke="#d9a832" stroke-width="1.5"/>`;
+          }
+        }
+
+        return `<svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" class="w-full aspect-[16/9] block" role="img" aria-label="Live voorbeeld binnenkant dakkapel">
+          <defs>
+            <linearGradient id="${c}-oak" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c89b6a"/><stop offset="1" stop-color="#9c6b3f"/>
+            </linearGradient>
+            <linearGradient id="${c}-glass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="${triple ? '#d7e8e4' : '#dcecf7'}"/>
+              <stop offset="1" stop-color="${triple ? '#93b7b3' : '#8fb4d6'}"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="440" fill="#f7f5f2"/>
+          <rect width="800" height="80" fill="#efece8"/>
+          <rect y="78" width="800" height="4" fill="#e2ded8"/>
+          <polygon points="0,0 140,80 140,330 0,440" fill="#f1efec"/>
+          <polygon points="800,0 660,80 660,330 800,440" fill="#ece9e4"/>
+          <polygon points="0,440 140,330 660,330 800,440" fill="url(#${c}-oak)"/>
+          ${floorLines}
+          ${casco ? studs : ''}
+          ${casco ? '' : `<rect x="${wx2 - 16}" y="${wy2 + wh2 + 2}" width="${ww2 + 32}" height="10" fill="#ffffff"/><rect x="${wx2 - 16}" y="${wy2 + wh2 + 12}" width="${ww2 + 32}" height="4" fill="#d9d5cf" opacity="0.7"/>`}
+          <rect x="${wx2 - 10}" y="${wy2 - 10}" width="${ww2 + 20}" height="${wh2 + 20}" fill="${kozijn}"/>
+          ${panes}
+          ${mullions}
+          <rect x="${wx2 - 10}" y="${wy2 - 10}" width="${ww2 + 20}" height="${wh2 + 20}" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="1.4"/>
+        </svg>`;
+      }
+
+      /* ---------- Dak SVG ---------- */
+      function dakFlatSvg(): string {
+        const c = uid;
+        const cx = 420, dx = 270, dy = 78;
+        const pir = dak.isolatie === 'Inclusief PIR-dakisolatie';
+        const koepel = dak.extras.includes('Lichtkoepel / Dakraam');
+
+        const rhp = (cyy: number): string => `${cx - dx},${cyy} ${cx},${cyy - dy} ${cx + dx},${cyy} ${cx},${cyy + dy}`;
+        const faces = (cyy: number, th: number, fl: string, fr: string): string =>
+          `<polygon points="${cx - dx},${cyy} ${cx},${cyy + dy} ${cx},${cyy + dy + th} ${cx - dx},${cyy + th}" fill="${fl}"/>
+           <polygon points="${cx + dx},${cyy} ${cx},${cyy + dy} ${cx},${cyy + dy + th} ${cx + dx},${cyy + th}" fill="${fr}"/>`;
+
+        let y = 150;
+        const memY = y; y += 12;
+        const pirY = y; if (pir) y += 26;
+        const vapY = y; y += 8;
+        const deckY = y; y += 30;
+
+        return `<svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" class="w-full aspect-[16/9] block" role="img" aria-label="3D dwarsprofiel plat dak">
+          <defs>
+            <linearGradient id="${c}-zinc" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c8cfd6"/><stop offset="1" stop-color="#7d858e"/>
+            </linearGradient>
+            <linearGradient id="${c}-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#dceafc"/><stop offset="1" stop-color="#f4f8fc"/>
+            </linearGradient>
+            <linearGradient id="${c}-glass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#dcecf7"/><stop offset="1" stop-color="#8fb4d6"/>
+            </linearGradient>
+            <filter id="${c}-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+          </defs>
+          <rect width="800" height="440" fill="url(#${c}-sky)"/>
+          <ellipse cx="420" cy="${y + 46}" rx="330" ry="26" fill="#0b0e12" opacity="0.30" filter="url(#${c}-blur)"/>
+          ${faces(deckY, 30, '#8f6543', '#7a563a')}
+          <polygon points="${rhp(deckY)}" fill="#b98a5a"/>
+          ${faces(vapY, 8, '#93a0aa', '#7f8b95')}
+          <polygon points="${rhp(vapY)}" fill="#aab4bd"/>
+          ${pir ? faces(pirY, 26, '#f59e0b', '#d97706') : ''}
+          ${pir ? `<polygon points="${rhp(pirY)}" fill="#fbbf24" stroke="#fde68a" stroke-width="1.5"/>` : ''}
+          ${faces(memY, 12, '#20262c', '#1a1f24')}
+          <polygon points="${rhp(memY)}" fill="#2a3138"/>
+          <polyline points="${cx - dx},${memY} ${cx},${memY + dy} ${cx + dx},${memY}" fill="none" stroke="url(#${c}-zinc)" stroke-width="5" stroke-linejoin="round"/>
+          ${pir ? `<line x1="${cx - dx + 70}" y1="${pirY + 14}" x2="140" y2="70" stroke="#fbbf24" stroke-width="1.3"/><text x="135" y="66" text-anchor="end" font-size="11" font-weight="700" fill="#b45309" font-family="inherit">PIR-isolatie 120 mm</text>` : ''}
+          ${koepel ? `<ellipse cx="420" cy="${memY}" rx="86" ry="34" fill="#cbd5e1"/><ellipse cx="420" cy="${memY - 5}" rx="76" ry="29" fill="url(#${c}-glass)" opacity="0.92"/><ellipse cx="420" cy="${memY - 5}" rx="76" ry="29" fill="none" stroke="#e2e8f0" stroke-width="3"/><path d="M 372 ${memY - 16} Q 420 ${memY - 34} 468 ${memY - 16}" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="3"/>` : ''}
+        </svg>`;
+      }
+
+      function dakPitchedSvg(): string {
+        const c = uid;
+        const s = (x: number): number => 360 - 0.375 * (x - 80);
+        const pir = dak.isolatie === 'Inclusief PIR-dakisolatie';
+        const goten = dak.extras.includes('Dakgoten vernieuwen');
+        const lood = dak.extras.includes('Lood- & zinkwerk');
+        const raam = dak.extras.includes('Lichtkoepel / Dakraam');
+
+        const band = (t0: number, t1: number, fill: string): string =>
+          `<polygon points="80,${s(80) + t0} 720,${s(720) + t0} 720,${s(720) + t1} 80,${s(80) + t1}" fill="${fill}"/>`;
+
+        let courses = '';
+        [8, 16, 24, 32].forEach((o) => {
+          courses += `<line x1="80" y1="${s(80) + o}" x2="720" y2="${s(720) + o}" stroke="#1f2429" stroke-width="1.6"/>`;
+        });
+        let joints = '';
+        for (let jx = 96; jx < 720; jx += 46) joints += `<line x1="${jx}" y1="${s(jx)}" x2="${jx}" y2="${s(jx) + 34}" stroke="#1f2429" stroke-width="1.2" opacity="0.9"/>`;
+        let ridgecaps = '';
+        for (let rx = 80; rx < 690; rx += 40) ridgecaps += `<line x1="${rx}" y1="${s(rx)}" x2="${rx + 40}" y2="${s(rx + 40)}" stroke="#343c44" stroke-width="11" stroke-linecap="round"/>`;
+        let rafters = '';
+        for (let rx2 = 110; rx2 < 720; rx2 += 90) rafters += `<line x1="${rx2}" y1="${s(rx2) + 66}" x2="${rx2}" y2="${s(rx2) + 94}" stroke="#8f6543" stroke-width="5"/>`;
+
+        return `<svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" class="w-full aspect-[16/9] block" role="img" aria-label="3D dwarsprofiel schuin dak">
+          <defs>
+            <linearGradient id="${c}-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#dceafc"/><stop offset="1" stop-color="#f4f8fc"/>
+            </linearGradient>
+            <linearGradient id="${c}-zinc" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c8cfd6"/><stop offset="1" stop-color="#7d858e"/>
+            </linearGradient>
+            <linearGradient id="${c}-lead" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a6adb6"/><stop offset="1" stop-color="#71787f"/>
+            </linearGradient>
+            <linearGradient id="${c}-glass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#dcecf7"/><stop offset="1" stop-color="#8fb4d6"/>
+            </linearGradient>
+            <filter id="${c}-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <rect width="800" height="440" fill="url(#${c}-sky)"/>
+          <polygon points="80,${s(80) + 94} 720,${s(720) + 94} 720,440 80,440" fill="#f1f5f9"/>
+          ${band(66, 94, '#b98a5a')}
+          ${rafters}
+          ${pir ? band(42, 66, '#f59e0b') + `<line x1="80" y1="${s(80) + 42}" x2="720" y2="${s(720) + 42}" stroke="#fbbf24" stroke-width="2.5"/>` : band(42, 66, '#e8e2d4')}
+          ${band(34, 42, '#8a6a48')}
+          ${band(0, 34, '#2b3137')}
+          ${courses}
+          ${joints}
+          ${ridgecaps}
+          ${raam ? `<polygon points="470,${s(470)} 560,${s(560)} 560,${s(560) + 30} 470,${s(470) + 30}" fill="url(#${c}-glass)" stroke="#e5e7eb" stroke-width="4"/><line x1="515" y1="${s(515) + 2}" x2="515" y2="${s(515) + 28}" stroke="#e5e7eb" stroke-width="2.5"/>` : ''}
+          <rect x="270" y="70" width="70" height="${s(305) - 70 + 10}" fill="#8c5a3d"/>
+          <line x1="270" y1="110" x2="340" y2="110" stroke="#6f4530" stroke-width="1.5"/>
+          <line x1="270" y1="150" x2="340" y2="150" stroke="#6f4530" stroke-width="1.5"/>
+          <line x1="270" y1="190" x2="340" y2="190" stroke="#6f4530" stroke-width="1.5"/>
+          <rect x="262" y="58" width="86" height="12" rx="2" fill="#6f4530"/>
+          <polygon points="262,${s(268) + 2} 270,${s(268)} 270,${s(268) + 14} 262,${s(268) + 12}" fill="url(#${c}-lead)" ${lood ? 'stroke="#6ee7b7" stroke-width="2"' : ''}/>
+          <polygon points="348,${s(340) + 2} 340,${s(340)} 340,${s(340) + 14} 348,${s(340) + 12}" fill="url(#${c}-lead)" ${lood ? 'stroke="#6ee7b7" stroke-width="2"' : ''}/>
+          ${goten ? `<rect x="44" y="350" width="56" height="23" rx="8" fill="#dbe4ec" opacity="0.6" filter="url(#${c}-glow)"/>` : ''}
+          <rect x="48" y="354" width="48" height="15" rx="6" fill="url(#${c}-zinc)"/>
+          <rect x="58" y="369" width="9" height="61" fill="#9aa2ab"/>
+          ${pir ? `<line x1="240" y1="${s(240) + 54}" x2="150" y2="90" stroke="#fbbf24" stroke-width="1.3"/><text x="145" y="86" text-anchor="end" font-size="11" font-weight="700" fill="#b45309" font-family="inherit">PIR-isolatie 120 mm</text>` : ''}
+        </svg>`;
+      }
+
+      /* ---------- Stage rendering ---------- */
+      function dkChips(): string {
+        const items = [
+          dk.model,
+          fmtM(dk.breedte) + ' m',
+          dk.materiaal,
+          'Buiten: ' + dk.kleurBuiten,
+          'Kozijnen: ' + dk.kleurKozijn,
+          dk.vakken + ' raamvakken',
+          dk.afwerking,
+          ...dk.extras,
+        ];
+        return items.map((i) => `<span class="bg-slate-950/50 px-1.5 py-0.5 rounded">${esc(i)}</span>`).join('');
+      }
+
+      function dkStageHtml(): string {
+        const pill = (view: 'buiten' | 'binnen', label: string): string =>
+          `<button type="button" data-dk-view="${view}" style="${dk.view === view ? 'background:var(--brand)' : ''}" class="text-[11px] font-bold px-2.5 py-1 rounded ${dk.view === view ? 'text-white' : 'text-white/70 hover:text-white'} transition-colors">${label}</button>`;
+        const overlay = `<div class="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
+          <span data-dk-live class="text-[11px] font-bold text-white/90 bg-slate-950/60 px-2.5 py-1 rounded-md backdrop-blur-sm">${esc(dk.model)} • ${fmtM(dk.breedte)} m</span>
+          <div class="flex gap-0.5 bg-slate-950/60 rounded-md p-0.5 backdrop-blur-sm">${pill('buiten', 'Buitenkant')}${pill('binnen', 'Binnenkant')}</div>
+        </div>`;
+        const svg = dk.view === 'binnen' ? dkInteriorSvg() : dkExteriorSvg();
+        const summary = `<div class="bg-slate-800 px-3 py-2 text-[11px] text-slate-200 font-medium flex flex-wrap gap-x-2 gap-y-1">${dkChips()}</div>`;
+        return `<div class="relative">${overlay}${svg}</div>${summary}`;
+      }
+
+      function dakStageHtml(): string {
+        const pir = dak.isolatie === 'Inclusief PIR-dakisolatie';
+        const overlay = `<div class="absolute top-3 left-3 z-10 flex flex-col items-start gap-2">
+          <span class="text-[11px] font-bold text-white/90 bg-slate-950/60 px-2.5 py-1 rounded-md backdrop-blur-sm">${esc(dak.type)} • ca. ${dak.m2} m²</span>
+          ${pir ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-600 text-white">✓ ISDE-subsidie voordeel actief</span>' : ''}
+        </div>`;
+        const svg = dak.type === 'Plat dak (EPDM / Bitumen)' ? dakFlatSvg() : dakPitchedSvg();
+        return `<div class="relative">${overlay}${svg}</div>`;
+      }
+
+      function renderStage(): void {
+        if (!stageEl || !stageView) return;
+        const dkSteps = ['dk_1', 'dk_2', 'dk_3'];
+        const dakSteps = ['dak_1', 'dak_2', 'dak_3'];
+        const active = (state.flow === 'dakkapel' && dkSteps.includes(state.step)) || (state.flow === 'dak' && dakSteps.includes(state.step));
+        stageEl.classList.toggle('hidden', !active);
+        if (!active) return;
+        if (state.flow === 'dakkapel') stageView.innerHTML = dkStageHtml();
+        else stageView.innerHTML = dakStageHtml();
+      }
+
+      /* ---------- Config summary ---------- */
+      function configText(): string {
+        if (state.flow === 'dakkapel') {
+          const ex = dk.extras.length ? ' • ' + dk.extras.join(', ') : '';
+          return `${dk.model} • ${fmtM(dk.breedte)} m • ${dk.materiaal} • ${dk.kleurBuiten} • kozijnen ${dk.kleurKozijn} • ${dk.vakken} raamvakken • ${dk.afwerking}${ex}`;
+        }
+        if (state.flow === 'dak') {
+          const ex = dak.extras.length ? ' • ' + dak.extras.join(', ') : '';
+          return `${dak.type} • ca. ${dak.m2} m² • ${dak.isolatie || 'Geen dakisolatie'}${ex}`;
+        }
+        return '';
+      }
+      function renderSummary(): void {
+        const el = q('[data-config-summary]') as HTMLElement | null;
+        if (!el) return;
+        const txt = configText();
+        if (!txt) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+        const title = state.flow === 'dakkapel' ? 'Uw dakkapel-configuratie' : 'Uw dak-configuratie';
+        el.innerHTML = `<div class="flex items-start justify-between gap-3"><div><p class="font-extrabold mb-0.5">${title}</p><p class="text-gray-600 leading-relaxed">${esc(txt)}</p></div><button type="button" data-wijzig class="shrink-0 font-bold text-brand-primary underline">Wijzig</button></div>`;
+        el.classList.remove('hidden');
+        el.querySelector('[data-wijzig]')?.addEventListener('click', () => {
+          if (lastConfigStep) show(lastConfigStep);
+        });
+      }
+
+      /* ---------- Navigation ---------- */
+      function show(step: string): void {
+        if (step === '0') state.flow = 'standaard';
         state.step = step;
         views.forEach((v) => {
           const s = (v as HTMLElement).dataset.step;
@@ -597,73 +1001,141 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         backBtn.classList.toggle('hidden', !showBack);
         backBtn.classList.toggle('flex', showBack);
         if (step === 'contact' || step === 'snel_contact') checkBlocks();
+        renderStage();
       }
 
       backBtn.addEventListener('click', () => {
-        if (state.step === 'besparing_form') {
-          show('besparing_check');
-          return;
-        }
-        if (state.step === 'besparing_check') {
-          show('0');
-          return;
-        }
-        const flow = state.flow === 'snel' ? ['0', 'snel_contact'] : ['0', 'intake_start', 'vraag1', 'vraag2', 'vraag3', 'contact'];
+        const flow = state.flow === 'snel'
+          ? ['0', 'snel_contact']
+          : state.flow === 'dakkapel'
+            ? ['0', 'dk_1', 'dk_2', 'dk_3', 'contact']
+            : state.flow === 'dak'
+              ? ['0', 'dak_1', 'dak_2', 'dak_3', 'contact']
+              : ['0'];
         const idx = flow.indexOf(state.step);
         if (idx > 0) show(flow[idx - 1]);
       });
 
+      qa('[data-start-flow]').forEach((b) => b.addEventListener('click', () => {
+        const f = (b as HTMLElement).dataset.startFlow || 'dakkapel';
+        state.flow = f;
+        show(f === 'dakkapel' ? 'dk_1' : 'dak_1');
+      }));
+
       qa('[data-goto]').forEach((b) => b.addEventListener('click', () => {
-        const target = (b as HTMLElement).dataset.goto!;
-        if (target === 'intake_start' && preselectedService) {
-          show('vraag1');
-          return;
+        const target = (b as HTMLElement).dataset.goto || '';
+        if (target === 'snel_contact') {
+          state.flow = 'snel';
+          show('snel_contact');
         }
-        state.flow = target === 'snel_contact' ? 'snel' : 'standaard';
-        show(target);
       }));
 
-      // Service selection
-      qa('.service-btn').forEach((b) => b.addEventListener('click', () => {
-        state.serviceSlug = (b as HTMLElement).dataset.service!;
-        state.service = (b as HTMLElement).dataset.serviceName!;
-        show('vraag1');
+      qa('[data-next]').forEach((b) => b.addEventListener('click', () => {
+        show((b as HTMLElement).dataset.next || '0');
       }));
 
-      // Savings calculator flow
-      qa('[data-savings-type]').forEach((button) => {
-        button.addEventListener('click', () => {
-          savingsType = (button as HTMLElement).dataset.savingsType || '';
-          if (!savingsConfigs[savingsType]) return;
-          renderSavingsForm(savingsType);
-          show('besparing_form');
-        });
+      /* ---------- Configurator interactions ---------- */
+      qa('[data-dk-model]').forEach((b) => b.addEventListener('click', () => {
+        dk.model = (b as HTMLElement).dataset.dkModel || dk.model;
+        syncConfigUI(); renderStage();
+      }));
+      qa('[data-dk-materiaal]').forEach((b) => b.addEventListener('click', () => {
+        dk.materiaal = (b as HTMLElement).dataset.dkMateriaal || dk.materiaal;
+        syncConfigUI(); renderStage();
+      }));
+      qa('[data-dk-kleur]').forEach((b) => b.addEventListener('click', () => {
+        const el = b as HTMLElement;
+        dk.kleurBuitenHex = el.dataset.dkKleur || dk.kleurBuitenHex;
+        dk.kleurBuiten = el.dataset.name || dk.kleurBuiten;
+        syncConfigUI(); renderStage();
+      }));
+      qa('[data-dk-kozijn]').forEach((b) => b.addEventListener('click', () => {
+        const el = b as HTMLElement;
+        dk.kleurKozijnHex = el.dataset.dkKozijn || dk.kleurKozijnHex;
+        dk.kleurKozijn = el.dataset.name || dk.kleurKozijn;
+        syncConfigUI(); renderStage();
+      }));
+      qa('[data-dk-afwerking]').forEach((b) => b.addEventListener('click', () => {
+        dk.afwerking = (b as HTMLElement).dataset.dkAfwerking || dk.afwerking;
+        syncConfigUI(); renderStage();
+      }));
+      qa('[data-dk-extra]').forEach((b) => b.addEventListener('click', () => {
+        const v = (b as HTMLElement).dataset.dkExtra || '';
+        if (dk.extras.includes(v)) dk.extras = dk.extras.filter((e) => e !== v);
+        else dk.extras.push(v);
+        syncConfigUI(); renderStage();
+      }));
+      (q('[data-dk-vakken-dec]') as HTMLElement | null)?.addEventListener('click', () => {
+        dk.vakken = Math.max(2, dk.vakken - 1);
+        syncConfigUI(); renderStage();
       });
-      q('[data-savings-calculate]')?.addEventListener('click', () => {
-        if (savingsType) calculateSavings();
+      (q('[data-dk-vakken-inc]') as HTMLElement | null)?.addEventListener('click', () => {
+        dk.vakken = Math.min(5, dk.vakken + 1);
+        syncConfigUI(); renderStage();
+      });
+      (q('[data-dk-breedte]') as HTMLInputElement | null)?.addEventListener('input', (e) => {
+        dk.breedte = Number((e.target as HTMLInputElement).value) || dk.breedte;
+        syncConfigUI(); renderStage();
+      });
+      qa('[data-dak-type]').forEach((b) => b.addEventListener('click', () => {
+        dak.type = (b as HTMLElement).dataset.dakType || dak.type;
+        syncConfigUI(); renderStage();
+        window.setTimeout(() => show('dak_2'), 260);
+      }));
+      qa('[data-dak-isolatie]').forEach((b) => b.addEventListener('click', () => {
+        dak.isolatie = (b as HTMLElement).dataset.dakIsolatie || dak.isolatie;
+        syncConfigUI(); renderStage();
+      }));
+      qa('[data-dak-extra]').forEach((b) => b.addEventListener('click', () => {
+        const v = (b as HTMLElement).dataset.dakExtra || '';
+        if (dak.extras.includes(v)) dak.extras = dak.extras.filter((e) => e !== v);
+        else dak.extras.push(v);
+        syncConfigUI(); renderStage();
+      }));
+      (q('[data-dak-m2]') as HTMLInputElement | null)?.addEventListener('input', (e) => {
+        dak.m2 = Number((e.target as HTMLInputElement).value) || dak.m2;
+        syncConfigUI(); renderStage();
       });
 
-      // Question answers
-      q('[data-step="vraag1"]')?.querySelectorAll('[data-choice]').forEach((b) =>
-        b.addEventListener('click', () => {
-          state.vraag1_tekst = (q('[data-vraag1-tekst]') as HTMLElement)?.textContent?.trim() || '';
-          state.vraag1_antwoord = (b as HTMLElement).dataset.choice!;
-          show('vraag2');
-        }));
-      q('[data-step="vraag2"]')?.querySelectorAll('[data-choice]').forEach((b) =>
-        b.addEventListener('click', () => {
-          state.vraag2_tekst = (q('[data-vraag2-tekst]') as HTMLElement)?.textContent?.trim() || '';
-          state.vraag2_antwoord = (b as HTMLElement).dataset.choice!;
-          show('vraag3');
-        }));
-      q('[data-step="vraag3"]')?.querySelectorAll('[data-choice]').forEach((b) =>
-        b.addEventListener('click', () => {
-          state.vraag3_tekst = 'Wanneer wilt u geholpen worden?';
-          state.vraag3_antwoord = (b as HTMLElement).dataset.choice!;
-          show('contact');
-        }));
+      stageEl.addEventListener('click', (e) => {
+        const t = (e.target as HTMLElement).closest('[data-dk-view]') as HTMLElement | null;
+        if (t) {
+          dk.view = t.dataset.dkView === 'binnen' ? 'binnen' : 'buiten';
+          renderStage();
+        }
+      });
 
-      // Progressive disclosure
+      qa('[data-final]').forEach((b) => b.addEventListener('click', () => {
+        const f = (b as HTMLElement).dataset.final || '';
+        if (f === 'dakkapel') {
+          state.flow = 'dakkapel';
+          state.service = 'Dakkapel samenstellen';
+          state.serviceSlug = 'dakkapel-samenstellen';
+          state.vraag1_tekst = 'Model & Afmeting';
+          state.vraag1_antwoord = `${dk.model} • breedte ${fmtM(dk.breedte)} m`;
+          state.vraag2_tekst = 'Materiaal & Kleuren';
+          state.vraag2_antwoord = `${dk.materiaal} • buitenzijde ${dk.kleurBuiten} • kozijnen ${dk.kleurKozijn}`;
+          state.vraag3_tekst = 'Ramen, Binnenkant & Opties';
+          const ex = dk.extras.length ? ' • opties: ' + dk.extras.join(', ') : '';
+          state.vraag3_antwoord = `${dk.vakken} raamvakken • ${dk.afwerking}${ex}`;
+          lastConfigStep = 'dk_3';
+        } else {
+          state.flow = 'dak';
+          state.service = 'Dak samenstellen';
+          state.serviceSlug = 'dak-samenstellen';
+          state.vraag1_tekst = 'Daktype & Oppervlakte';
+          state.vraag1_antwoord = `${dak.type} • ca. ${dak.m2} m²`;
+          state.vraag2_tekst = 'Dakisolatie';
+          state.vraag2_antwoord = dak.isolatie || 'Geen dakisolatie';
+          state.vraag3_tekst = 'Extra werkzaamheden';
+          state.vraag3_antwoord = dak.extras.length ? dak.extras.join(', ') : 'Geen extra werkzaamheden';
+          lastConfigStep = 'dak_3';
+        }
+        renderSummary();
+        show('contact');
+      }));
+
+      /* ---------- Progressive disclosure ---------- */
       const block2 = q('#lf-block-2') as HTMLElement;
       const block3 = q('#lf-block-3') as HTMLElement;
       const phoneRe = /(\+31|0)\s?6?\s?[\d\s-]{8,}/;
@@ -705,7 +1177,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
       bindInputs(['voornaam', 'achternaam', 'telefoonnummer', 'emailadres', 'adres', 'postcode', 'woonplaats', 'omschrijving', 'fax_number']);
       bindInputs(['sc_voornaam', 'sc_telefoon', 'sc_email', 'sc_omschrijving']);
 
-      // Photo upload + compression
+      /* ---------- Photo upload + canvas compression ---------- */
       const fotoInput = q('#lf-foto') as HTMLInputElement;
       const fotoPreview = q('#lf-foto-preview') as HTMLElement;
       if (fotoInput) {
@@ -757,7 +1229,10 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
       }
       function hideError(elId = 'lf-error') { q(`#${elId}`)?.classList.add('hidden'); }
 
+      /* ---------- Payload ---------- */
       function buildPayload() {
+        const note = ((state as any).omschrijving || (state as any).sc_omschrijving || '').trim();
+        const cfg = configText() ? `Configuratie ${state.service}: ${configText()}` : '';
         return {
           lead_id: 'lead_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
           submitted_at: new Date().toISOString(),
@@ -777,9 +1252,10 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
           email: (state as any).emailadres || (state as any).sc_email || '',
           emailadres: (state as any).emailadres || (state as any).sc_email || '',
           straat: (state as any).adres || '',
+          address: (state as any).adres || '',
           postcode: (state as any).postcode || '',
           woonplaats: (state as any).woonplaats || '',
-          omschrijving: (state as any).omschrijving || (state as any).sc_omschrijving || '',
+          omschrijving: [cfg, note].filter(Boolean).join('\n'),
           service: state.service,
           serviceSlug: state.serviceSlug,
           flow: state.flow || 'standaard',
@@ -820,7 +1296,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
       window.addEventListener('online', flushQueue);
       flushQueue();
 
-      // Submit handlers
+      /* ---------- Submit ---------- */
       const form = scope as HTMLElement;
       form.querySelectorAll('button[type="submit"]').forEach((btn) => {
         btn.addEventListener('click', async (e) => {
@@ -829,7 +1305,6 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
           const errId = isSnel ? 'lf-error-sc' : 'lf-error';
           hideError(errId);
 
-          // Validation
           if (isSnel) {
             if (((state as any).sc_voornaam || '').length < 2) return showError('Vul uw voornaam in.', errId);
             if (!validPhone((state as any).sc_telefoon || '')) return showError('Vul een geldig telefoonnummer in.', errId);
@@ -878,7 +1353,7 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         });
       });
 
-      // WhatsApp direct confirm on success
+      /* ---------- WhatsApp direct confirm ---------- */
       (q('#lf-whatsapp-confirm') as HTMLElement)?.addEventListener('click', () => {
         if (!lastSubmittedPayload) return;
         const p = lastSubmittedPayload;
@@ -901,14 +1376,22 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         window.open(url, '_blank');
       });
 
-      // Reset
+      /* ---------- Reset ---------- */
       (q('#lf-reset-form') as HTMLElement)?.addEventListener('click', () => {
         state.step = '0'; state.flow = 'standaard'; state.service = ''; state.serviceSlug = '';
+        state.voornaam = ''; state.achternaam = ''; state.telefoonnummer = ''; state.emailadres = '';
+        state.adres = ''; state.postcode = ''; state.woonplaats = ''; state.omschrijving = '';
         state.vraag1_tekst = ''; state.vraag1_antwoord = '';
         state.vraag2_tekst = ''; state.vraag2_antwoord = '';
         state.vraag3_tekst = ''; state.vraag3_antwoord = '';
         compressedPhotoBase64 = null; selectedFileName = ''; lastSubmittedPayload = null;
         block2Unlocked = false; block3Unlocked = false;
+        lastConfigStep = '';
+        dk.model = 'Traditioneel'; dk.breedte = 3500; dk.materiaal = 'Keralit';
+        dk.kleurBuiten = 'Antraciet RAL 7016'; dk.kleurBuitenHex = '#383E42';
+        dk.kleurKozijn = 'Wit RAL 9010'; dk.kleurKozijnHex = '#F1ECE1';
+        dk.vakken = 3; dk.afwerking = 'Compleet afgewerkt'; dk.extras = []; dk.view = 'buiten';
+        dak.type = 'Plat dak (EPDM / Bitumen)'; dak.m2 = 55; dak.isolatie = ''; dak.extras = [];
         qa('input').forEach((i) => { (i as HTMLInputElement).value = ''; });
         qa('textarea').forEach((t) => { (t as HTMLTextAreaElement).value = ''; });
         qa('input[type="checkbox"]').forEach((c) => { (c as HTMLInputElement).checked = false; });
@@ -916,18 +1399,38 @@ const vraag2: Record<string, { tekst: string; opties: { label: string; icon: str
         block3.classList.remove('is-open');
         fotoPreview.classList.add('hidden');
         fotoPreview.innerHTML = '';
+        const sum = q('[data-config-summary]') as HTMLElement | null;
+        if (sum) { sum.classList.add('hidden'); sum.innerHTML = ''; }
+        syncConfigUI();
         show('0');
       });
 
-      // Preselect service
-      const preselectedService = (scope as HTMLElement).dataset.preselected || '';
-      if (preselectedService) {
-        state.serviceSlug = preselectedService;
-        const btn = scope.querySelector(`.service-btn[data-service="${preselectedService}"]`) as HTMLElement | null;
-        if (btn) state.service = btn.dataset.serviceName || '';
+      /* ---------- Init ---------- */
+      if (preselectedService.includes('dakkapel')) {
+        state.flow = 'dakkapel';
+        show('dk_1');
+      } else if (/dak|epdm|bitumen|pannen/.test(preselectedService)) {
+        state.flow = 'dak';
+        show('dak_1');
+      } else {
+        const match = services.find((s) => s.slug === preselectedService);
+        if (match) { state.service = match.name; state.serviceSlug = match.slug; }
+        show('0');
       }
+      syncConfigUI();
+      renderStage();
 
-      show('0');
+      /* Optional photoreal roof base layer behind the dormer */
+      if (stageBase) {
+        const probe = new Image();
+        probe.onload = () => {
+          baseReady = true;
+          stageBase.src = '/dak-3d-base.webp';
+          stageBase.classList.remove('hidden');
+          renderStage();
+        };
+        probe.src = '/dak-3d-base.webp';
+      }
     }
   })();
 </script>

@@ -9,21 +9,96 @@ interface Props {
 
 const { preselectedService = '', formId = 'lead-form' } = Astro.props;
 
-const dkUitvoeringen = [
-  { name: 'Antraciet RAL 7016', tag: 'Keralit / Kunststof', hex: '#383E42' },
-  { name: 'Zuiver Wit RAL 9010', tag: 'Keralit / Kunststof', hex: '#F1ECE1' },
-  { name: 'Mat Zwart RAL 9005', tag: 'Strak modern', hex: '#1B1D1F' },
-  { name: 'Crème Wit RAL 9001', tag: 'Klassiek', hex: '#E9E0C9' },
-  { name: 'Natuurlijk Houtlook', tag: 'Hout / Rabat + antraciet kozijn', hex: '#A47148' },
-];
+const showPrices = company.showConfiguratorPrices !== false;
 
-const dkExtras = ['Elektrisch rolluik', 'Inzethorren', 'Ventilatieroosters', 'Ledspots in overstek', 'Triple HR+++ glas'];
-const dakExtraOpties = ['Lood- & zinkwerk', 'Dakgoten vernieuwen', 'Lichtkoepel / Dakraam', 'Schoorsteen renovatie', 'Oude daklaag afvoeren'];
-const dakTypes = [
-  { name: 'Plat dak (EPDM / Bitumen)', sub: 'Strak vernieuwd met EPDM of bitumen' },
-  { name: 'Schuin pannendak', sub: 'Nieuwe pannen, onderbouw en nokvorsten' },
-  { name: 'Aanbouw / Uitbouw', sub: 'Een duurzame dakopbouw voor uw aanbouw' },
+const dkSituaties = [
+  { name: 'Nieuwe dakkapel — Achterzijde', sub: 'Vergunningsvrij • Meest gekozen', price: 0, badge: 'Basis' },
+  { name: 'Nieuwe dakkapel — Voorzijde / Straat', sub: 'Extra afwerking straatzijde', price: 450, badge: '' },
+  { name: 'Bestaande dakkapel vervangen', sub: 'Demontage en nieuwe kapel', price: 850, badge: '' },
+  { name: 'Zijkant woning / Anders', sub: 'Maatwerk op lossing', price: 250, badge: '' },
 ];
+const dkConstructies = [
+  { name: 'Plat dak met EPDM dakbedekking', sub: 'Strak, onderhoudsarm en duurzaam', price: 0, badge: 'Basis' },
+  { name: 'Schuin / slepend pannendak', sub: 'Passend bij traditionele architectuur', price: 1400, badge: '' },
+  { name: 'Nokverhoging (enkel- of dubbelzijdig)', sub: 'Maximale ruimtewinst', price: 4800, badge: '' },
+];
+const dkRuimtes = [
+  { name: '2,50 m — 2 raamvakken', sub: 'Compact en efficiënt', price: 0, badge: 'Basis', vakken: 2 },
+  { name: '3,50 m — 3 raamvakken', sub: 'Populaire middenmaat', price: 1150, badge: '', vakken: 3 },
+  { name: '4,50 m — 4 raamvakken', sub: 'Ruime lichtinval', price: 2200, badge: '', vakken: 4 },
+  { name: '5,50+ m — XXL volledige breedte', sub: 'Volledige dakbreedte', price: 3350, badge: '', vakken: 5 },
+];
+const dkMaterialen = [
+  { name: 'Kunststof Keralit', sub: 'Onderhoudsarm en kleurvast', price: 0, badge: 'Basis' },
+  { name: 'HPL / Trespa', sub: 'Extra kras- en weervast', price: 350, badge: '' },
+  { name: 'Hardhout', sub: 'Natuurlijke uitstraling', price: 650, badge: '' },
+];
+const dkKleuren = [
+  { name: 'Antracietgrijs RAL 7016', hex: '#383E42' },
+  { name: 'Verkeerswit RAL 9016', hex: '#F1ECE1' },
+  { name: 'Crèmewit RAL 9001', hex: '#E9E0C9' },
+  { name: 'Zwartgrijs RAL 9005', hex: '#1B1D1F' },
+  { name: 'Natuurlijk Houtlook', hex: '#A47148' },
+];
+const dkBinnenafwerking = [
+  { name: 'Casco wind- & waterdicht', sub: 'Klaar voor eigen afwerking', price: 0, badge: 'Basis' },
+  { name: 'Compleet binnen afgewerkt', sub: 'Aanrader • Geïsoleerd, voorzetwanden, plafond & vensterbank', price: 1200, badge: 'Aanrader' },
+];
+const dkBeglazing = [
+  { name: 'HR++ Standaard isolatieglas', sub: 'Inbegrepen', price: 0, badge: 'Inbegrepen' },
+  { name: 'HR+++ Triple glas', sub: 'Hoogste isolatiewaarde', price: 350, badge: '' },
+];
+const dkComfortOpties = [
+  { name: 'Elektrisch rolluik', price: 750 },
+  { name: 'Plissé inzethorren', price: 250 },
+  { name: 'Geluiddempende ventilatieroosters', price: 180 },
+  { name: 'Ledspots in overstek', price: 220 },
+  { name: 'Afvoer puin en bouwafval', price: 250 },
+];
+const dkDkImage: Record<string, string> = {
+  'Antracietgrijs RAL 7016': '/configurator/dk-antraciet.png',
+  'Verkeerswit RAL 9016': '/configurator/dk-wit.png',
+  'Crèmewit RAL 9001': '/configurator/dk-creme.png',
+  'Zwartgrijs RAL 9005': '/configurator/dk-zwart.png',
+  'Natuurlijk Houtlook': '/configurator/dk-hout.png',
+};
+
+const dakTypes = [
+  { name: 'Plat dak (Woning of uitbouw)', sub: 'EPDM of bitumen, volledig vernieuwd', image: '/configurator/dak-plat(1).png' },
+  { name: 'Schuin pannendak (Hoofddak)', sub: 'Nieuwe pannen, onderdak en nokvorsten', image: '/configurator/dk-schuin.png' },
+  { name: 'Garage, schuur of overkapping', sub: 'Compacte dakopbouw of vervanging', image: '/configurator/dak-plat(1).png' },
+  { name: 'Combinatie (Plat + Schuin dak)', sub: 'Beide dakvlakken in één project', image: '/configurator/dk-schuin.png' },
+];
+const dakMaterialenPlat = [
+  { name: 'EPDM dakbedekking', sub: 'Naadloos en levenslang', rate: 78, badge: '' },
+  { name: 'Bitumen dakbedekking', sub: 'Bewezen klassieke keuze', rate: 68, badge: '' },
+  { name: 'Advies op locatie', sub: 'Wij adviseren tijdens inspectie', rate: 72, badge: '' },
+];
+const dakMaterialenSchuin = [
+  { name: 'Keramische dakpannen', sub: 'Premium uitstraling en levensduur', rate: 98, badge: '' },
+  { name: 'Betonnen dakpannen', sub: 'Sterk en kostenefficiënt', rate: 76, badge: '' },
+  { name: 'Onderdak, folie & panlatten', sub: 'Alleen de onderbouw vernieuwen', rate: 58, badge: '' },
+];
+const dakOppervlaktes = [
+  { name: '15 – 40 m²', sub: 'Klein dakvlak of uitbouw', mid: 28, badge: '' },
+  { name: '40 – 75 m²', sub: 'Gemiddeld gezinswoningdak', mid: 55, badge: 'Meest gekozen' },
+  { name: '75 – 120 m²', sub: 'Groot dak of helft bovenwoning', mid: 95, badge: '' },
+  { name: '120+ m²', sub: 'Volledige hoofddakrenovatie', mid: 140, badge: '' },
+];
+const dakIsolatie = [
+  { name: 'Direct PIR-dakisolatie meenemen', sub: 'Aanrader • Hét moment bij dakrenovatie + ISDE-subsidie mogelijk', perM2: 48, badge: 'Aanrader' },
+  { name: 'Alleen dakbedekking vernieuwen', sub: 'Bestaande isolatie blijft liggen', perM2: 0, badge: 'Basis' },
+  { name: 'Graag advies tijdens dakinspectie', sub: 'Wij berekenen de terugverdientijd', perM2: 0, badge: 'Basis' },
+];
+const dakWerkzaamheden = [
+  { name: 'Lood- & zinkwerk vernieuwen', price: 450 },
+  { name: 'Dakgoten & regenpijp', price: 550 },
+  { name: 'Daktrimmen / boeidelen', price: 380 },
+  { name: 'Lichtkoepel of dakraam', price: 850 },
+  { name: 'Schoorsteen renovatie', price: 650 },
+  { name: 'Oude daklaag afvoeren', price: 350 },
+];
+const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 – 6 mnd', 'Oriënterend'];
 ---
 
 <div class="lead-form-card relative z-10 bg-white rounded-2xl shadow-[0_18px_45px_rgba(15,23,42,0.14)] border border-slate-300 overflow-hidden" id={formId} data-leadform data-preselected={preselectedService}>
@@ -42,53 +117,57 @@ const dakTypes = [
     </div>
 
     <div data-studio-stage class="hidden mb-4 rounded-xl border border-slate-200 bg-white overflow-hidden relative shadow-xs">
-      <div class="absolute top-2.5 left-2.5 right-2.5 z-10 flex items-start justify-between gap-2 pointer-events-none">
-        <span data-studio-live class="text-[11px] font-bold text-slate-800 bg-slate-100/95 border border-slate-200 px-2.5 py-1 rounded-lg">Antraciet RAL 7016 • 3,50 m</span>
-        <span data-studio-badge class="hidden bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-1 rounded-lg"></span>
+      <div class="bg-slate-900 text-white px-3.5 py-2 flex items-center justify-between gap-2">
+        <span class="min-w-0 flex items-center gap-2">
+          <span data-studio-title class="text-xs font-extrabold whitespace-nowrap">Uw 3D Dakkapel</span>
+          <span data-studio-live class="text-[10px] font-semibold bg-white/10 border border-white/15 px-2 py-0.5 rounded-full truncate"></span>
+        </span>
+        <span class="flex items-center gap-2 shrink-0">
+          <span data-studio-price-label class={`text-[9px] font-bold uppercase tracking-wide text-slate-400 ${showPrices ? '' : 'hidden'}`}>Richtprijs</span>
+          <span data-studio-price class={`text-xs font-extrabold text-emerald-400 tabular-nums ${showPrices ? '' : 'hidden'}`}></span>
+        </span>
       </div>
 
-      <div class="w-full h-52 sm:h-56 bg-white flex items-center justify-center p-3 relative">
-        <img data-studio-image="Antraciet RAL 7016" src="/configurator/dk-antraciet.png" alt="Antraciet 3D dakkapel uitvoering" width="768" height="768" loading="eager" class="hidden max-h-full max-w-full object-contain transition-all duration-200" />
-        <img data-studio-image="Zuiver Wit RAL 9010" src="/configurator/dk-wit.png" alt="Witte 3D dakkapel uitvoering" width="768" height="768" loading="eager" class="hidden max-h-full max-w-full object-contain transition-all duration-200" />
-        <img data-studio-image="Mat Zwart RAL 9005" src="/configurator/dk-zwart.png" alt="Zwarte 3D dakkapel uitvoering" width="768" height="768" loading="eager" class="hidden max-h-full max-w-full object-contain transition-all duration-200" />
-        <img data-studio-image="Crème Wit RAL 9001" src="/configurator/dk-creme.png" alt="Crème 3D dakkapel uitvoering" width="768" height="768" loading="eager" style="transform: scaleX(-1);" class="hidden max-h-full max-w-full object-contain transition-all duration-200" />
-        <img data-studio-image="Natuurlijk Houtlook" src="/configurator/dk-hout.png" alt="Houtlook 3D dakkapel uitvoering" width="768" height="768" loading="eager" class="hidden max-h-full max-w-full object-contain transition-all duration-200" />
-        <img data-studio-image="Plat dak (EPDM / Bitumen)" src="/configurator/dak-plat(1).png" alt="3D studio render van een plat dak met PIR-isolatie" width="768" height="768" loading="eager" class="hidden max-h-full max-w-full object-contain transition-all duration-200" />
-        <img data-studio-image="Schuin pannendak" src="/configurator/dk-schuin.png" alt="3D studio render van een schuin pannendak" width="768" height="768" loading="eager" class="hidden max-h-full max-w-full object-contain transition-all duration-200" />
-        <img data-studio-image="Aanbouw / Uitbouw" src="/configurator/dak-plat(1).png" alt="3D studio render van een aanbouwdak" width="768" height="768" loading="eager" class="hidden max-h-full max-w-full object-contain transition-all duration-200" />
+      <div class="w-full h-48 sm:h-52 bg-white flex items-center justify-center p-2.5 relative">
+        {dkKleuren.map((k) => (
+          <img data-studio-image={k.name} src={dkDkImage[k.name]} alt={`3D dakkapel uitvoering ${k.name}`} width="768" height="768" loading="eager" style={k.name === 'Crèmewit RAL 9001' ? 'transform: scaleX(-1);' : ''} class="hidden max-h-full max-w-full object-contain transition-all duration-200" />
+        ))}
+        {dakTypes.map((t, i) => (
+          <img data-studio-image={t.name} src={t.image} alt={`3D studio render ${t.name}`} width="768" height="768" loading="eager" style={(i === 0 || i === 2) ? 'transform: scaleX(-1);' : ''} class="hidden max-h-full max-w-full object-contain transition-all duration-200" />
+        ))}
       </div>
 
-      <div data-studio-quick-bar class="hidden bg-slate-50 border-t border-slate-100 px-3 py-2 items-center justify-between gap-2">
-        <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 shrink-0">Kleur</span>
-        <div class="flex items-center gap-2">
-          {dkUitvoeringen.map((u) => (
-            <button type="button" data-quick-color={u.name} aria-label={`Kies ${u.name}`} class="w-5 h-5 rounded-full border border-gray-300 transition-all hover:scale-110" style={`background:${u.hex}`}></button>
+      <div class="bg-slate-50 border-t border-slate-100 px-3 py-1.5 flex items-center justify-between gap-2">
+        <div data-studio-quick-bar class="flex items-center gap-2 min-w-0">
+          <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 shrink-0">Kleur</span>
+          {dkKleuren.map((k) => (
+            <button type="button" data-quick-color={k.name} aria-label={`Kies ${k.name}`} class="w-4 h-4 rounded-full border border-gray-300 transition-all hover:scale-110 shrink-0" style={`background:${k.hex}`}></button>
           ))}
         </div>
-        <span class="text-[10px] font-semibold text-slate-500 whitespace-nowrap">Direct bekijken</span>
+        <span data-studio-spec class="text-[10px] font-bold text-slate-600 whitespace-nowrap truncate"></span>
+        <span data-studio-isde class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-100 border border-emerald-200 px-1.5 py-0.5 rounded shrink-0">✓ ISDE-voordeel</span>
       </div>
-      <div data-studio-roof-summary class="hidden bg-slate-50 border-t border-slate-100 px-3 py-2 text-[11px] font-semibold text-slate-600"></div>
     </div>
 
     <div id="lf-views">
       <div data-step="0">
         <h3 class="font-extrabold text-lg text-text-dark">Stel uw dakproject samen</h3>
-        <p class="text-sm text-gray-500 mb-4">Kies uw onderdeel en bekijk direct de 3D uitvoering.</p>
+        <p class="text-sm text-gray-500 mb-4">Kies uw onderdeel en bekijk direct uw 3D uitvoering op maat.</p>
 
         <div class="grid grid-cols-2 gap-3 mb-3">
           <button type="button" data-start-flow="dakkapel" class="flex flex-col justify-between p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
             <span class="w-full h-24 rounded-lg bg-white border border-slate-100 mb-2.5 relative flex items-center justify-center p-1.5 overflow-hidden">
-              <img src="/configurator/dk-antraciet.png" alt="3D Dakkapel samenstellen" width="768" height="768" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" loading="eager" />
+              <img src="/configurator/dk-antraciet.png" alt="3D Dakkapel samenstellen" width="768" height="768" class="h-24 object-contain group-hover:scale-105 transition-transform duration-300" loading="eager" />
               <span class="absolute top-1.5 right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-primary text-white">3D Studio</span>
             </span>
             <span class="font-extrabold text-xs sm:text-sm text-text-dark block">Dakkapel samenstellen</span>
             <span class="flex items-center gap-1.5 mt-1.5 flex-wrap">
               <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#383E42"></span>
               <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#F1ECE1"></span>
-              <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#1B1D1F"></span>
               <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#E9E0C9"></span>
+              <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#1B1D1F"></span>
               <span class="w-3 h-3 rounded-full border border-gray-300" style="background:#A47148"></span>
-              <span class="text-[10px] text-gray-500 font-semibold ml-0.5">5 uitvoeringen</span>
+              <span class="text-[10px] text-gray-500 font-semibold ml-0.5">In 6 klikken</span>
             </span>
           </button>
 
@@ -98,7 +177,7 @@ const dakTypes = [
               <span class="absolute top-1.5 right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white">ISDE</span>
             </span>
             <span class="font-extrabold text-xs sm:text-sm text-text-dark block">Dak samenstellen</span>
-            <span class="text-xs text-gray-500 mt-1 block">Plat, pannen & PIR</span>
+            <span class="text-xs text-gray-500 mt-1 block">Plat dak, pannen & isolatie</span>
           </button>
         </div>
 
@@ -106,105 +185,191 @@ const dakTypes = [
           <span class="w-10 h-10 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0"><Icon name="wrench" class="w-5 h-5" /></span>
           <span class="flex-1 min-w-0">
             <span class="font-bold text-sm text-text-dark block">Lekkage, reparatie of terugbelverzoek</span>
-            <span class="text-xs text-gray-500 block">Direct hulp bij schade, loodwerk of snel contact</span>
+            <span class="text-xs text-gray-500 block">Direct hulp bij schade, loodwerk of snel overleg</span>
           </span>
           <Icon name="arrowRight" class="w-4 h-4 text-gray-400 group-hover:text-brand-primary" />
         </button>
       </div>
 
       <div data-step="dk_1" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Uitvoering & kleur</h3>
-        <p class="text-sm text-gray-500 mb-4">Kies de stijl die bij uw woning past.</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-          {dkUitvoeringen.map((u) => (
-            <button type="button" data-dk-uitvoering={u.name} class="flex items-center gap-3 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint">
-              <span class="w-8 h-8 rounded-full border border-gray-300 shrink-0" style={`background:${u.hex}`}></span>
-              <span class="min-w-0"><span class="block text-xs font-extrabold text-text-dark">{u.name}</span><span class="block text-[10px] text-gray-500 mt-0.5">{u.tag}</span></span>
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Wat is de situatie op uw dak?</h3>
+        <p class="text-sm text-gray-500 mb-4">Wij passen het advies hierop aan.</p>
+        <div class="space-y-2.5" data-auto-advance data-group="dk_situatie">
+          {dkSituaties.map((s) => (
+            <button type="button" data-dk-situatie={s.name} data-price={s.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="home" class="w-5 h-5" /></span>
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{s.name}</span>{s.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{s.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{s.sub}</span></span>
+              {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{s.price ? `+ € ${s.price.toLocaleString('nl-NL')}` : s.badge || 'Basis'}</span>}
+              <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" />
             </button>
           ))}
         </div>
-        <button type="button" data-next="dk_2" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
-          Volgende: Afmeting & Model
-          <Icon name="arrowRight" class="w-4 h-4" />
-        </button>
       </div>
 
       <div data-step="dk_2" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Breedte & model</h3>
-        <p class="text-sm text-gray-500 mb-4">Bepaal de maat en uitstraling van uw dakkapel.</p>
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-bold text-gray-600">Breedte (bandenmaat)</span>
-          <span data-dk-breedte-readout class="text-xs font-extrabold text-white bg-brand-primary rounded-lg px-2.5 py-1">3,50 m</span>
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Welk type dakconstructie heeft uw voorkeur?</h3>
+        <p class="text-sm text-gray-500 mb-4">Bepaalt de uitstraling aan de buitenzijde.</p>
+        <div class="space-y-2.5" data-auto-advance data-group="dk_constructie">
+          {dkConstructies.map((c) => (
+            <button type="button" data-dk-constructie={c.name} data-price={c.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="home" class="w-5 h-5" /></span>
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{c.name}</span>{c.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{c.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{c.sub}</span></span>
+              {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{c.price ? `+ € ${c.price.toLocaleString('nl-NL')}` : 'Basis'}</span>}
+              <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" />
+            </button>
+          ))}
         </div>
-        <input data-dk-breedte type="range" min="2000" max="5500" step="250" value="3500" class="w-full accent-brand-primary" aria-label="Breedte dakkapel" />
-        <div class="flex justify-between text-[10px] text-gray-400 font-semibold mb-4"><span>2,00 m</span><span>5,50 m</span></div>
-        <div class="grid grid-cols-2 gap-2 mb-4">
-          <button type="button" data-dk-model="Traditioneel met overstek" class="p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary"><span class="block text-xs font-extrabold text-text-dark">Traditioneel met overstek</span><span class="block text-[10px] text-gray-500 mt-0.5">Boeiboord en overstek</span></button>
-          <button type="button" data-dk-model="Modern strak kader" class="p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary"><span class="block text-xs font-extrabold text-text-dark">Modern strak kader</span><span class="block text-[10px] text-gray-500 mt-0.5">Minimalistische omlijsting</span></button>
-        </div>
-        <div class="flex items-center justify-between p-3 border-2 border-gray-200 rounded-xl mb-4">
-          <span class="text-sm font-bold text-text-dark">Aantal raamvakken</span>
-          <span class="flex items-center gap-3"><button type="button" data-dk-vakken-dec aria-label="Minder raamvakken" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 font-extrabold">−</button><span data-dk-vakken-n class="font-extrabold text-text-dark w-5 text-center">4</span><button type="button" data-dk-vakken-inc aria-label="Meer raamvakken" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 font-extrabold">+</button></span>
-        </div>
-        <button type="button" data-next="dk_3" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Volgende: Afwerking & Opties <Icon name="arrowRight" class="w-4 h-4" /></button>
       </div>
 
       <div data-step="dk_3" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Binnenkant & extra opties</h3>
-        <p class="text-sm text-gray-500 mb-4">Rond uw dakkapel af met de gewenste afwerking.</p>
-        <div class="grid grid-cols-2 gap-2 mb-4">
-          <button type="button" data-dk-binnen="Compleet binnen afgewerkt" class="p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary"><span class="block text-xs font-extrabold text-text-dark">Compleet binnen afgewerkt</span><span class="block text-[10px] text-gray-500 mt-0.5">Wanden, plafond & dorpel</span></button>
-          <button type="button" data-dk-binnen="Casco wind- & waterdicht" class="p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary"><span class="block text-xs font-extrabold text-text-dark">Casco wind- & waterdicht</span><span class="block text-[10px] text-gray-500 mt-0.5">Klaar voor eigen afwerking</span></button>
-        </div>
-        <div class="grid grid-cols-2 gap-2 mb-4">
-          {dkExtras.map((e) => (
-            <button type="button" data-dk-extra={e} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary"><span class="text-xs font-bold text-text-dark">{e}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Hoeveel extra ruimte wilt u creëren?</h3>
+        <p class="text-sm text-gray-500 mb-4">De breedte bepaalt het aantal raamvakken.</p>
+        <div class="space-y-2.5" data-auto-advance data-group="dk_ruimte">
+          {dkRuimtes.map((r) => (
+            <button type="button" data-dk-ruimte={r.name} data-price={r.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="home" class="w-5 h-5" /></span>
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{r.name}</span>{r.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{r.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{r.sub}</span></span>
+              {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{r.price ? `+ € ${r.price.toLocaleString('nl-NL')}` : 'Basis'}</span>}
+              <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" />
+            </button>
           ))}
         </div>
-        <button type="button" data-final="dakkapel" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Laatste stap: Uw gegevens <Icon name="arrowRight" class="w-4 h-4" /></button>
+      </div>
+
+      <div data-step="dk_4" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Kies het gewenste materiaal en de kleur</h3>
+        <p class="text-sm text-gray-500 mb-4">De 3D studio preview past direct mee.</p>
+        <div class="space-y-2.5 mb-3" data-group="dk_materiaal">
+          {dkMaterialen.map((m) => (
+            <button type="button" data-dk-materiaal={m.name} data-price={m.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{m.name}</span>{m.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{m.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{m.sub}</span></span>
+              {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{m.price ? `+ € ${m.price.toLocaleString('nl-NL')}` : 'Basis'}</span>}
+            </button>
+          ))}
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4" data-group="dk_kleur">
+          {dkKleuren.map((k) => (
+            <button type="button" data-dk-kleur={k.name} class="p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary group">
+              <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full border border-gray-300 shrink-0" style={`background:${k.hex}`}></span><span class="block text-[10px] font-extrabold text-text-dark leading-tight">{k.name}</span></span>
+            </button>
+          ))}
+        </div>
+        <button type="button" data-next="dk_5" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Kleur bevestigen en verder <Icon name="arrowRight" class="w-4 h-4" /></button>
+      </div>
+
+      <div data-step="dk_5" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Hoe wilt u dat de dakkapel wordt opgeleverd?</h3>
+        <p class="text-sm text-gray-500 mb-4">Kies de binnenafwerking en beglazing.</p>
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Binnenafwerking</p>
+        <div class="space-y-2.5 mb-4" data-group="dk_binnen">
+          {dkBinnenafwerking.map((b) => (
+            <button type="button" data-dk-binnen={b.name} data-price={b.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{b.name}</span>{b.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{b.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{b.sub}</span></span>
+              {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{b.price ? `+ € ${b.price.toLocaleString('nl-NL')}` : 'Basis'}</span>}
+            </button>
+          ))}
+        </div>
+        <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Beglazing</p>
+        <div class="space-y-2.5 mb-4" data-group="dk_glas">
+          {dkBeglazing.map((g) => (
+            <button type="button" data-dk-glas={g.name} data-price={g.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{g.name}</span>{g.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{g.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{g.sub}</span></span>
+              {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{g.price ? `+ € ${g.price.toLocaleString('nl-NL')}` : 'Inbegrepen'}</span>}
+            </button>
+          ))}
+        </div>
+        <button type="button" data-next="dk_6" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Verder naar comfortopties <Icon name="arrowRight" class="w-4 h-4" /></button>
+      </div>
+
+      <div data-step="dk_6" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Welke extra comfortopties wenst u?</h3>
+        <p class="text-sm text-gray-500 mb-4">Meerdere opties mogelijk.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4" data-group="dk_extras">
+          {dkComfortOpties.map((e) => (
+            <button type="button" data-dk-extra={e.name} data-price={e.price} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{e.name}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {e.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
+          ))}
+        </div>
+        <button type="button" data-final="dakkapel" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Verder naar overzicht <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <button type="button" data-dk-standaard class="mt-2.5 w-full text-xs font-bold text-gray-500 hover:text-brand-primary underline transition-colors">Standaard uitvoering aanhouden en door</button>
       </div>
 
       <div data-step="dak_1" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Type dak</h3>
-        <p class="text-sm text-gray-500 mb-4">Kies uw daktype — de studio-render past direct aan.</p>
-        <div class="space-y-2.5">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Om welk dak gaat het?</h3>
+        <p class="text-sm text-gray-500 mb-4">De studio-render past direct mee.</p>
+        <div class="space-y-2.5" data-auto-advance data-group="dak_type">
           {dakTypes.map((t) => (
             <button type="button" data-dak-type={t.name} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group"><span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="home" class="w-5 h-5" /></span><span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{t.name}</span><span class="block text-xs text-gray-500">{t.sub}</span></span><Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" /></button>
           ))}
         </div>
-        <button type="button" data-next="dak_2" class="mt-4 w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Volgende: Oppervlakte & Isolatie <Icon name="arrowRight" class="w-4 h-4" /></button>
       </div>
 
       <div data-step="dak_2" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Oppervlakte & isolatie</h3>
-        <p class="text-sm text-gray-500 mb-4">Bepaal de oppervlakte en kies de dakopbouw.</p>
-        <div class="flex items-center justify-between mb-2"><span class="text-xs font-bold text-gray-600">Oppervlakte dak</span><span data-dak-m2-readout class="text-xs font-extrabold text-white bg-brand-primary rounded-lg px-2.5 py-1">ca. 55 m²</span></div>
-        <input data-dak-m2 type="range" min="15" max="180" step="5" value="55" class="w-full accent-brand-primary" aria-label="Oppervlakte dak" />
-        <div class="flex justify-between text-[10px] text-gray-400 font-semibold mb-3"><span>15 m²</span><span>180 m²</span></div>
-        <div class="space-y-2 my-3">
-          <button type="button" data-dak-isolatie="Inclusief PIR-dakisolatie" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary group"><span class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><Icon name="leaf" class="w-5 h-5" /></span><span class="flex-1"><span class="block text-sm font-bold text-text-dark">Inclusief PIR-dakisolatie</span><span class="block text-xs text-gray-500">Hoogste besparing + ISDE-voordeel</span></span><Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" /></button>
-          <button type="button" data-dak-isolatie="Bestaande dakopbouw vervangen" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary group"><span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="clipboard" class="w-5 h-5" /></span><span class="flex-1"><span class="block text-sm font-bold text-text-dark">Bestaande dakopbouw vervangen</span><span class="block text-xs text-gray-500">Nieuwe, duurzame opbouw</span></span><Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" /></button>
-        </div>
-        <p data-isde-note class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3 mb-3">✓ Hoogste besparing + ISDE-isolatiesubsidie mogelijk</p>
-        <button type="button" data-next="dak_3" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Volgende: Extra werkzaamheden <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Welk materiaal heeft uw voorkeur?</h3>
+        <p class="text-sm text-gray-500 mb-4">Afgestemd op uw gekozen daktype.</p>
+        <div class="space-y-2.5" data-auto-advance data-group="dak_materiaal" data-dak-materiaal-doel></div>
       </div>
 
       <div data-step="dak_3" class="hidden">
-        <h3 class="font-extrabold text-lg text-text-dark mb-1">Extra werkzaamheden</h3>
-        <p class="text-sm text-gray-500 mb-4">Vink aan wat wij direct mee kunnen nemen.</p>
-        <div class="grid grid-cols-2 gap-2 mb-4">
-          {dakExtraOpties.map((e) => (
-            <button type="button" data-dak-extra={e} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary"><span class="text-xs font-bold text-text-dark">{e}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Wat is de geschatte dakoppervlakte?</h3>
+        <p class="text-sm text-gray-500 mb-4">Een ruwe schatting is voldoende.</p>
+        <div class="space-y-2.5" data-auto-advance data-group="dak_oppervlakte">
+          {dakOppervlaktes.map((o) => (
+            <button type="button" data-dak-oppervlakte={o.name} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="home" class="w-5 h-5" /></span>
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{o.name}</span>{o.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{o.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{o.sub}</span></span>
+              <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" />
+            </button>
           ))}
         </div>
-        <button type="button" data-final="dak" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Laatste stap: Uw gegevens <Icon name="arrowRight" class="w-4 h-4" /></button>
+      </div>
+
+      <div data-step="dak_4" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Wilt u direct dakisolatie meenemen?</h3>
+        <p class="text-sm text-gray-500 mb-4">Bij een dakrenovatie is dit hét moment.</p>
+        <div class="space-y-2.5" data-auto-advance data-group="dak_isolatie">
+          {dakIsolatie.map((i) => (
+            <button type="button" data-dak-isolatie={i.name} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+              <span class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><Icon name="leaf" class="w-5 h-5" /></span>
+              <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{i.name}</span>{i.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{i.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{i.sub}</span></span>
+              {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{i.perM2 ? `+ € ${i.perM2}/m²` : 'Basis'}</span>}
+              <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div data-step="dak_5" class="hidden">
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Welke extra werkzaamheden mogen wij meenemen?</h3>
+        <p class="text-sm text-gray-500 mb-4">Meerdere opties mogelijk.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4" data-group="dak_extras">
+          {dakWerkzaamheden.map((e) => (
+            <button type="button" data-dak-extra={e.name} data-price={e.price} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{e.name}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {e.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
+          ))}
+        </div>
+        <button type="button" data-final="dak" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Verder naar overzicht <Icon name="arrowRight" class="w-4 h-4" /></button>
       </div>
 
       <div data-step="contact" class="hidden">
-        <div data-config-summary class="hidden flex items-center gap-3 bg-brand-tint/60 border border-brand-primary/20 rounded-xl p-2.5 mb-4">
-          <img data-config-thumbnail src="/configurator/dk-antraciet.png" alt="Uw gekozen 3D-configuratie" width="48" height="48" class="w-12 h-12 rounded-lg object-contain bg-white shrink-0" />
-          <div class="min-w-0 flex-1"><p class="text-[10px] font-bold uppercase tracking-wide text-brand-primary">Uw configuratie</p><p data-config-summary-text class="text-xs text-text-dark leading-relaxed"></p></div>
-          <button type="button" data-wijzig class="shrink-0 text-xs font-bold text-brand-primary underline">Wijzig</button>
+        <div data-config-summary class="hidden bg-brand-tint/60 border border-brand-primary/20 rounded-xl p-3.5 mb-4">
+          <div class="flex items-center gap-3">
+            <img data-config-thumbnail src="/configurator/dk-antraciet.png" alt="Uw gekozen 3D-configuratie" width="48" height="48" class="w-12 h-12 rounded-lg object-contain bg-white shrink-0" />
+            <div class="min-w-0 flex-1"><p class="text-[10px] font-bold uppercase tracking-wide text-brand-primary">Uw samengestelde specificatie</p><p data-config-summary-text class="text-xs text-text-dark leading-relaxed"></p></div>
+            <button type="button" data-wijzig class="shrink-0 text-xs font-bold text-brand-primary underline">Wijzig</button>
+          </div>
+          <div data-config-chips class="flex flex-wrap gap-1.5 mt-2.5"></div>
+          <div data-config-richtprijs class="hidden mt-2.5 p-2.5 rounded-lg bg-white border border-emerald-200 text-center">
+            <p class="text-[9px] font-bold uppercase tracking-wider text-slate-500">Richtprijs incl. btw</p>
+            <p data-config-richtprijs-waarde class="text-sm font-extrabold text-emerald-700 tabular-nums"></p>
+          </div>
+        </div>
+        <h3 class="font-extrabold text-lg text-text-dark mb-1">Gewenste uitvoertermijn</h3>
+        <p class="text-sm text-gray-500 mb-2.5">Wanneer wilt u het project in planning hebben?</p>
+        <div class="grid grid-cols-2 gap-2 mb-4" data-group="uitvoertermijn">
+          {uitvoertermijnen.map((t) => (
+            <button type="button" data-termijn={t} class="p-2.5 border-2 border-gray-200 bg-white rounded-xl text-xs font-bold text-text-dark transition-all hover:border-brand-primary group">
+              {t}
+            </button>
+          ))}
         </div>
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Waar mogen wij de offerte heen sturen?</h3>
         <p class="text-sm text-gray-500 mb-4">Wij nemen zo snel mogelijk contact met u op.</p>
@@ -242,14 +407,17 @@ const dakTypes = [
       const q = <T extends Element>(selector: string): T => scope.querySelector(selector) as T;
       const qa = (selector: string): NodeListOf<Element> => scope.querySelectorAll(selector);
       const preselectedService = (scope as HTMLElement).dataset.preselected || '';
+      const showPrices = company.showConfiguratorPrices !== false;
+
       const state = {
         step: '0', flow: 'standaard', service: '', serviceSlug: '',
         voornaam: '', achternaam: '', telefoonnummer: '', emailadres: '', adres: '', postcode: '', woonplaats: '', omschrijving: '', fax_number: '',
         sc_voornaam: '', sc_telefoon: '', sc_email: '', sc_omschrijving: '',
         vraag1_tekst: '', vraag1_antwoord: '', vraag2_tekst: '', vraag2_antwoord: '', vraag3_tekst: '', vraag3_antwoord: '',
+        uitvoertermijn: '',
       };
-      const dk = { uitvoering: 'Antraciet RAL 7016', breedte: 3500, model: 'Traditioneel met overstek', vakken: 4, binnen: 'Compleet binnen afgewerkt', extras: [] as string[] };
-      const dak = { type: 'Plat dak (EPDM / Bitumen)', m2: 55, isolatie: '', extras: [] as string[] };
+      const dk = { situatie: '', constructie: '', ruimte: '', materiaal: 'Kunststof Keralit', kleur: 'Antracietgrijs RAL 7016', binnen: 'Compleet binnen afgewerkt', glas: 'HR++ Standaard isolatieglas', extras: [] as string[] };
+      const dak = { type: 'Plat dak (Woning of uitbouw)', materiaal: '', oppervlakte: '', isolatie: '', extras: [] as string[] };
       let compressedPhotoBase64: string | null = null;
       let selectedFileName = '';
       let lastSubmittedPayload: any = null;
@@ -257,11 +425,40 @@ const dakTypes = [
       let block3Unlocked = false;
       let lastConfigStep = '';
 
+      const DK_BASE = 7450;
+      const DK_PRICES: Record<string, number> = {
+        'Nieuwe dakkapel — Achterzijde': 0, 'Nieuwe dakkapel — Voorzijde / Straat': 450, 'Bestaande dakkapel vervangen': 850, 'Zijkant woning / Anders': 250,
+        'Plat dak met EPDM dakbedekking': 0, 'Schuin / slepend pannendak': 1400, 'Nokverhoging (enkel- of dubbelzijdig)': 4800,
+        '2,50 m — 2 raamvakken': 0, '3,50 m — 3 raamvakken': 1150, '4,50 m — 4 raamvakken': 2200, '5,50+ m — XXL volledige breedte': 3350,
+        'Kunststof Keralit': 0, 'HPL / Trespa': 350, 'Hardhout': 650,
+        'Casco wind- & waterdicht': 0, 'Compleet binnen afgewerkt': 1200,
+        'HR++ Standaard isolatieglas': 0, 'HR+++ Triple glas': 350,
+        'Elektrisch rolluik': 750, 'Plissé inzethorren': 250, 'Geluiddempende ventilatieroosters': 180, 'Ledspots in overstek': 220, 'Afvoer puin en bouwafval': 250,
+      };
+      const DAK_RATES: Record<string, number> = {
+        'EPDM dakbedekking': 78, 'Bitumen dakbedekking': 68, 'Advies op locatie': 72,
+        'Keramische dakpannen': 98, 'Betonnen dakpannen': 76, 'Onderdak, folie & panlatten': 58,
+      };
+      const DAK_OPP_MID: Record<string, number> = { '15 – 40 m²': 28, '40 – 75 m²': 55, '75 – 120 m²': 95, '120+ m²': 140 };
+      const DAK_ISO_RATE = 48;
+      const DAK_EXTRAS: Record<string, number> = {
+        'Lood- & zinkwerk vernieuwen': 450, 'Dakgoten & regenpijp': 550, 'Daktrimmen / boeidelen': 380, 'Lichtkoepel of dakraam': 850, 'Schoorsteen renovatie': 650, 'Oude daklaag afvoeren': 350,
+      };
+      const DK_IMAGE: Record<string, string> = {
+        'Antracietgrijs RAL 7016': '/configurator/dk-antraciet.png', 'Verkeerswit RAL 9016': '/configurator/dk-wit.png', 'Crèmewit RAL 9001': '/configurator/dk-creme.png', 'Zwartgrijs RAL 9005': '/configurator/dk-zwart.png', 'Natuurlijk Houtlook': '/configurator/dk-hout.png',
+      };
+      const DAK_IMAGE: Record<string, string> = {
+        'Plat dak (Woning of uitbouw)': '/configurator/dak-plat(1).png', 'Schuin pannendak (Hoofddak)': '/configurator/dk-schuin.png', 'Garage, schuur of overkapping': '/configurator/dak-plat(1).png', 'Combinatie (Plat + Schuin dak)': '/configurator/dk-schuin.png',
+      };
+
       const stage = q('[data-studio-stage]') as HTMLElement;
+      const studioTitle = q('[data-studio-title]') as HTMLElement;
       const liveReadout = q('[data-studio-live]') as HTMLElement;
-      const stageBadge = q('[data-studio-badge]') as HTMLElement;
+      const priceLabel = q('[data-studio-price-label]') as HTMLElement;
+      const priceReadout = q('[data-studio-price]') as HTMLElement;
       const quickBar = q('[data-studio-quick-bar]') as HTMLElement;
-      const roofSummary = q('[data-studio-roof-summary]') as HTMLElement;
+      const specTag = q('[data-studio-spec]') as HTMLElement;
+      const isdeTag = q('[data-studio-isde]') as HTMLElement;
       const progressBar = q('#lf-progress') as HTMLElement;
       const pct = q('#lf-progress-pct') as HTMLElement;
       const back = q('#lf-back') as HTMLElement;
@@ -269,14 +466,42 @@ const dakTypes = [
       const footer = q('#lf-footer') as HTMLElement;
       const views = qa('[data-step]');
 
-      const progress: Record<string, number> = { '0': 8, dk_1: 25, dk_2: 45, dk_3: 65, dak_1: 25, dak_2: 45, dak_3: 65, contact: 80, snel_contact: 80, success: 100 };
-      const labels: Record<string, string> = { '0': 'Start', dk_1: 'Stap 1 van 4', dk_2: 'Stap 2 van 4', dk_3: 'Stap 3 van 4', dak_1: 'Stap 1 van 4', dak_2: 'Stap 2 van 4', dak_3: 'Stap 3 van 4', contact: 'Laatste stap', snel_contact: 'Laatste stap', success: 'Voltooid' };
+      const progress: Record<string, number> = { '0': 8, dk_1: 15, dk_2: 25, dk_3: 35, dk_4: 45, dk_5: 55, dk_6: 65, dak_1: 18, dak_2: 32, dak_3: 46, dak_4: 60, dak_5: 72, contact: 80, snel_contact: 80, success: 100 };
+      const labels: Record<string, string> = {
+        '0': 'Start',
+        dk_1: 'Stap 1 van 7', dk_2: 'Stap 2 van 7', dk_3: 'Stap 3 van 7', dk_4: 'Stap 4 van 7', dk_5: 'Stap 5 van 7', dk_6: 'Stap 6 van 7',
+        dak_1: 'Stap 1 van 6', dak_2: 'Stap 2 van 6', dak_3: 'Stap 3 van 6', dak_4: 'Stap 4 van 6', dak_5: 'Stap 5 van 6',
+        contact: 'Laatste stap', snel_contact: 'Laatste stap', success: 'Voltooid',
+      };
 
       function esc(value: string): string { return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-      function fmtM(value: number): string { return (value / 1000).toFixed(2).replace('.', ','); }
-      function stageActive(): boolean { return ['dk_1', 'dk_2', 'dk_3', 'dak_1', 'dak_2', 'dak_3'].includes(state.step); }
-      function imageKey(): string { return state.flow === 'dakkapel' ? dk.uitvoering : dak.type; }
-      function imagePath(): string { return state.flow === 'dakkapel' ? `/configurator/${({ 'Antraciet RAL 7016': 'dk-antraciet.png', 'Zuiver Wit RAL 9010': 'dk-wit.png', 'Mat Zwart RAL 9005': 'dk-zwart.png', 'Crème Wit RAL 9001': 'dk-creme.png', 'Natuurlijk Houtlook': 'dk-hout.png' } as Record<string, string>)[dk.uitvoering]}` : dak.type === 'Schuin pannendak' ? '/configurator/dk-schuin.png' : '/configurator/dak-plat(1).png'; }
+      function fmtEuro(value: number): string { return '€ ' + Math.round(value).toLocaleString('nl-NL'); }
+      function priceBandwidth(total: number): string {
+        const low = Math.round((total * 0.97) / 50) * 50;
+        const high = Math.round((total * 1.05) / 50) * 50;
+        return `${fmtEuro(low)} – ${fmtEuro(high)} incl. btw`;
+      }
+      function stageActive(): boolean { return ['dk_1', 'dk_2', 'dk_3', 'dk_4', 'dk_5', 'dk_6', 'dak_1', 'dak_2', 'dak_3', 'dak_4', 'dak_5'].includes(state.step); }
+      function dkTotal(): number {
+        let total = DK_BASE;
+        [dk.situatie, dk.constructie, dk.ruimte, dk.materiaal, dk.binnen, dk.glas].forEach((key) => { total += DK_PRICES[key] || 0; });
+        dk.extras.forEach((extra) => { total += DK_PRICES[extra] || 0; });
+        return total;
+      }
+      function dakMateriaalRate(): number { return DAK_RATES[dak.materiaal] || 0; }
+      function dakTotal(): number {
+        const mid = DAK_OPP_MID[dak.oppervlakte] || 0;
+        if (!mid) return 0;
+        const isoRate = dak.isolatie === 'Direct PIR-dakisolatie meenemen' ? DAK_ISO_RATE : 0;
+        let total = mid * (dakMateriaalRate() + isoRate);
+        dak.extras.forEach((extra) => { total += DAK_EXTRAS[extra] || 0; });
+        return total;
+      }
+      function configTotal(): number { return state.flow === 'dakkapel' ? dkTotal() : state.flow === 'dak' ? dakTotal() : 0; }
+      function imagePath(): string {
+        if (state.flow === 'dakkapel') return DK_IMAGE[dk.kleur] || DK_IMAGE['Antracietgrijs RAL 7016'];
+        return DAK_IMAGE[dak.type] || DAK_IMAGE['Plat dak (Woning of uitbouw)'];
+      }
 
       function markActive(selector: string, dataKey: string, current: string): void {
         qa(selector).forEach((element) => {
@@ -298,59 +523,79 @@ const dakTypes = [
         });
       }
       function syncConfigUI(): void {
-        markActive('[data-dk-uitvoering]', 'dkUitvoering', dk.uitvoering);
-        markActive('[data-dk-model]', 'dkModel', dk.model);
+        markActive('[data-dk-materiaal]', 'dkMateriaal', dk.materiaal);
+        markActive('[data-dk-kleur]', 'dkKleur', dk.kleur);
         markActive('[data-dk-binnen]', 'dkBinnen', dk.binnen);
+        markActive('[data-dk-glas]', 'dkGlas', dk.glas);
         markActive('[data-dak-type]', 'dakType', dak.type);
         markActive('[data-dak-isolatie]', 'dakIsolatie', dak.isolatie);
+        markActive('[data-termijn]', 'termijn', state.uitvoertermijn);
         markChips('[data-dk-extra]', 'dkExtra', dk.extras);
         markChips('[data-dak-extra]', 'dakExtra', dak.extras);
-        qa('[data-quick-color]').forEach((element) => { const button = element as HTMLElement; button.style.boxShadow = button.dataset.quickColor === dk.uitvoering ? '0 0 0 2px #fff, 0 0 0 4px var(--brand)' : ''; });
-        const width = q('[data-dk-breedte]') as HTMLInputElement | null; if (width) width.value = String(dk.breedte);
-        const widthReadout = q('[data-dk-breedte-readout]') as HTMLElement | null; if (widthReadout) widthReadout.textContent = `${fmtM(dk.breedte)} m`;
-        const bays = q('[data-dk-vakken-n]') as HTMLElement | null; if (bays) bays.textContent = String(dk.vakken);
-        const area = q('[data-dak-m2]') as HTMLInputElement | null; if (area) area.value = String(dak.m2);
-        const areaReadout = q('[data-dak-m2-readout]') as HTMLElement | null; if (areaReadout) areaReadout.textContent = `ca. ${dak.m2} m²`;
-        const note = q('[data-isde-note]') as HTMLElement | null; note?.classList.toggle('hidden', dak.isolatie !== 'Inclusief PIR-dakisolatie');
+        qa('[data-quick-color]').forEach((element) => { const button = element as HTMLElement; button.style.boxShadow = button.dataset.quickColor === dk.kleur ? '0 0 0 2px #fff, 0 0 0 3px var(--brand)' : ''; });
       }
 
       function updateStudio(): void {
         const active = stageActive();
         stage.classList.toggle('hidden', !active);
         if (!active) return;
-        const key = imageKey();
+        const isDk = state.flow === 'dakkapel';
+        studioTitle.textContent = isDk ? 'Uw 3D Dakkapel' : 'Uw 3D Dakopbouw';
+        const key = isDk ? dk.kleur : dak.type;
         qa('[data-studio-image]').forEach((element) => { (element as HTMLElement).classList.toggle('hidden', (element as HTMLElement).dataset.studioImage !== key); });
-        if (state.flow === 'dakkapel') {
-          liveReadout.textContent = `${dk.uitvoering} • ${fmtM(dk.breedte)} m`;
-          stageBadge.textContent = `${dk.vakken} raamvakken`;
-          stageBadge.classList.remove('hidden');
-          quickBar.classList.remove('hidden'); quickBar.classList.add('flex');
-          roofSummary.classList.add('hidden');
+        quickBar.classList.toggle('hidden', !isDk);
+        if (isDk) {
+          const breedte = (dk.ruimte || '3,50 m — 3 raamvakken').split(' — ')[0];
+          liveReadout.textContent = `${dk.kleur} • ${breedte}`;
+          specTag.textContent = `${dk.materiaal} • ${dk.glas}`;
+          isdeTag.classList.add('hidden');
         } else {
-          liveReadout.textContent = `${dak.type.split(' (')[0]} • ca. ${dak.m2} m²`;
-          stageBadge.textContent = dak.isolatie === 'Inclusief PIR-dakisolatie' ? '✓ ISDE-subsidie mogelijk' : '';
-          stageBadge.classList.toggle('hidden', dak.isolatie !== 'Inclusief PIR-dakisolatie');
-          quickBar.classList.add('hidden'); quickBar.classList.remove('flex');
-          roofSummary.textContent = `${dak.type}  /  ${dak.isolatie || 'Dakopbouw naar wens'}${dak.extras.length ? `  /  ${dak.extras.join(', ')}` : ''}`;
-          roofSummary.classList.remove('hidden');
+          liveReadout.textContent = `${dak.type.split(' (')[0]} • ${dak.oppervlakte || 'Oppervlakte volgt'}`;
+          specTag.textContent = `${dak.materiaal || 'Materiaal volgt'}${dak.isolatie ? ` • ${dak.isolatie}` : ''}`;
+          isdeTag.classList.toggle('hidden', dak.isolatie !== 'Direct PIR-dakisolatie meenemen');
         }
+        const total = isDk ? dkTotal() : dakTotal();
+        const showPrice = showPrices && total > 0;
+        priceLabel.classList.toggle('hidden', !showPrice);
+        priceReadout.classList.toggle('hidden', !showPrice);
+        if (showPrice) priceReadout.textContent = priceBandwidth(total);
       }
 
       function configText(): string {
-        if (state.flow === 'dakkapel') return `${dk.uitvoering} • ${fmtM(dk.breedte)} m • ${dk.model} • ${dk.vakken} raamvakken • ${dk.binnen}${dk.extras.length ? ` • ${dk.extras.join(', ')}` : ''}`;
-        if (state.flow === 'dak') return `${dak.type} • ca. ${dak.m2} m² • ${dak.isolatie || 'Dakopbouw naar wens'}${dak.extras.length ? ` • ${dak.extras.join(', ')}` : ''}`;
+        if (state.flow === 'dakkapel') {
+          return `${dk.situatie} • ${dk.constructie} • ${dk.ruimte} • ${dk.materiaal} • ${dk.kleur} • ${dk.binnen} • ${dk.glas}${dk.extras.length ? ` • ${dk.extras.join(', ')}` : ''}`;
+        }
+        if (state.flow === 'dak') {
+          return `${dak.type} • ${dak.materiaal} • ${dak.oppervlakte} • ${dak.isolatie}${dak.extras.length ? ` • ${dak.extras.join(', ')}` : ''}`;
+        }
         return '';
+      }
+      function configChips(): string[] {
+        if (state.flow === 'dakkapel') return [dk.situatie, dk.constructie, dk.ruimte, dk.materiaal, dk.kleur, dk.binnen, dk.glas, ...dk.extras].filter(Boolean);
+        if (state.flow === 'dak') return [dak.type, dak.materiaal, dak.oppervlakte, dak.isolatie, ...dak.extras].filter(Boolean);
+        return [];
       }
       function renderSummary(): void {
         const card = q('[data-config-summary]') as HTMLElement | null;
         const text = q('[data-config-summary-text]') as HTMLElement | null;
         const thumbnail = q('[data-config-thumbnail]') as HTMLImageElement | null;
+        const chips = q('[data-config-chips]') as HTMLElement | null;
+        const richtBox = q('[data-config-richtprijs]') as HTMLElement | null;
+        const richtWaarde = q('[data-config-richtprijs-waarde]') as HTMLElement | null;
         if (!card || !text || !thumbnail || !configText()) return;
         text.textContent = configText();
         thumbnail.src = imagePath();
-        thumbnail.style.transform = dk.uitvoering === 'Crème Wit RAL 9001' ? 'scaleX(-1)' : '';
-        card.classList.remove('hidden');
-        q('[data-wijzig]')?.addEventListener('click', () => show(lastConfigStep));
+        thumbnail.style.transform = dk.kleur === 'Crèmewit RAL 9001' ? 'scaleX(-1)' : '';
+        if (chips) {
+          chips.innerHTML = configChips().map((chip) => `<span class="inline-block text-[10px] font-bold text-slate-600 bg-white border border-slate-200 rounded-full px-2 py-0.5">${esc(chip)}</span>`).join('');
+        }
+        const total = configTotal();
+        const showPrice = showPrices && total > 0;
+        if (richtBox && richtWaarde) {
+          richtBox.classList.toggle('hidden', !showPrice);
+          if (showPrice) richtWaarde.textContent = priceBandwidth(total);
+        }
+        q('[data-wijzig]')?.addEventListener('click', () => show(lastConfigStep || '0'));
       }
 
       function show(step: string): void {
@@ -362,43 +607,72 @@ const dakTypes = [
         const showBack = step !== '0' && step !== 'success';
         back.classList.toggle('hidden', !showBack); back.classList.toggle('flex', showBack);
         if (step === 'contact') { checkBlocks(); renderSummary(); }
+        if (step === 'dak_2') renderDakMaterialen();
         updateStudio();
       }
 
       back.addEventListener('click', () => {
-        const path = state.flow === 'snel' ? ['0', 'snel_contact'] : state.flow === 'dakkapel' ? ['0', 'dk_1', 'dk_2', 'dk_3', 'contact'] : state.flow === 'dak' ? ['0', 'dak_1', 'dak_2', 'dak_3', 'contact'] : ['0'];
+        const path = state.flow === 'snel' ? ['0', 'snel_contact']
+          : state.flow === 'dakkapel' ? ['0', 'dk_1', 'dk_2', 'dk_3', 'dk_4', 'dk_5', 'dk_6', 'contact']
+          : state.flow === 'dak' ? ['0', 'dak_1', 'dak_2', 'dak_3', 'dak_4', 'dak_5', 'contact']
+          : ['0'];
         const index = path.indexOf(state.step); if (index > 0) show(path[index - 1]);
       });
       qa('[data-start-flow]').forEach((button) => button.addEventListener('click', () => { state.flow = (button as HTMLElement).dataset.startFlow || 'dakkapel'; show(state.flow === 'dakkapel' ? 'dk_1' : 'dak_1'); }));
       qa('[data-goto]').forEach((button) => button.addEventListener('click', () => { state.flow = 'snel'; show('snel_contact'); }));
       qa('[data-next]').forEach((button) => button.addEventListener('click', () => show((button as HTMLElement).dataset.next || '0')));
 
-      qa('[data-dk-uitvoering]').forEach((button) => button.addEventListener('click', () => { dk.uitvoering = (button as HTMLElement).dataset.dkUitvoering || dk.uitvoering; syncConfigUI(); updateStudio(); }));
-      qa('[data-quick-color]').forEach((button) => button.addEventListener('click', () => { dk.uitvoering = (button as HTMLElement).dataset.quickColor || dk.uitvoering; syncConfigUI(); updateStudio(); }));
-      qa('[data-dk-model]').forEach((button) => button.addEventListener('click', () => { dk.model = (button as HTMLElement).dataset.dkModel || dk.model; syncConfigUI(); updateStudio(); }));
-      qa('[data-dk-binnen]').forEach((button) => button.addEventListener('click', () => { dk.binnen = (button as HTMLElement).dataset.dkBinnen || dk.binnen; syncConfigUI(); updateStudio(); }));
+      function renderDakMaterialen(): void {
+        const doel = q('[data-dak-materiaal-doel]') as HTMLElement | null;
+        if (!doel) return;
+        const schuin = dak.type === 'Schuin pannendak (Hoofddak)' || dak.type === 'Combinatie (Plat + Schuin dak)';
+        const opties = schuin ? [
+          { name: 'Keramische dakpannen', sub: 'Premium uitstraling en levensduur', rate: 98 },
+          { name: 'Betonnen dakpannen', sub: 'Sterk en kostenefficiënt', rate: 76 },
+          { name: 'Onderdak, folie & panlatten', sub: 'Alleen de onderbouw vernieuwen', rate: 58 },
+        ] : [
+          { name: 'EPDM dakbedekking', sub: 'Naadloos en levenslang', rate: 78 },
+          { name: 'Bitumen dakbedekking', sub: 'Bewezen klassieke keuze', rate: 68 },
+          { name: 'Advies op locatie', sub: 'Wij adviseren tijdens inspectie', rate: 72 },
+        ];
+        doel.innerHTML = opties.map((o) => `<button type="button" data-dak-materiaal="${esc(o.name)}" data-rate="${o.rate}" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group"><span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">${esc(o.name)}</span><span class="block text-xs text-gray-500 mt-0.5">${esc(o.sub)}</span></span>${showPrices ? `<span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">€ ${o.rate}/m²</span>` : ''}<span class="w-4 h-4 text-gray-300 group-hover:text-brand-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></button>`).join('');
+        doel.querySelectorAll('[data-dak-materiaal]').forEach((button) => button.addEventListener('click', () => {
+          dak.materiaal = (button as HTMLElement).dataset.dakMateriaal || '';
+          updateStudio();
+          show('dak_3');
+        }));
+        markActive('[data-dak-materiaal]', 'dakMateriaal', dak.materiaal);
+      }
+
+      qa('[data-dk-situatie]').forEach((button) => button.addEventListener('click', () => { dk.situatie = (button as HTMLElement).dataset.dkSituatie || ''; markActive('[data-dk-situatie]', 'dkSituatie', dk.situatie); updateStudio(); show('dk_2'); }));
+      qa('[data-dk-constructie]').forEach((button) => button.addEventListener('click', () => { dk.constructie = (button as HTMLElement).dataset.dkConstructie || ''; markActive('[data-dk-constructie]', 'dkConstructie', dk.constructie); updateStudio(); show('dk_3'); }));
+      qa('[data-dk-ruimte]').forEach((button) => button.addEventListener('click', () => { dk.ruimte = (button as HTMLElement).dataset.dkRuimte || ''; markActive('[data-dk-ruimte]', 'dkRuimte', dk.ruimte); updateStudio(); show('dk_4'); }));
+      qa('[data-dk-materiaal]').forEach((button) => button.addEventListener('click', () => { dk.materiaal = (button as HTMLElement).dataset.dkMateriaal || ''; if (dk.materiaal === 'Hardhout') dk.kleur = 'Natuurlijk Houtlook'; syncConfigUI(); updateStudio(); }));
+      qa('[data-dk-kleur]').forEach((button) => button.addEventListener('click', () => { dk.kleur = (button as HTMLElement).dataset.dkKleur || ''; syncConfigUI(); updateStudio(); }));
+      qa('[data-quick-color]').forEach((button) => button.addEventListener('click', () => { dk.kleur = (button as HTMLElement).dataset.quickColor || ''; syncConfigUI(); updateStudio(); }));
+      qa('[data-dk-binnen]').forEach((button) => button.addEventListener('click', () => { dk.binnen = (button as HTMLElement).dataset.dkBinnen || ''; syncConfigUI(); updateStudio(); }));
+      qa('[data-dk-glas]').forEach((button) => button.addEventListener('click', () => { dk.glas = (button as HTMLElement).dataset.dkGlas || ''; syncConfigUI(); updateStudio(); }));
       qa('[data-dk-extra]').forEach((button) => button.addEventListener('click', () => { const value = (button as HTMLElement).dataset.dkExtra || ''; dk.extras = dk.extras.includes(value) ? dk.extras.filter((item) => item !== value) : [...dk.extras, value]; syncConfigUI(); updateStudio(); }));
-      (q('[data-dk-breedte]') as HTMLInputElement | null)?.addEventListener('input', (event) => { dk.breedte = Number((event.target as HTMLInputElement).value); syncConfigUI(); updateStudio(); });
-      (q('[data-dk-vakken-dec]') as HTMLElement | null)?.addEventListener('click', () => { dk.vakken = Math.max(2, dk.vakken - 1); syncConfigUI(); updateStudio(); });
-      (q('[data-dk-vakken-inc]') as HTMLElement | null)?.addEventListener('click', () => { dk.vakken = Math.min(5, dk.vakken + 1); syncConfigUI(); updateStudio(); });
-      qa('[data-dak-type]').forEach((button) => button.addEventListener('click', () => { dak.type = (button as HTMLElement).dataset.dakType || dak.type; syncConfigUI(); updateStudio(); }));
-      qa('[data-dak-isolatie]').forEach((button) => button.addEventListener('click', () => { dak.isolatie = (button as HTMLElement).dataset.dakIsolatie || dak.isolatie; syncConfigUI(); updateStudio(); }));
+      q('[data-dk-standaard]')?.addEventListener('click', () => { dk.extras = []; syncConfigUI(); show('contact'); });
+      qa('[data-dak-type]').forEach((button) => button.addEventListener('click', () => { dak.type = (button as HTMLElement).dataset.dakType || ''; markActive('[data-dak-type]', 'dakType', dak.type); dak.materiaal = ''; updateStudio(); show('dak_2'); }));
+      qa('[data-dak-oppervlakte]').forEach((button) => button.addEventListener('click', () => { dak.oppervlakte = (button as HTMLElement).dataset.dakOppervlakte || ''; markActive('[data-dak-oppervlakte]', 'dakOppervlakte', dak.oppervlakte); updateStudio(); show('dak_4'); }));
+      qa('[data-dak-isolatie]').forEach((button) => button.addEventListener('click', () => { dak.isolatie = (button as HTMLElement).dataset.dakIsolatie || ''; markActive('[data-dak-isolatie]', 'dakIsolatie', dak.isolatie); updateStudio(); show('dak_5'); }));
       qa('[data-dak-extra]').forEach((button) => button.addEventListener('click', () => { const value = (button as HTMLElement).dataset.dakExtra || ''; dak.extras = dak.extras.includes(value) ? dak.extras.filter((item) => item !== value) : [...dak.extras, value]; syncConfigUI(); updateStudio(); }));
-      (q('[data-dak-m2]') as HTMLInputElement | null)?.addEventListener('input', (event) => { dak.m2 = Number((event.target as HTMLInputElement).value); syncConfigUI(); updateStudio(); });
+      qa('[data-termijn]').forEach((button) => button.addEventListener('click', () => { state.uitvoertermijn = (button as HTMLElement).dataset.termijn || ''; markActive('[data-termijn]', 'termijn', state.uitvoertermijn); }));
 
       qa('[data-final]').forEach((button) => button.addEventListener('click', () => {
         if ((button as HTMLElement).dataset.final === 'dakkapel') {
-          state.flow = 'dakkapel'; state.service = 'Dakkapel samenstellen'; state.serviceSlug = 'dakkapel-samenstellen';
-          state.vraag1_tekst = 'Uitvoering & Kleur'; state.vraag1_antwoord = dk.uitvoering;
-          state.vraag2_tekst = 'Breedte & Model'; state.vraag2_antwoord = `${fmtM(dk.breedte)} m • ${dk.model} • ${dk.vakken} raamvakken`;
-          state.vraag3_tekst = 'Binnenkant & Extra Opties'; state.vraag3_antwoord = `${dk.binnen}${dk.extras.length ? ` • ${dk.extras.join(', ')}` : ''}`;
-          lastConfigStep = 'dk_3';
+          state.service = 'Dakkapel samenstellen'; state.serviceSlug = 'dakkapel-samenstellen';
+          state.vraag1_tekst = 'Situatie op dak'; state.vraag1_antwoord = `${dk.situatie} • ${dk.constructie}`;
+          state.vraag2_tekst = 'Ruimte & Materiaal'; state.vraag2_antwoord = `${dk.ruimte} • ${dk.materiaal} • ${dk.kleur}`;
+          state.vraag3_tekst = 'Oplevering & Extra Opties'; state.vraag3_antwoord = `${dk.binnen} • ${dk.glas}${dk.extras.length ? ` • ${dk.extras.join(', ')}` : ''}`;
+          lastConfigStep = 'dk_6';
         } else {
-          state.flow = 'dak'; state.service = 'Dak samenstellen'; state.serviceSlug = 'dak-samenstellen';
-          state.vraag1_tekst = 'Type Dak'; state.vraag1_antwoord = dak.type;
-          state.vraag2_tekst = 'Oppervlakte & Isolatie'; state.vraag2_antwoord = `ca. ${dak.m2} m² • ${dak.isolatie || 'Dakopbouw naar wens'}`;
+          state.service = 'Dak samenstellen'; state.serviceSlug = 'dak-samenstellen';
+          state.vraag1_tekst = 'Type Dak & Materiaal'; state.vraag1_antwoord = `${dak.type} • ${dak.materiaal}`;
+          state.vraag2_tekst = 'Oppervlakte & Isolatie'; state.vraag2_antwoord = `${dak.oppervlakte} • ${dak.isolatie}`;
           state.vraag3_tekst = 'Extra Werkzaamheden'; state.vraag3_antwoord = dak.extras.length ? dak.extras.join(', ') : 'Geen extra werkzaamheden';
-          lastConfigStep = 'dak_3';
+          lastConfigStep = 'dak_5';
         }
         renderSummary(); show('contact');
       }));
@@ -451,13 +725,26 @@ const dakTypes = [
 
       function showError(message: string, id = 'lf-error'): void { const element = q(`#${id}`) as HTMLElement | null; if (element) { element.textContent = message; element.classList.remove('hidden'); } }
       function hideError(id = 'lf-error'): void { q(`#${id}`)?.classList.add('hidden'); }
+      function specSummaryLines(): string[] {
+        const lines: string[] = [];
+        if (state.flow === 'dakkapel') {
+          lines.push('— SAMENGESTELLE DAKKAPEL —', `Situatie: ${dk.situatie}`, `Dakconstructie: ${dk.constructie}`, `Breedte/ruimte: ${dk.ruimte}`, `Materiaal: ${dk.materiaal}`, `Kleur: ${dk.kleur}`, `Binnenafwerking: ${dk.binnen}`, `Beglazing: ${dk.glas}`, `Comfortopties: ${dk.extras.length ? dk.extras.join(', ') : 'Geen'}`);
+        } else if (state.flow === 'dak') {
+          lines.push('— SAMENGESTELDE DAKRENOVATIE —', `Daktype: ${dak.type}`, `Materiaal: ${dak.materiaal}`, `Oppervlakte: ${dak.oppervlakte}`, `Isolatie: ${dak.isolatie}`, `Extra werkzaamheden: ${dak.extras.length ? dak.extras.join(', ') : 'Geen'}`);
+        }
+        const total = configTotal();
+        if (showPrices && total > 0) lines.push(`Richtprijs: ${priceBandwidth(total)}`);
+        if (state.uitvoertermijn) lines.push(`Gewenste uitvoertermijn: ${state.uitvoertermijn}`);
+        return lines;
+      }
       function buildPayload(): any {
         const note = ((state.omschrijving || state.sc_omschrijving) as string).trim();
-        const config = configText() ? `Configuratie ${state.service}: ${configText()}` : '';
+        const summary = specSummaryLines();
+        const config = summary.length ? `Configuratie ${state.service}:\n${summary.join('\n')}` : '';
         return {
           lead_id: 'lead_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7), submitted_at: new Date().toISOString(), lead_type: 'website', client_id: company.clientId, bedrijfsnaam: company.name, ontvanger_email: company.leadEmail, telegram_chat_id: company.telegramChatId || '', portal_url: company.portalUrl || ('https://' + company.clientId + '.leadswebdashagency.nl/api/leads'), review_url: company.reviewUrl || (window.location.origin + '/review'), source_url: window.location.href,
           naam: `${state.voornaam || state.sc_voornaam} ${state.achternaam}`.trim(), voornaam: state.voornaam || state.sc_voornaam, achternaam: state.achternaam, telefoon: state.telefoonnummer || state.sc_telefoon, telefoonnummer: state.telefoonnummer || state.sc_telefoon, email: state.emailadres || state.sc_email, emailadres: state.emailadres || state.sc_email,
-          straat: state.adres || '', address: state.adres || '', postcode: state.postcode || '', woonplaats: state.woonplaats || '', omschrijving: [config, note].filter(Boolean).join('\n'), service: state.service, serviceSlug: state.serviceSlug, flow: state.flow || 'standaard', vraag1_tekst: state.vraag1_tekst || '', vraag1_antwoord: state.vraag1_antwoord || '', vraag2_tekst: state.vraag2_tekst || '', vraag2_antwoord: state.vraag2_antwoord || '', vraag3_tekst: state.vraag3_tekst || '', vraag3_antwoord: state.vraag3_antwoord || '', foto_base64: compressedPhotoBase64 && compressedPhotoBase64.length <= 5242880 ? compressedPhotoBase64 : null, foto_naam: selectedFileName || 'bijlage.jpg', fax_number: state.fax_number || '',
+          straat: state.adres || '', address: state.adres || '', postcode: state.postcode || '', woonplaats: state.woonplaats || '', omschrijving: [config, note].filter(Boolean).join('\n'), service: state.service, serviceSlug: state.serviceSlug, flow: state.flow || 'standaard', vraag1_tekst: state.vraag1_tekst || '', vraag1_antwoord: state.vraag1_antwoord || '', vraag2_tekst: state.vraag2_tekst || '', vraag2_antwoord: state.vraag2_antwoord || '', vraag3_tekst: state.vraag3_tekst || '', vraag3_antwoord: state.vraag3_antwoord || '', uitvoertermijn: state.uitvoertermijn || '', foto_base64: compressedPhotoBase64 && compressedPhotoBase64.length <= 5242880 ? compressedPhotoBase64 : null, foto_naam: selectedFileName || 'bijlage.jpg', fax_number: state.fax_number || '',
         };
       }
       function queueOffline(payload: any): void { try { const key = 'lead_offline_queue'; const queue = JSON.parse(localStorage.getItem(key) || '[]'); queue.push(payload); localStorage.setItem(key, JSON.stringify(queue)); } catch { /* local storage unavailable */ } }
@@ -493,13 +780,17 @@ const dakTypes = [
       q('#lf-whatsapp-confirm')?.addEventListener('click', () => {
         if (!lastSubmittedPayload) return;
         const payload = lastSubmittedPayload; const lines = [`Hallo ${company.name}, ik heb zojuist een aanvraag ingediend via de website:`, '*Klantgegevens:*', `Naam: ${payload.naam}`, `Telefoon: ${payload.telefoon}`, `E-mail: ${payload.email}`, `Adres: ${[payload.straat, payload.postcode, payload.woonplaats].filter(Boolean).join(', ')}`, '*Aanvraagdetails:*', `Dienst: ${payload.service}`, `Type: ${payload.flow}`, `${payload.vraag1_tekst}: ${payload.vraag1_antwoord}`, `${payload.vraag2_tekst}: ${payload.vraag2_antwoord}`, `${payload.vraag3_tekst}: ${payload.vraag3_antwoord}`];
-        if (payload.omschrijving) lines.push(`Toelichting: ${payload.omschrijving}`); if (payload.foto_base64) lines.push('Foto bijgevoegd: Ja');
+        if (payload.uitvoertermijn) lines.push(`Gewenste uitvoertermijn: ${payload.uitvoertermijn}`);
+        const summary = specSummaryLines();
+        if (summary.length) lines.push('*Samengestelde specificatie:*', ...summary);
+        if (payload.omschrijving && !summary.length) lines.push(`Toelichting: ${payload.omschrijving}`); if (payload.foto_base64) lines.push('Foto bijgevoegd: Ja');
         const separator = company.whatsapp.includes('?') ? '&' : '?'; window.open(`${company.whatsapp}${separator}text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
       });
 
       q('#lf-reset-form')?.addEventListener('click', () => {
-        Object.assign(state, { step: '0', flow: 'standaard', service: '', serviceSlug: '', voornaam: '', achternaam: '', telefoonnummer: '', emailadres: '', adres: '', postcode: '', woonplaats: '', omschrijving: '', sc_voornaam: '', sc_telefoon: '', sc_email: '', sc_omschrijving: '', vraag1_tekst: '', vraag1_antwoord: '', vraag2_tekst: '', vraag2_antwoord: '', vraag3_tekst: '', vraag3_antwoord: '' });
-        dk.uitvoering = 'Antraciet RAL 7016'; dk.breedte = 3500; dk.model = 'Traditioneel met overstek'; dk.vakken = 4; dk.binnen = 'Compleet binnen afgewerkt'; dk.extras = []; dak.type = 'Plat dak (EPDM / Bitumen)'; dak.m2 = 55; dak.isolatie = ''; dak.extras = [];
+        Object.assign(state, { step: '0', flow: 'standaard', service: '', serviceSlug: '', voornaam: '', achternaam: '', telefoonnummer: '', emailadres: '', adres: '', postcode: '', woonplaats: '', omschrijving: '', sc_voornaam: '', sc_telefoon: '', sc_email: '', sc_omschrijving: '', vraag1_tekst: '', vraag1_antwoord: '', vraag2_tekst: '', vraag2_antwoord: '', vraag3_tekst: '', vraag3_antwoord: '', uitvoertermijn: '' });
+        dk.situatie = ''; dk.constructie = ''; dk.ruimte = ''; dk.materiaal = 'Kunststof Keralit'; dk.kleur = 'Antracietgrijs RAL 7016'; dk.binnen = 'Compleet binnen afgewerkt'; dk.glas = 'HR++ Standaard isolatieglas'; dk.extras = [];
+        dak.type = 'Plat dak (Woning of uitbouw)'; dak.materiaal = ''; dak.oppervlakte = ''; dak.isolatie = ''; dak.extras = [];
         compressedPhotoBase64 = null; selectedFileName = ''; lastSubmittedPayload = null; lastConfigStep = ''; block2Unlocked = false; block3Unlocked = false;
         qa('input').forEach((input) => { const field = input as HTMLInputElement; if (field.type === 'checkbox') field.checked = false; else field.value = ''; }); qa('textarea').forEach((textarea) => { (textarea as HTMLTextAreaElement).value = ''; });
         block2.classList.remove('is-open'); block3.classList.remove('is-open'); fotoPreview?.classList.add('hidden'); if (fotoPreview) fotoPreview.innerHTML = ''; q('[data-config-summary]')?.classList.add('hidden'); syncConfigUI(); show('0');

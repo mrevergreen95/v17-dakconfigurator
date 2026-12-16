@@ -17,6 +17,7 @@ export const company = {
   postalCode: '6417 CA',
   city: 'Heerlen',
   region: 'Limburg',
+  showConfiguratorPrices: true,
   geo: { lat: 50.8866, lng: 5.9817 },
   kvk: '',
   openingHours: [

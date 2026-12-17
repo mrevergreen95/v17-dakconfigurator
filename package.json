@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/compress-images.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

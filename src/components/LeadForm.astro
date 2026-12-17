@@ -15,7 +15,7 @@ const dkSituaties = [
   { name: 'Nieuwe dakkapel — Achterzijde', sub: 'Vergunningsvrij • Meest gekozen', price: 0, badge: 'Basis' },
   { name: 'Nieuwe dakkapel — Voorzijde / Straat', sub: 'Extra afwerking straatzijde', price: 450, badge: '' },
   { name: 'Bestaande dakkapel vervangen', sub: 'Demontage en nieuwe kapel', price: 850, badge: '' },
-  { name: 'Zijkant woning / Anders', sub: 'Maatwerk op lossing', price: 250, badge: '' },
+  { name: 'Zijkant woning / Anders', sub: 'Maatwerk oplossing', price: 250, badge: '' },
 ];
 const dkConstructies = [
   { name: 'Plat dak met EPDM dakbedekking', sub: 'Strak, onderhoudsarm en duurzaam', price: 0, badge: 'Basis' },
@@ -24,7 +24,7 @@ const dkConstructies = [
 ];
 const dkRuimtes = [
   { name: '2,50 m — 2 raamvakken', sub: 'Compact en efficiënt', price: 0, badge: 'Basis', vakken: 2 },
-  { name: '3,50 m — 3 raamvakken', sub: 'Populaire middenmaat', price: 1150, badge: '', vakken: 3 },
+  { name: '3,50 m — 3 raamvakken', sub: 'Populaire middenmaat', price: 1150, badge: 'Meest gekozen', vakken: 3 },
   { name: '4,50 m — 4 raamvakken', sub: 'Ruime lichtinval', price: 2200, badge: '', vakken: 4 },
   { name: '5,50+ m — XXL volledige breedte', sub: 'Volledige dakbreedte', price: 3350, badge: '', vakken: 5 },
 ];
@@ -55,29 +55,12 @@ const dkComfortOpties = [
   { name: 'Ledspots in overstek', price: 220 },
   { name: 'Afvoer puin en bouwafval', price: 250 },
 ];
-const dkDkImage: Record<string, string> = {
-  'Antracietgrijs RAL 7016': '/configurator/dk-antraciet.png',
-  'Verkeerswit RAL 9016': '/configurator/dk-wit.png',
-  'Crèmewit RAL 9001': '/configurator/dk-creme.png',
-  'Zwartgrijs RAL 9005': '/configurator/dk-zwart.png',
-  'Natuurlijk Houtlook': '/configurator/dk-hout.png',
-};
 
 const dakTypes = [
-  { name: 'Plat dak (Woning of uitbouw)', sub: 'EPDM of bitumen, volledig vernieuwd', image: '/configurator/dak-plat(1).png' },
-  { name: 'Schuin pannendak (Hoofddak)', sub: 'Nieuwe pannen, onderdak en nokvorsten', image: '/configurator/dk-schuin.png' },
-  { name: 'Garage, schuur of overkapping', sub: 'Compacte dakopbouw of vervanging', image: '/configurator/dak-plat(1).png' },
-  { name: 'Combinatie (Plat + Schuin dak)', sub: 'Beide dakvlakken in één project', image: '/configurator/dk-schuin.png' },
-];
-const dakMaterialenPlat = [
-  { name: 'EPDM dakbedekking', sub: 'Naadloos en levenslang', rate: 78, badge: '' },
-  { name: 'Bitumen dakbedekking', sub: 'Bewezen klassieke keuze', rate: 68, badge: '' },
-  { name: 'Advies op locatie', sub: 'Wij adviseren tijdens inspectie', rate: 72, badge: '' },
-];
-const dakMaterialenSchuin = [
-  { name: 'Keramische dakpannen', sub: 'Premium uitstraling en levensduur', rate: 98, badge: '' },
-  { name: 'Betonnen dakpannen', sub: 'Sterk en kostenefficiënt', rate: 76, badge: '' },
-  { name: 'Onderdak, folie & panlatten', sub: 'Alleen de onderbouw vernieuwen', rate: 58, badge: '' },
+  { name: 'Plat dak (Woning of uitbouw)', sub: 'EPDM of bitumen, volledig vernieuwd' },
+  { name: 'Schuin pannendak (Hoofddak)', sub: 'Nieuwe pannen, onderdak en nokvorsten' },
+  { name: 'Garage, schuur of overkapping', sub: 'Compacte dakopbouw of vervanging' },
+  { name: 'Combinatie (Plat + Schuin dak)', sub: 'Beide dakvlakken in één project' },
 ];
 const dakOppervlaktes = [
   { name: '15 – 40 m²', sub: 'Klein dakvlak of uitbouw', mid: 28, badge: '' },
@@ -116,49 +99,61 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       <span class="text-xs font-bold text-brand-primary" id="lf-progress-pct">8%</span>
     </div>
 
-    <div data-studio-stage class="hidden mb-4 rounded-xl border border-slate-200 bg-white overflow-hidden relative shadow-xs">
-      <div class="bg-slate-900 text-white px-3.5 py-2 flex items-center justify-between gap-2">
-        <span class="min-w-0 flex items-center gap-2">
-          <span data-studio-title class="text-xs font-extrabold whitespace-nowrap">Uw 3D Dakkapel</span>
-          <span data-studio-live class="text-[10px] font-semibold bg-white/10 border border-white/15 px-2 py-0.5 rounded-full truncate"></span>
+    <div data-studio-stage class="hidden mb-4 rounded-xl border border-slate-300 bg-slate-900 overflow-hidden relative shadow-sm">
+      <div class="bg-slate-900 text-white px-3.5 py-2 flex items-center justify-between gap-2 border-b border-white/10">
+        <span class="min-w-0 flex-1 flex items-center gap-1.5 overflow-hidden">
+          <span data-studio-title class="text-xs font-extrabold whitespace-nowrap shrink-0">Uw Dakkapel</span>
+          <span data-studio-live class="text-[10px] font-semibold bg-white/10 border border-white/15 px-2 py-0.5 rounded-full truncate min-w-0"></span>
         </span>
-        <span class="flex items-center gap-2 shrink-0">
-          <span data-studio-price-label class={`text-[9px] font-bold uppercase tracking-wide text-slate-400 ${showPrices ? '' : 'hidden'}`}>Richtprijs</span>
-          <span data-studio-price class={`text-xs font-extrabold text-emerald-400 tabular-nums ${showPrices ? '' : 'hidden'}`}></span>
+        <span class="flex items-center gap-1.5 shrink-0">
+          <span data-studio-price-label class={`hidden sm:inline text-[9px] font-bold uppercase tracking-wide text-slate-400 ${showPrices ? '' : '!hidden'}`}>Richtprijs</span>
+          <span data-studio-price class={`text-xs font-extrabold text-emerald-400 tabular-nums whitespace-nowrap ${showPrices ? '' : 'hidden'}`}></span>
         </span>
       </div>
 
-      <div class="w-full h-48 sm:h-52 bg-white flex items-center justify-center p-2.5 relative">
-        {dkKleuren.map((k) => (
-          <img data-studio-image={k.name} src={dkDkImage[k.name]} alt={`3D dakkapel uitvoering ${k.name}`} width="768" height="768" loading="eager" style={k.name === 'Crèmewit RAL 9001' ? 'transform: scaleX(-1);' : ''} class="hidden max-h-full max-w-full object-contain transition-all duration-200" />
-        ))}
-        {dakTypes.map((t, i) => (
-          <img data-studio-image={t.name} src={t.image} alt={`3D studio render ${t.name}`} width="768" height="768" loading="eager" style={(i === 0 || i === 2) ? 'transform: scaleX(-1);' : ''} class="hidden max-h-full max-w-full object-contain transition-all duration-200" />
-        ))}
-      </div>
+      <div class="w-full aspect-[16/9] bg-slate-900 relative overflow-hidden select-none" data-studio-canvas></div>
 
-      <div class="bg-slate-50 border-t border-slate-100 px-3 py-1.5 flex items-center justify-between gap-2">
-        <div data-studio-quick-bar class="flex items-center gap-2 min-w-0">
+      <div class="bg-slate-50 border-t border-slate-200 px-3 py-1.5 flex items-center justify-between gap-2 flex-wrap">
+        <div data-studio-quick-bar class="flex items-center gap-1.5 min-w-0">
           <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 shrink-0">Kleur</span>
           {dkKleuren.map((k) => (
-            <button type="button" data-quick-color={k.name} aria-label={`Kies ${k.name}`} class="w-4 h-4 rounded-full border border-gray-300 transition-all hover:scale-110 shrink-0" style={`background:${k.hex}`}></button>
+            <button type="button" data-quick-color={k.name} aria-label={`Kies ${k.name}`} title={k.name} class="w-4 h-4 rounded-full border border-gray-300 transition-all hover:scale-110 shrink-0 cursor-pointer" style={`background:${k.hex}`}></button>
           ))}
         </div>
-        <span data-studio-spec class="text-[10px] font-bold text-slate-600 whitespace-nowrap truncate"></span>
-        <span data-studio-isde class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-100 border border-emerald-200 px-1.5 py-0.5 rounded shrink-0">✓ ISDE-voordeel</span>
+
+        <div data-studio-roof-toggle class="flex items-center gap-1 shrink-0">
+          <span class="text-[10px] font-bold text-slate-400 mr-0.5">Dakpannen:</span>
+          <button type="button" data-roof-bg="rood" class="text-[10px] font-bold px-1.5 py-0.5 rounded border border-slate-300 bg-white text-slate-700 cursor-pointer transition-colors">Rood</button>
+          <button type="button" data-roof-bg="antraciet" class="text-[10px] font-bold px-1.5 py-0.5 rounded border border-slate-200 bg-transparent text-slate-500 cursor-pointer transition-colors">Antraciet</button>
+        </div>
+
+        <span data-studio-spec class="hidden text-[10px] font-bold text-slate-600 truncate"></span>
+        <span data-studio-isde class="hidden text-[10px] font-bold text-emerald-700 bg-emerald-100 border border-emerald-200 px-1.5 py-0.5 rounded shrink-0">✓ ISDE-subsidie mogelijk</span>
       </div>
     </div>
 
     <div id="lf-views">
       <div data-step="0">
         <h3 class="font-extrabold text-lg text-text-dark">Stel uw dakproject samen</h3>
-        <p class="text-sm text-gray-500 mb-4">Kies uw onderdeel en bekijk direct uw 3D uitvoering op maat.</p>
+        <p class="text-sm text-gray-500 mb-4">Kies uw onderdeel en bekijk direct uw uitvoering op maat.</p>
 
         <div class="grid grid-cols-2 gap-3 mb-3">
           <button type="button" data-start-flow="dakkapel" class="flex flex-col justify-between p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
-            <span class="w-full h-24 rounded-lg bg-white border border-slate-100 mb-2.5 relative flex items-center justify-center p-1.5 overflow-hidden">
-              <img src="/configurator/dk-antraciet.png" alt="3D Dakkapel samenstellen" width="768" height="768" class="h-24 object-contain group-hover:scale-105 transition-transform duration-300" loading="eager" />
-              <span class="absolute top-1.5 right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-primary text-white">3D Studio</span>
+            <span class="w-full h-24 rounded-lg bg-slate-900 border border-slate-200 mb-2.5 relative flex items-center justify-center overflow-hidden">
+              <img src="/configurator/dk-bg-rood.webp" alt="Dakkapel samenstellen" width="560" height="315" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="eager" />
+              <svg viewBox="0 0 240 120" class="relative z-10 w-full h-full" aria-hidden="true">
+                <polygon points="184,32 198,24 198,86 184,92" fill="#23272b" />
+                <polygon points="50,92 198,92 214,100 62,100" fill="rgba(15,23,42,0.38)" />
+                <rect x="44" y="25" width="146" height="8" rx="1" fill="#383E42" />
+                <rect x="42" y="23" width="150" height="2.5" fill="#cbd5e1" />
+                <rect x="50" y="33" width="134" height="58" fill="#383E42" />
+                <rect x="58" y="39" width="118" height="45" fill="#f8fafc" />
+                <rect x="62" y="42" width="35" height="39" fill="#38bdf8" fill-opacity="0.35" stroke="#94a3b8" stroke-width="1" />
+                <rect x="101" y="42" width="36" height="39" fill="#38bdf8" fill-opacity="0.28" stroke="#94a3b8" stroke-width="1" />
+                <rect x="141" y="42" width="31" height="39" fill="#38bdf8" fill-opacity="0.35" stroke="#94a3b8" stroke-width="1" />
+                <rect x="48" y="90" width="138" height="5" rx="1.5" fill="#64748b" />
+              </svg>
+              <span class="absolute top-1.5 right-1.5 z-20 text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-primary text-white shadow-xs">2.5D Studio</span>
             </span>
             <span class="font-extrabold text-xs sm:text-sm text-text-dark block">Dakkapel samenstellen</span>
             <span class="flex items-center gap-1.5 mt-1.5 flex-wrap">
@@ -172,9 +167,22 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
           </button>
 
           <button type="button" data-start-flow="dak" class="flex flex-col justify-between p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
-            <span class="w-full h-24 rounded-lg bg-white border border-slate-100 mb-2.5 relative flex items-center justify-center p-1.5 overflow-hidden">
-              <img src="/configurator/dak-plat(1).png" alt="3D Dakopbouw samenstellen" width="768" height="768" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300" loading="eager" />
-              <span class="absolute top-1.5 right-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white">ISDE</span>
+            <span class="w-full h-24 rounded-lg bg-slate-900 border border-slate-200 mb-2.5 relative flex items-center justify-center overflow-hidden">
+              <img src="/configurator/dak-bg-plat.webp" alt="Dak samenstellen" width="560" height="315" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="eager" />
+              <svg viewBox="0 0 240 120" class="relative z-10 w-full h-full" aria-hidden="true">
+                <g transform="translate(115, 42)">
+                  <polygon points="55,16 95,30 55,44 15,30" fill="#d97706" opacity="0.92" />
+                  <polygon points="15,30 55,44 55,53 15,39" fill="#b45309" />
+                  <polygon points="95,30 55,44 55,53 95,39" fill="#92400e" />
+                  <polygon points="55,6 95,20 55,34 15,20" fill="#facc15" />
+                  <polygon points="15,20 55,34 55,43 15,29" fill="#eab308" />
+                  <polygon points="95,20 55,34 55,43 95,29" fill="#ca8a04" />
+                  <polygon points="55,0 95,14 55,28 15,14" fill="#1e293b" />
+                  <polygon points="15,14 55,28 55,33 15,19" fill="#0f172a" />
+                  <polygon points="95,14 55,28 55,33 95,19" fill="#334155" />
+                </g>
+              </svg>
+              <span class="absolute top-1.5 right-1.5 z-20 text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white shadow-xs">ISDE</span>
             </span>
             <span class="font-extrabold text-xs sm:text-sm text-text-dark block">Dak samenstellen</span>
             <span class="text-xs text-gray-500 mt-1 block">Plat dak, pannen & isolatie</span>
@@ -196,7 +204,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         <p class="text-sm text-gray-500 mb-4">Wij passen het advies hierop aan.</p>
         <div class="space-y-2.5" data-auto-advance data-group="dk_situatie">
           {dkSituaties.map((s) => (
-            <button type="button" data-dk-situatie={s.name} data-price={s.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <button type="button" data-dk-situatie={s.name} data-price={s.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
               <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="home" class="w-5 h-5" /></span>
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{s.name}</span>{s.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{s.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{s.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{s.price ? `+ € ${s.price.toLocaleString('nl-NL')}` : s.badge || 'Basis'}</span>}
@@ -208,10 +216,10 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       <div data-step="dk_2" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Welk type dakconstructie heeft uw voorkeur?</h3>
-        <p class="text-sm text-gray-500 mb-4">Bepaalt de uitstraling aan de buitenzijde.</p>
+        <p class="text-sm text-gray-500 mb-4">De dakopbouw past direct live mee in de tekening.</p>
         <div class="space-y-2.5" data-auto-advance data-group="dk_constructie">
           {dkConstructies.map((c) => (
-            <button type="button" data-dk-constructie={c.name} data-price={c.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <button type="button" data-dk-constructie={c.name} data-price={c.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
               <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="home" class="w-5 h-5" /></span>
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{c.name}</span>{c.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{c.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{c.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{c.price ? `+ € ${c.price.toLocaleString('nl-NL')}` : 'Basis'}</span>}
@@ -223,10 +231,10 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       <div data-step="dk_3" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Hoeveel extra ruimte wilt u creëren?</h3>
-        <p class="text-sm text-gray-500 mb-4">De breedte bepaalt het aantal raamvakken.</p>
+        <p class="text-sm text-gray-500 mb-4">Breedte, raamvakken en maatlijnen schalen direct mee.</p>
         <div class="space-y-2.5" data-auto-advance data-group="dk_ruimte">
           {dkRuimtes.map((r) => (
-            <button type="button" data-dk-ruimte={r.name} data-price={r.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <button type="button" data-dk-ruimte={r.name} data-price={r.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
               <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="home" class="w-5 h-5" /></span>
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{r.name}</span>{r.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{r.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{r.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{r.price ? `+ € ${r.price.toLocaleString('nl-NL')}` : 'Basis'}</span>}
@@ -238,10 +246,10 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       <div data-step="dk_4" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Kies het gewenste materiaal en de kleur</h3>
-        <p class="text-sm text-gray-500 mb-4">De 3D studio preview past direct mee.</p>
+        <p class="text-sm text-gray-500 mb-4">Zijwangen, boeiboord en profielstructuur passen direct mee.</p>
         <div class="space-y-2.5 mb-3" data-group="dk_materiaal">
           {dkMaterialen.map((m) => (
-            <button type="button" data-dk-materiaal={m.name} data-price={m.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <button type="button" data-dk-materiaal={m.name} data-price={m.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{m.name}</span>{m.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{m.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{m.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{m.price ? `+ € ${m.price.toLocaleString('nl-NL')}` : 'Basis'}</span>}
             </button>
@@ -249,21 +257,21 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4" data-group="dk_kleur">
           {dkKleuren.map((k) => (
-            <button type="button" data-dk-kleur={k.name} class="p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary group">
+            <button type="button" data-dk-kleur={k.name} class="p-2.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary group cursor-pointer">
               <span class="flex items-center gap-2"><span class="w-6 h-6 rounded-full border border-gray-300 shrink-0" style={`background:${k.hex}`}></span><span class="block text-[10px] font-extrabold text-text-dark leading-tight">{k.name}</span></span>
             </button>
           ))}
         </div>
-        <button type="button" data-next="dk_5" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Kleur bevestigen en verder <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <button type="button" data-next="dk_5" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Kleur bevestigen en verder <Icon name="arrowRight" class="w-4 h-4" /></button>
       </div>
 
       <div data-step="dk_5" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Hoe wilt u dat de dakkapel wordt opgeleverd?</h3>
-        <p class="text-sm text-gray-500 mb-4">Kies de binnenafwerking en beglazing.</p>
+        <p class="text-sm text-gray-500 mb-4">Kies de binnenafwerking en isolatiebeglazing.</p>
         <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Binnenafwerking</p>
         <div class="space-y-2.5 mb-4" data-group="dk_binnen">
           {dkBinnenafwerking.map((b) => (
-            <button type="button" data-dk-binnen={b.name} data-price={b.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <button type="button" data-dk-binnen={b.name} data-price={b.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{b.name}</span>{b.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{b.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{b.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{b.price ? `+ € ${b.price.toLocaleString('nl-NL')}` : 'Basis'}</span>}
             </button>
@@ -272,33 +280,33 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2">Beglazing</p>
         <div class="space-y-2.5 mb-4" data-group="dk_glas">
           {dkBeglazing.map((g) => (
-            <button type="button" data-dk-glas={g.name} data-price={g.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <button type="button" data-dk-glas={g.name} data-price={g.price} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{g.name}</span>{g.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{g.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{g.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{g.price ? `+ € ${g.price.toLocaleString('nl-NL')}` : 'Inbegrepen'}</span>}
             </button>
           ))}
         </div>
-        <button type="button" data-next="dk_6" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Verder naar comfortopties <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <button type="button" data-next="dk_6" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Verder naar comfortopties <Icon name="arrowRight" class="w-4 h-4" /></button>
       </div>
 
       <div data-step="dk_6" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Welke extra comfortopties wenst u?</h3>
-        <p class="text-sm text-gray-500 mb-4">Meerdere opties mogelijk.</p>
+        <p class="text-sm text-gray-500 mb-4">Klik opties aan om ze direct op uw dakkapel te bekijken.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4" data-group="dk_extras">
           {dkComfortOpties.map((e) => (
-            <button type="button" data-dk-extra={e.name} data-price={e.price} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{e.name}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {e.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
+            <button type="button" data-dk-extra={e.name} data-price={e.price} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary cursor-pointer"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{e.name}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {e.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
           ))}
         </div>
-        <button type="button" data-final="dakkapel" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Verder naar overzicht <Icon name="arrowRight" class="w-4 h-4" /></button>
-        <button type="button" data-dk-standaard class="mt-2.5 w-full text-xs font-bold text-gray-500 hover:text-brand-primary underline transition-colors">Standaard uitvoering aanhouden en door</button>
+        <button type="button" data-final="dakkapel" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Verder naar overzicht <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <button type="button" data-dk-standaard class="mt-2.5 w-full text-xs font-bold text-gray-500 hover:text-brand-primary underline transition-colors cursor-pointer">Standaard uitvoering aanhouden en door</button>
       </div>
 
       <div data-step="dak_1" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Om welk dak gaat het?</h3>
-        <p class="text-sm text-gray-500 mb-4">De studio-render past direct mee.</p>
+        <p class="text-sm text-gray-500 mb-4">De dakvisualisatie en opbouwdoorsnede passen direct mee.</p>
         <div class="space-y-2.5" data-auto-advance data-group="dak_type">
           {dakTypes.map((t) => (
-            <button type="button" data-dak-type={t.name} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group"><span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="home" class="w-5 h-5" /></span><span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{t.name}</span><span class="block text-xs text-gray-500">{t.sub}</span></span><Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" /></button>
+            <button type="button" data-dak-type={t.name} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer"><span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="home" class="w-5 h-5" /></span><span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{t.name}</span><span class="block text-xs text-gray-500">{t.sub}</span></span><Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" /></button>
           ))}
         </div>
       </div>
@@ -314,7 +322,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         <p class="text-sm text-gray-500 mb-4">Een ruwe schatting is voldoende.</p>
         <div class="space-y-2.5" data-auto-advance data-group="dak_oppervlakte">
           {dakOppervlaktes.map((o) => (
-            <button type="button" data-dak-oppervlakte={o.name} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <button type="button" data-dak-oppervlakte={o.name} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
               <span class="w-9 h-9 rounded-lg bg-brand-tint text-brand-primary flex items-center justify-center shrink-0"><Icon name="home" class="w-5 h-5" /></span>
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{o.name}</span>{o.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{o.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{o.sub}</span></span>
               <Icon name="arrowRight" class="w-4 h-4 text-gray-300 group-hover:text-brand-primary" />
@@ -325,10 +333,10 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       <div data-step="dak_4" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Wilt u direct dakisolatie meenemen?</h3>
-        <p class="text-sm text-gray-500 mb-4">Bij een dakrenovatie is dit hét moment.</p>
+        <p class="text-sm text-gray-500 mb-4">Bekijk rechtsonder in de doorsnede direct de PIR-isolatieopbouw.</p>
         <div class="space-y-2.5" data-auto-advance data-group="dak_isolatie">
           {dakIsolatie.map((i) => (
-            <button type="button" data-dak-isolatie={i.name} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group">
+            <button type="button" data-dak-isolatie={i.name} class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer">
               <span class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><Icon name="leaf" class="w-5 h-5" /></span>
               <span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">{i.name}</span>{i.badge && <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-tint text-brand-primary-dark mt-1">{i.badge}</span>}<span class="block text-xs text-gray-500 mt-0.5">{i.sub}</span></span>
               {showPrices && <span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">{i.perM2 ? `+ € ${i.perM2}/m²` : 'Basis'}</span>}
@@ -340,21 +348,26 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       <div data-step="dak_5" class="hidden">
         <h3 class="font-extrabold text-lg text-text-dark mb-1">Welke extra werkzaamheden mogen wij meenemen?</h3>
-        <p class="text-sm text-gray-500 mb-4">Meerdere opties mogelijk.</p>
+        <p class="text-sm text-gray-500 mb-4">Klik onderdelen aan om ze direct op het dak te tonen.</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4" data-group="dak_extras">
           {dakWerkzaamheden.map((e) => (
-            <button type="button" data-dak-extra={e.name} data-price={e.price} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{e.name}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {e.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
+            <button type="button" data-dak-extra={e.name} data-price={e.price} class="flex items-center justify-between gap-2 p-3 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary cursor-pointer"><span class="min-w-0"><span class="text-xs font-bold text-text-dark block">{e.name}</span>{showPrices && <span class="text-[10px] font-bold text-slate-500">+ € {e.price.toLocaleString('nl-NL')}</span>}</span><span data-chip-check class="hidden shrink-0 w-5 h-5 rounded-full bg-brand-primary text-white items-center justify-center"><Icon name="check" class="w-3 h-3" /></span></button>
           ))}
         </div>
-        <button type="button" data-final="dak" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">Verder naar overzicht <Icon name="arrowRight" class="w-4 h-4" /></button>
+        <button type="button" data-final="dak" class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-bold text-sm rounded-xl py-3.5 px-5 shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">Verder naar overzicht <Icon name="arrowRight" class="w-4 h-4" /></button>
       </div>
 
       <div data-step="contact" class="hidden">
         <div data-config-summary class="hidden bg-brand-tint/60 border border-brand-primary/20 rounded-xl p-3.5 mb-4">
-          <div class="flex items-center gap-3">
-            <img data-config-thumbnail src="/configurator/dk-antraciet.png" alt="Uw gekozen 3D-configuratie" width="48" height="48" class="w-12 h-12 rounded-lg object-contain bg-white shrink-0" />
-            <div class="min-w-0 flex-1"><p class="text-[10px] font-bold uppercase tracking-wide text-brand-primary">Uw samengestelde specificatie</p><p data-config-summary-text class="text-xs text-text-dark leading-relaxed"></p></div>
-            <button type="button" data-wijzig class="shrink-0 text-xs font-bold text-brand-primary underline">Wijzig</button>
+          <div class="flex items-start gap-3">
+            <div data-config-preview class="w-28 aspect-[16/9] rounded-lg overflow-hidden bg-slate-900 border border-slate-300 shrink-0 shadow-xs"></div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[10px] font-bold uppercase tracking-wide text-brand-primary">Uw samengestelde specificatie</p>
+                <button type="button" data-wijzig class="shrink-0 text-xs font-bold text-brand-primary underline cursor-pointer">Wijzig</button>
+              </div>
+              <p data-config-summary-text class="text-xs text-text-dark leading-relaxed mt-0.5"></p>
+            </div>
           </div>
           <div data-config-chips class="flex flex-wrap gap-1.5 mt-2.5"></div>
           <div data-config-richtprijs class="hidden mt-2.5 p-2.5 rounded-lg bg-white border border-emerald-200 text-center">
@@ -401,9 +414,10 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
   import { company, services } from '@/lib/data';
 
   (function initLeadForms() {
-    document.querySelectorAll('[data-leadform]').forEach(initWidget);
+    document.querySelectorAll('[data-leadform]').forEach((el, idx) => initWidget(el, idx));
 
-    function initWidget(scope: Element) {
+    function initWidget(scope: Element, widgetIdx: number) {
+      const uid = `cfg${widgetIdx}`;
       const q = <T extends Element>(selector: string): T => scope.querySelector(selector) as T;
       const qa = (selector: string): NodeListOf<Element> => scope.querySelectorAll(selector);
       const preselectedService = (scope as HTMLElement).dataset.preselected || '';
@@ -416,8 +430,25 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         vraag1_tekst: '', vraag1_antwoord: '', vraag2_tekst: '', vraag2_antwoord: '', vraag3_tekst: '', vraag3_antwoord: '',
         uitvoertermijn: '',
       };
-      const dk = { situatie: '', constructie: '', ruimte: '', materiaal: 'Kunststof Keralit', kleur: 'Antracietgrijs RAL 7016', binnen: 'Compleet binnen afgewerkt', glas: 'HR++ Standaard isolatieglas', extras: [] as string[] };
-      const dak = { type: 'Plat dak (Woning of uitbouw)', materiaal: '', oppervlakte: '', isolatie: '', extras: [] as string[] };
+      const dk = {
+        situatie: '',
+        constructie: 'Plat dak met EPDM dakbedekking',
+        ruimte: '3,50 m — 3 raamvakken',
+        materiaal: 'Kunststof Keralit',
+        kleur: 'Antracietgrijs RAL 7016',
+        binnen: 'Compleet binnen afgewerkt',
+        glas: 'HR++ Standaard isolatieglas',
+        extras: [] as string[],
+        dakBg: 'rood' as 'rood' | 'antraciet',
+      };
+      const dak = {
+        type: 'Plat dak (Woning of uitbouw)',
+        materiaal: '',
+        oppervlakte: '',
+        isolatie: '',
+        extras: [] as string[],
+      };
+
       let compressedPhotoBase64: string | null = null;
       let selectedFileName = '';
       let lastSubmittedPayload: any = null;
@@ -444,19 +475,23 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       const DAK_EXTRAS: Record<string, number> = {
         'Lood- & zinkwerk vernieuwen': 450, 'Dakgoten & regenpijp': 550, 'Daktrimmen / boeidelen': 380, 'Lichtkoepel of dakraam': 850, 'Schoorsteen renovatie': 650, 'Oude daklaag afvoeren': 350,
       };
-      const DK_IMAGE: Record<string, string> = {
-        'Antracietgrijs RAL 7016': '/configurator/dk-antraciet.png', 'Verkeerswit RAL 9016': '/configurator/dk-wit.png', 'Crèmewit RAL 9001': '/configurator/dk-creme.png', 'Zwartgrijs RAL 9005': '/configurator/dk-zwart.png', 'Natuurlijk Houtlook': '/configurator/dk-hout.png',
-      };
-      const DAK_IMAGE: Record<string, string> = {
-        'Plat dak (Woning of uitbouw)': '/configurator/dak-plat(1).png', 'Schuin pannendak (Hoofddak)': '/configurator/dk-schuin.png', 'Garage, schuur of overkapping': '/configurator/dak-plat(1).png', 'Combinatie (Plat + Schuin dak)': '/configurator/dk-schuin.png',
+
+      const PALETTES: Record<string, { main: string; hi: string; side: string; deep: string; sash: string; sashStroke: string; isWood?: boolean }> = {
+        'Antracietgrijs RAL 7016': { main: '#383E42', hi: '#4B5358', side: '#262A2E', deep: '#1A1D20', sash: '#F4F3EE', sashStroke: '#CBD5E1' },
+        'Verkeerswit RAL 9016': { main: '#F2EFE9', hi: '#FFFFFF', side: '#D5D0C5', deep: '#B8B2A6', sash: '#FFFFFF', sashStroke: '#CBD5E1' },
+        'Crèmewit RAL 9001': { main: '#EAE0C8', hi: '#F6EFE0', side: '#CBBFA4', deep: '#AE9F80', sash: '#F7F1E3', sashStroke: '#D6CBB2' },
+        'Zwartgrijs RAL 9005': { main: '#1F2124', hi: '#32363B', side: '#141618', deep: '#0B0C0E', sash: '#2A2D32', sashStroke: '#475569' },
+        'Natuurlijk Houtlook': { main: '#9C6639', hi: '#B57B4A', side: '#784C28', deep: '#59371B', sash: '#F4EFE6', sashStroke: '#D6CFC2', isWood: true },
       };
 
       const stage = q('[data-studio-stage]') as HTMLElement;
+      const canvas = q('[data-studio-canvas]') as HTMLElement;
       const studioTitle = q('[data-studio-title]') as HTMLElement;
       const liveReadout = q('[data-studio-live]') as HTMLElement;
       const priceLabel = q('[data-studio-price-label]') as HTMLElement;
       const priceReadout = q('[data-studio-price]') as HTMLElement;
       const quickBar = q('[data-studio-quick-bar]') as HTMLElement;
+      const roofToggle = q('[data-studio-roof-toggle]') as HTMLElement;
       const specTag = q('[data-studio-spec]') as HTMLElement;
       const isdeTag = q('[data-studio-isde]') as HTMLElement;
       const progressBar = q('#lf-progress') as HTMLElement;
@@ -488,7 +523,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         dk.extras.forEach((extra) => { total += DK_PRICES[extra] || 0; });
         return total;
       }
-      function dakMateriaalRate(): number { return DAK_RATES[dak.materiaal] || 0; }
+      function dakMateriaalRate(): number { return DAK_RATES[dak.materiaal] || 78; }
       function dakTotal(): number {
         const mid = DAK_OPP_MID[dak.oppervlakte] || 0;
         if (!mid) return 0;
@@ -498,9 +533,632 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         return total;
       }
       function configTotal(): number { return state.flow === 'dakkapel' ? dkTotal() : state.flow === 'dak' ? dakTotal() : 0; }
-      function imagePath(): string {
-        if (state.flow === 'dakkapel') return DK_IMAGE[dk.kleur] || DK_IMAGE['Antracietgrijs RAL 7016'];
-        return DAK_IMAGE[dak.type] || DAK_IMAGE['Plat dak (Woning of uitbouw)'];
+
+      function buildDakkapelSVG(): string {
+        const pal = PALETTES[dk.kleur] || PALETTES['Antracietgrijs RAL 7016'];
+        const bgUrl = dk.dakBg === 'antraciet' ? '/configurator/dk-bg-antraciet.webp' : '/configurator/dk-bg-rood.webp';
+
+        let vakken = 3;
+        let bodyW = 384;
+        let mmLabel = '3.500 mm';
+        if (dk.ruimte.startsWith('2,50')) { vakken = 2; bodyW = 276; mmLabel = '2.500 mm'; }
+        else if (dk.ruimte.startsWith('4,50')) { vakken = 4; bodyW = 492; mmLabel = '4.500 mm'; }
+        else if (dk.ruimte.startsWith('5,50')) { vakken = 5; bodyW = 604; mmLabel = '5.500+ mm (XXL)'; }
+
+        const cx = 394;
+        const xL = Math.round(cx - bodyW / 2);
+        const xR = Math.round(cx + bodyW / 2);
+        const isSchuin = dk.constructie.startsWith('Schuin');
+        const isNok = dk.constructie.startsWith('Nokverhoging');
+        const yBot = 330;
+        const yTop = isNok ? 132 : 148;
+        const bodyH = yBot - yTop;
+        const cheekW = 26;
+
+        const hasRolluik = dk.extras.includes('Elektrisch rolluik');
+        const hasHor = dk.extras.includes('Plissé inzethorren');
+        const hasRooster = dk.extras.includes('Geluiddempende ventilatieroosters');
+        const hasSpots = dk.extras.includes('Ledspots in overstek');
+        const hasAfvoer = dk.extras.includes('Afvoer puin en bouwafval');
+        const isTriple = dk.glas.includes('Triple');
+        const isCasco = dk.binnen.startsWith('Casco');
+        const isVervangen = dk.situatie === 'Bestaande dakkapel vervangen';
+
+        let claddingLines = '';
+        if (dk.materiaal === 'Kunststof Keralit' || pal.isWood) {
+          const stepY = pal.isWood ? 9 : 13;
+          for (let y = yTop + 10; y < yBot - 4; y += stepY) {
+            claddingLines += `<line x1="${xL}" y1="${y}" x2="${xL + cheekW}" y2="${y}" stroke="rgba(0,0,0,0.22)" stroke-width="1"/>`;
+            claddingLines += `<line x1="${xL}" y1="${y + 1}" x2="${xL + cheekW}" y2="${y + 1}" stroke="rgba(255,255,255,0.12)" stroke-width="0.8"/>`;
+            claddingLines += `<line x1="${xR - cheekW}" y1="${y}" x2="${xR}" y2="${y}" stroke="rgba(0,0,0,0.22)" stroke-width="1"/>`;
+            claddingLines += `<line x1="${xR - cheekW}" y1="${y}" x2="${xR}" y2="${y + 1}" stroke="rgba(255,255,255,0.12)" stroke-width="0.8"/>`;
+          }
+        } else if (dk.materiaal === 'HPL / Trespa') {
+          claddingLines += `<line x1="${xL + cheekW / 2}" y1="${yTop}" x2="${xL + cheekW / 2}" y2="${yBot}" stroke="rgba(0,0,0,0.26)" stroke-width="1"/>`;
+          claddingLines += `<line x1="${xR - cheekW / 2}" y1="${yTop}" x2="${xR - cheekW / 2}" y2="${yBot}" stroke="rgba(0,0,0,0.26)" stroke-width="1"/>`;
+        }
+
+        const ov = 18;
+        let roofCapSVG = '';
+        const tileMain = dk.dakBg === 'antraciet' ? '#363c42' : '#b84a27';
+        const tileDark = dk.dakBg === 'antraciet' ? '#22262b' : '#853118';
+        const tileHi = dk.dakBg === 'antraciet' ? '#525a63' : '#d9653b';
+
+        if (isNok) {
+          const yApex = 30;
+          roofCapSVG += `<polygon points="${xL - 36},${yTop + 8} ${xL - 10},${yApex + 8} ${xR + 24},${yApex + 8} ${xR + 48},${yTop + 8}" fill="${tileMain}" stroke="${tileDark}" stroke-width="1.5"/>`;
+          for (let ty = yApex + 22; ty < yTop + 6; ty += 16) {
+            const t = (ty - (yApex + 8)) / ((yTop + 8) - (yApex + 8));
+            const lx = Math.round((xL - 10) + t * (-26));
+            const rx = Math.round((xR + 24) + t * 24);
+            roofCapSVG += `<line x1="${lx}" y1="${ty}" x2="${rx}" y2="${ty}" stroke="${tileDark}" stroke-width="1.6" opacity="0.7"/>`;
+          }
+          for (let tx = xL - 14; tx <= xR + 22; tx += 22) {
+            roofCapSVG += `<line x1="${tx}" y1="${yApex + 10}" x2="${tx + (tx < cx ? -8 : 8)}" y2="${yTop + 6}" stroke="${tileDark}" stroke-width="1.1" opacity="0.45"/>`;
+          }
+          roofCapSVG += `
+            <rect x="${xL - 14}" y="${yApex}" width="${(xR + 28) - (xL - 14)}" height="11" rx="4" fill="${tileHi}" stroke="${tileDark}" stroke-width="1.4"/>
+            <rect x="${xL - ov}" y="${yTop - 16}" width="${bodyW + ov * 2}" height="18" rx="1.5" fill="url(#${uid}-clad)" stroke="${pal.deep}" stroke-width="1"/>
+            <polygon points="${xR + ov},${yTop - 16} ${xR + ov + 18},${yTop - 25} ${xR + ov + 18},${yTop - 8} ${xR + ov},${yTop + 2}" fill="${pal.side}"/>
+            <rect x="${xL - ov}" y="${yTop}" width="${bodyW + ov * 2}" height="7" fill="${pal.deep}" opacity="0.82"/>
+          `;
+        } else if (isSchuin) {
+          const ySlopeTop = 82;
+          roofCapSVG += `<polygon points="${xL - ov},${yTop - 6} ${xL + 8},${ySlopeTop} ${xR + 14},${ySlopeTop} ${xR + ov + 16},${yTop - 6}" fill="${tileMain}" stroke="${tileDark}" stroke-width="1.4"/>`;
+          for (let ty = ySlopeTop + 13; ty < yTop - 6; ty += 13) {
+            const t = (ty - ySlopeTop) / ((yTop - 6) - ySlopeTop);
+            const lx = Math.round((xL + 8) + t * (-ov - 8));
+            const rx = Math.round((xR + 14) + t * (ov + 2));
+            roofCapSVG += `<line x1="${lx}" y1="${ty}" x2="${rx}" y2="${ty}" stroke="${tileDark}" stroke-width="1.5" opacity="0.72"/>`;
+          }
+          for (let tx = xL + 8; tx <= xR + 10; tx += 20) {
+            roofCapSVG += `<line x1="${tx}" y1="${ySlopeTop + 2}" x2="${tx + (tx < cx ? -6 : 6)}" y2="${yTop - 7}" stroke="${tileDark}" stroke-width="1" opacity="0.45"/>`;
+          }
+          roofCapSVG += `
+            <polygon points="${xR + ov},${yTop - 14} ${xR + ov + 18},${ySlopeTop + 4} ${xR + ov + 18},${ySlopeTop + 18} ${xR + ov},${yTop + 2}" fill="${pal.side}"/>
+            <rect x="${xL - ov}" y="${yTop - 14}" width="${bodyW + ov * 2}" height="16" rx="1.5" fill="url(#${uid}-clad)" stroke="${pal.deep}" stroke-width="1"/>
+            <line x1="${xL - ov}" y1="${yTop - 14}" x2="${xR + ov}" y2="${yTop - 14}" stroke="#cbd5e1" stroke-width="2"/>
+            <rect x="${xL - ov}" y="${yTop}" width="${bodyW + ov * 2}" height="7" fill="${pal.deep}" opacity="0.82"/>
+          `;
+        } else {
+          const fasciaH = 26;
+          const yFascia = yTop - fasciaH;
+          roofCapSVG += `
+            <polygon points="${xL - ov},${yFascia} ${xL - ov + 16},${yFascia - 10} ${xR + ov + 20},${yFascia - 10} ${xR + ov},${yFascia}" fill="#1f242b"/>
+            <polygon points="${xR + ov},${yFascia} ${xR + ov + 20},${yFascia - 10} ${xR + ov + 20},${yTop - 8} ${xR + ov},${yTop + 2}" fill="${pal.side}"/>
+            <rect x="${xL - ov}" y="${yFascia}" width="${bodyW + ov * 2}" height="${fasciaH}" rx="1.5" fill="url(#${uid}-clad)" stroke="${pal.deep}" stroke-width="1"/>
+            ${(dk.materiaal === 'Kunststof Keralit' || pal.isWood) ? `<line x1="${xL - ov + 2}" y1="${yFascia + 13}" x2="${xR + ov - 2}" y2="${yFascia + 13}" stroke="rgba(0,0,0,0.22)" stroke-width="1"/>` : ''}
+            <rect x="${xL - ov - 1}" y="${yFascia - 3.5}" width="${bodyW + ov * 2 + 2}" height="4.5" rx="1" fill="url(#${uid}-alu)"/>
+            <polygon points="${xR + ov},${yFascia - 3.5} ${xR + ov + 20},${yFascia - 13} ${xR + ov + 20},${yFascia - 9.5} ${xR + ov},${yFascia + 1}" fill="#94a3b8"/>
+            <rect x="${xL - ov + 3}" y="${yTop}" width="${bodyW + ov * 2 - 6}" height="7" fill="${pal.deep}" opacity="0.85"/>
+          `;
+        }
+
+        const frameX = xL + cheekW;
+        const frameY = yTop + 10;
+        const frameW = bodyW - cheekW * 2;
+        const frameH = bodyH - 24;
+        const padOuter = 9;
+        const mullion = 8;
+        const innerX = frameX + padOuter;
+        const innerY = frameY + padOuter;
+        const innerW = frameW - padOuter * 2;
+        const innerH = frameH - padOuter * 2;
+        const bayW = (innerW - mullion * (vakken - 1)) / vakken;
+
+        const tiltMap: Record<number, boolean[]> = {
+          2: [true, true],
+          3: [true, false, true],
+          4: [true, false, false, true],
+          5: [true, false, true, false, true],
+        };
+        const tilts = tiltMap[vakken] || [true, false, true];
+
+        let baysSVG = '';
+        for (let i = 0; i < vakken; i++) {
+          const bx = innerX + i * (bayW + mullion);
+          const by = innerY;
+          const isTilt = tilts[i];
+          const sashPad = isTilt ? 7 : 3;
+          const gx = bx + sashPad;
+          const gy = by + sashPad + (hasRooster ? 12 : 0);
+          const gw = bayW - sashPad * 2;
+          const gh = innerH - sashPad * 2 - (hasRooster ? 12 : 0);
+
+          if (isTilt) {
+            baysSVG += `<rect x="${bx}" y="${by}" width="${bayW}" height="${innerH}" fill="${pal.sash}" stroke="${pal.sashStroke}" stroke-width="1.2"/>`;
+          }
+          if (hasRooster) {
+            baysSVG += `
+              <rect x="${bx + 3}" y="${by + 3}" width="${bayW - 6}" height="11" rx="1" fill="#cbd5e1" stroke="#64748b" stroke-width="0.9"/>
+              <line x1="${bx + 7}" y1="${by + 6.5}" x2="${bx + bayW - 7}" y2="${by + 6.5}" stroke="#334155" stroke-width="1.2" stroke-dasharray="5 3"/>
+              <line x1="${bx + 7}" y1="${by + 9.5}" x2="${bx + bayW - 7}" y2="${by + 9.5}" stroke="#475569" stroke-width="1" stroke-dasharray="5 3"/>
+            `;
+          }
+
+          baysSVG += `<rect x="${gx}" y="${gy}" width="${gw}" height="${gh}" fill="url(#${uid}-glass)" stroke="#1e293b" stroke-width="1.5"/>`;
+
+          if (isCasco) {
+            baysSVG += `
+              <rect x="${gx + 2}" y="${gy + 2}" width="${gw - 4}" height="14" fill="#92400e" opacity="0.26"/>
+              <line x1="${gx + gw * 0.35}" y1="${gy + 2}" x2="${gx + gw * 0.35}" y2="${gy + gh - 2}" stroke="#b45309" stroke-width="4" opacity="0.25"/>
+              <line x1="${gx + gw * 0.7}" y1="${gy + 2}" x2="${gx + gw * 0.7}" y2="${gy + gh - 2}" stroke="#b45309" stroke-width="4" opacity="0.22"/>
+            `;
+          } else {
+            baysSVG += `
+              <rect x="${gx + 2}" y="${gy + 2}" width="${gw - 4}" height="12" fill="#f8fafc" opacity="0.22"/>
+              <rect x="${gx + 2}" y="${gy + gh - 8}" width="${gw - 4}" height="6" fill="#ffffff" opacity="0.25"/>
+            `;
+          }
+
+          baysSVG += `<polygon points="${gx + 4},${gy + gh - 4} ${gx + gw * 0.42},${gy + 4} ${gx + gw * 0.62},${gy + 4} ${gx + 20},${gy + gh - 4}" fill="#ffffff" opacity="${isTriple ? '0.24' : '0.16'}"/>`;
+          if (isTriple) {
+            baysSVG += `<rect x="${gx + 3.5}" y="${gy + 3.5}" width="${gw - 7}" height="${gh - 7}" fill="none" stroke="#38bdf8" stroke-width="0.9" opacity="0.45"/>`;
+          }
+
+          if (hasHor && isTilt) {
+            baysSVG += `
+              <rect x="${gx + 1}" y="${gy + 1}" width="${gw * 0.68}" height="${gh - 2}" fill="url(#${uid}-mesh)" opacity="0.65"/>
+              <rect x="${gx + gw * 0.68}" y="${gy + 1}" width="3.5" height="${gh - 2}" fill="#334155"/>
+              <rect x="${gx + gw * 0.68 - 1}" y="${gy + gh / 2 - 7}" width="5.5" height="14" rx="1.5" fill="#94a3b8"/>
+            `;
+          }
+
+          if (isTilt) {
+            const handleLeft = i >= vakken / 2;
+            const hx = handleLeft ? bx + 3.5 : bx + bayW - 6.5;
+            const hy = by + innerH / 2 - 8;
+            const hingeX = handleLeft ? bx + bayW - 4 : bx + 4;
+            const openX = handleLeft ? gx + 3 : gx + gw - 3;
+            baysSVG += `
+              <polyline points="${hingeX},${gy + 3} ${openX},${gy + gh / 2} ${hingeX},${gy + gh - 3}" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1" stroke-dasharray="4 3"/>
+              <polyline points="${gx + 3},${gy + gh - 3} ${gx + gw / 2},${gy + 4} ${gx + gw - 3},${gy + gh - 3}" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="0.9" stroke-dasharray="4 3"/>
+              <rect x="${hx}" y="${hy}" width="3.2" height="15" rx="1.2" fill="#94a3b8" stroke="#475569" stroke-width="0.6"/>
+            `;
+          }
+
+          if (hasRolluik) {
+            const rH = Math.round(innerH * 0.44);
+            baysSVG += `<rect x="${bx + 1}" y="${by + 1}" width="${bayW - 2}" height="${rH}" fill="${pal.main}" stroke="${pal.deep}" stroke-width="1"/>`;
+            for (let ly = by + 7; ly < by + rH - 3; ly += 6) {
+              baysSVG += `<line x1="${bx + 2}" y1="${ly}" x2="${bx + bayW - 2}" y2="${ly}" stroke="rgba(255,255,255,0.22)" stroke-width="0.9"/>`;
+              baysSVG += `<line x1="${bx + 2}" y1="${ly + 1.2}" x2="${bx + bayW - 2}" y2="${ly + 1.2}" stroke="rgba(0,0,0,0.38)" stroke-width="1"/>`;
+            }
+            baysSVG += `<rect x="${bx + 1}" y="${by + rH - 4}" width="${bayW - 2}" height="4" fill="#94a3b8"/>`;
+          }
+        }
+
+        const rolluikBoxSVG = hasRolluik ? `
+          <rect x="${frameX - 2}" y="${yTop + 2}" width="${frameW + 4}" height="12" rx="1.5" fill="${pal.hi}" stroke="${pal.deep}" stroke-width="1"/>
+          <line x1="${frameX}" y1="${yTop + 8}" x2="${frameX + frameW}" y2="${yTop + 8}" stroke="rgba(0,0,0,0.25)" stroke-width="0.9"/>
+        ` : '';
+
+        let spotsSVG = '';
+        if (hasSpots) {
+          const spotCount = Math.min(vakken + 1, 5);
+          for (let s = 0; s < spotCount; s++) {
+            const sx = Math.round((xL - 4) + ((bodyW + 8) * (s + 0.5)) / spotCount);
+            const sy = yTop + 3;
+            spotsSVG += `
+              <polygon points="${sx - 5},${sy} ${sx + 5},${sy} ${sx + 34},${sy + 92} ${sx - 34},${sy + 92}" fill="url(#${uid}-ledcone)" pointer-events="none"/>
+              <ellipse cx="${sx}" cy="${sy}" rx="5.5" ry="2.4" fill="#fef9c3" stroke="#f59e0b" stroke-width="1"/>
+            `;
+          }
+        }
+
+        let wavePath = `M ${xL - 8} ${yBot - 2} L ${xR + 8} ${yBot - 2} L ${xR + 10} ${yBot + 13}`;
+        const waveStep = 22;
+        for (let wx = xR + 10; wx > xL - 10; wx -= waveStep) {
+          const nx = Math.max(xL - 10, wx - waveStep);
+          const mid = (wx + nx) / 2;
+          wavePath += ` Q ${mid} ${yBot + 18}, ${nx} ${yBot + 13}`;
+        }
+        wavePath += ' Z';
+
+        const oldOutlineSVG = isVervangen ? `
+          <rect x="${xL + 18}" y="${yTop + 14}" width="${bodyW - 36}" height="${bodyH - 14}" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="7 5" opacity="0.9"/>
+          <g transform="translate(${cx - 74}, ${yTop - 42})">
+            <rect width="148" height="18" rx="9" fill="#78350f" fill-opacity="0.9" stroke="#fbbf24" stroke-width="1"/>
+            <text x="74" y="12.5" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="800" font-family="Inter,system-ui,sans-serif">BESTAANDE KAPEL SLOPEN</text>
+          </g>
+        ` : '';
+
+        let sitLabel = 'ACHTERZIJDE • VERGUNNINGSVRIJ';
+        if (dk.situatie.includes('Voorzijde')) sitLabel = 'VOORZIJDE • STRAATZIJDE';
+        else if (dk.situatie.includes('vervangen')) sitLabel = 'VERVANGING BESTAANDE KAPEL';
+        else if (dk.situatie.includes('Zijkant')) sitLabel = 'ZIJKANT WONING • MAATWERK';
+
+        const rightBadge = `${isTriple ? 'HR+++ TRIPLE' : 'HR++ GLAS'} • ${isCasco ? 'CASCO' : 'COMPLEET AFGEWERKT'}${hasAfvoer ? ' • AFVOER PUIN' : ''}`;
+
+        const dimY = 368;
+        const dimX = Math.max(24, xL - 28);
+
+        return `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D Dakkapel configuratie op maat">
+            <defs>
+              <linearGradient id="${uid}-clad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${pal.hi}"/>
+                <stop offset="35%" stop-color="${pal.main}"/>
+                <stop offset="100%" stop-color="${pal.side}"/>
+              </linearGradient>
+              <linearGradient id="${uid}-alu" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="50%" stop-color="#94a3b8"/>
+                <stop offset="100%" stop-color="#475569"/>
+              </linearGradient>
+              <linearGradient id="${uid}-lead" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7c8591"/>
+                <stop offset="55%" stop-color="#555d67"/>
+                <stop offset="100%" stop-color="#373c44"/>
+              </linearGradient>
+              <linearGradient id="${uid}-glass" x1="0" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="${isTriple ? '#1e3a5f' : '#1e293b'}"/>
+                <stop offset="48%" stop-color="${isTriple ? '#0f2942' : '#0f172a'}"/>
+                <stop offset="100%" stop-color="#1e3a52"/>
+              </linearGradient>
+              <radialGradient id="${uid}-ledcone" cx="50%" cy="0%" r="95%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.62"/>
+                <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="${uid}-mesh" width="4" height="4" patternUnits="userSpaceOnUse">
+                <path d="M 4 0 L 0 0 0 4" fill="none" stroke="#0f172a" stroke-width="0.8"/>
+              </pattern>
+              <filter id="${uid}-shadow" x="-20%" y="-20%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="7"/>
+              </filter>
+            </defs>
+
+            <image href="${bgUrl}" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+            <rect x="0" y="388" width="800" height="62" fill="#0f172a" fill-opacity="0.48"/>
+
+            ${oldOutlineSVG}
+
+            <polygon points="${xR},${yTop + 8} ${xR + 54},${yTop + 34} ${xR + 48},${yBot + 22} ${xL + 16},${yBot + 22} ${xL},${yBot}" fill="#090d16" opacity="0.48" filter="url(#${uid}-shadow)"/>
+            <polygon points="${xR},${yTop} ${xR + 20},${yTop - 12} ${xR + 14},${yBot - 18} ${xR},${yBot}" fill="${pal.side}" stroke="${pal.deep}" stroke-width="1"/>
+
+            <rect x="${xL}" y="${yTop}" width="${bodyW}" height="${bodyH}" fill="url(#${uid}-clad)" stroke="${pal.deep}" stroke-width="1.2"/>
+            ${claddingLines}
+
+            <rect x="${frameX}" y="${frameY}" width="${frameW}" height="${frameH}" fill="${pal.sash}" stroke="#64748b" stroke-width="1.2"/>
+            <rect x="${innerX - 2}" y="${innerY - 2}" width="${innerW + 4}" height="${innerH + 4}" fill="${pal.sash}" stroke="#94a3b8" stroke-width="0.8"/>
+            <polygon points="${frameX - 3},${frameY + frameH} ${frameX + frameW + 3},${frameY + frameH} ${frameX + frameW + 6},${frameY + frameH + 6} ${frameX - 6},${frameY + frameH + 6}" fill="url(#${uid}-alu)"/>
+
+            ${baysSVG}
+            ${rolluikBoxSVG}
+            ${roofCapSVG}
+            ${spotsSVG}
+
+            <path d="${wavePath}" fill="url(#${uid}-lead)" stroke="#272b30" stroke-width="1"/>
+            <line x1="${xL - 7}" y1="${yBot}" x2="${xR + 7}" y2="${yBot}" stroke="#cbd5e1" stroke-width="1" opacity="0.55"/>
+
+            <g stroke="#f8fafc" stroke-width="1.4" opacity="0.92">
+              <line x1="${xL}" y1="${yBot + 18}" x2="${xL}" y2="${dimY + 6}"/>
+              <line x1="${xR}" y1="${yBot + 18}" x2="${xR}" y2="${dimY + 6}"/>
+              <line x1="${xL + 4}" y1="${dimY}" x2="${xR - 4}" y2="${dimY}"/>
+              <polyline points="${xL + 11},${dimY - 4} ${xL + 3},${dimY} ${xL + 11},${dimY + 4}" fill="none"/>
+              <polyline points="${xR - 11},${dimY - 4} ${xR - 3},${dimY} ${xR - 11},${dimY + 4}" fill="none"/>
+            </g>
+            <rect x="${cx - 86}" y="${dimY - 11}" width="172" height="22" rx="11" fill="#0f172a" fill-opacity="0.9" stroke="#38bdf8" stroke-width="1"/>
+            <text x="${cx}" y="${dimY + 3.5}" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800" font-family="Inter,system-ui,sans-serif">${mmLabel} • ${vakken} vakken</text>
+
+            <g stroke="#f8fafc" stroke-width="1.2" opacity="0.82">
+              <line x1="${dimX - 5}" y1="${yTop}" x2="${dimX + 5}" y2="${yTop}"/>
+              <line x1="${dimX - 5}" y1="${yBot}" x2="${dimX + 5}" y2="${yBot}"/>
+              <line x1="${dimX}" y1="${yTop + 3}" x2="${dimX}" y2="${yBot - 3}"/>
+            </g>
+            <g transform="translate(${dimX - 11}, ${(yTop + yBot) / 2}) rotate(-90)">
+              <rect x="-34" y="-9" width="68" height="17" rx="8" fill="#0f172a" fill-opacity="0.86" stroke="#64748b" stroke-width="0.9"/>
+              <text x="0" y="3" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700" font-family="Inter,system-ui,sans-serif">${isNok ? '2.250 mm' : '1.500 mm'}</text>
+            </g>
+
+            <g transform="translate(14, 12)">
+              <rect width="214" height="24" rx="12" fill="#0f172a" fill-opacity="0.86" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+              <circle cx="13" cy="12" r="4" fill="#38bdf8"/>
+              <text x="24" y="15.5" fill="#f8fafc" font-size="9.5" font-weight="800" font-family="Inter,system-ui,sans-serif">${esc(sitLabel)}</text>
+            </g>
+
+            <g transform="translate(786, 12)">
+              <rect x="-250" width="250" height="24" rx="12" fill="#0f172a" fill-opacity="0.86" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+              <text x="-125" y="15.5" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="700" font-family="Inter,system-ui,sans-serif">${esc(rightBadge)}</text>
+            </g>
+
+            <text x="16" y="432" fill="#e2e8f0" font-size="10.5" font-weight="700" font-family="Inter,system-ui,sans-serif">${esc(dk.materiaal)} • ${esc(dk.kleur)}</text>
+            <text x="784" y="432" text-anchor="end" fill="#93c5fd" font-size="10.5" font-weight="700" font-family="Inter,system-ui,sans-serif">${esc(dk.extras.filter((x) => x !== 'Afvoer puin en bouwafval').join(' + ') || (isNok ? 'Nokverhoging op maat' : isSchuin ? 'Schuin pannendak' : 'Plat dak EPDM'))}</text>
+          </svg>
+        `;
+      }
+
+      function buildDakSVG(): string {
+        const isSchuin = dak.type === 'Schuin pannendak (Hoofddak)';
+        const isCombi = dak.type === 'Combinatie (Plat + Schuin dak)';
+        const isPlat = !isSchuin && !isCombi;
+
+        const hasLood = dak.extras.includes('Lood- & zinkwerk vernieuwen');
+        const hasGoot = dak.extras.includes('Dakgoten & regenpijp');
+        const hasTrim = dak.extras.includes('Daktrimmen / boeidelen');
+        const hasKoepel = dak.extras.includes('Lichtkoepel of dakraam');
+        const hasSchoorsteen = dak.extras.includes('Schoorsteen renovatie');
+        const hasPir = dak.isolatie === 'Direct PIR-dakisolatie meenemen';
+        const isAdviesIso = dak.isolatie === 'Graag advies tijdens dakinspectie';
+
+        const flatPoly = '58,152 215,148 382,174 575,146 772,156 488,450 122,450';
+        const pitchPoly = '0,124 84,124 84,133 168,133 168,124 800,124 800,378 0,378';
+
+        let baseLayer = '';
+        if (isCombi) {
+          baseLayer = `
+            <g clip-path="url(#${uid}-split-left)">
+              <image href="/configurator/dak-bg-schuin.webp" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+            </g>
+            <g clip-path="url(#${uid}-split-right)">
+              <image href="/configurator/dak-bg-plat.webp" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>
+            </g>
+          `;
+        } else if (isSchuin) {
+          baseLayer = `<image href="/configurator/dak-bg-schuin.webp" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>`;
+        } else {
+          baseLayer = `<image href="/configurator/dak-bg-plat.webp" x="0" y="0" width="800" height="450" preserveAspectRatio="xMidYMid slice"/>`;
+        }
+
+        let matOverlay = '';
+        if (isPlat || isCombi) {
+          const wrapOpen = isCombi ? `<g clip-path="url(#${uid}-split-right)">` : '<g>';
+          if (dak.materiaal === 'EPDM dakbedekking' || (!dak.materiaal && isPlat)) {
+            matOverlay += `${wrapOpen}
+              <polygon points="${flatPoly}" fill="#181b20" fill-opacity="0.58"/>
+              <polygon points="${flatPoly}" fill="url(#${uid}-epdm-sheen)" fill-opacity="0.22"/>
+            </g>`;
+          } else if (dak.materiaal === 'Bitumen dakbedekking') {
+            let seams = '';
+            for (let s = 0; s < 6; s++) {
+              const xTop = 105 + s * 108;
+              const xBot = 148 + s * 66;
+              seams += `<line x1="${xTop}" y1="152" x2="${xBot}" y2="450" stroke="#0f172a" stroke-width="2.4" opacity="0.62"/>`;
+              seams += `<line x1="${xTop + 2}" y1="152" x2="${xBot + 2}" y2="450" stroke="#94a3b8" stroke-width="0.8" opacity="0.35"/>`;
+            }
+            matOverlay += `${wrapOpen}
+              <polygon points="${flatPoly}" fill="#2b3038" fill-opacity="0.52"/>
+              <g clip-path="url(#${uid}-flat-clip)">${seams}</g>
+            </g>`;
+          } else if (dak.materiaal === 'Advies op locatie') {
+            matOverlay += `${wrapOpen}
+              <polygon points="${flatPoly}" fill="#0ea5e9" fill-opacity="0.14" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 5"/>
+            </g>`;
+          }
+        }
+
+        if (isSchuin || isCombi) {
+          const wrapOpen = isCombi ? `<g clip-path="url(#${uid}-split-left)">` : '<g>';
+          if (dak.materiaal === 'Betonnen dakpannen') {
+            matOverlay += `${wrapOpen}
+              <polygon points="0,110 84,110 84,133 168,133 168,110 800,110 800,378 0,378" fill="#1e242b" style="mix-blend-mode: color;"/>
+              <polygon points="0,110 84,110 84,133 168,133 168,110 800,110 800,378 0,378" fill="#1e242b" fill-opacity="0.42" style="mix-blend-mode: multiply;"/>
+            </g>`;
+          } else if (dak.materiaal === 'Keramische dakpannen') {
+            matOverlay += `${wrapOpen}
+              <polygon points="${pitchPoly}" fill="#7c2d12" fill-opacity="0.16" style="mix-blend-mode: multiply;"/>
+            </g>`;
+          } else if (dak.materiaal === 'Onderdak, folie & panlatten') {
+            const cx0 = isCombi ? 64 : 185;
+            const cw = isCombi ? 245 : 305;
+            const cy0 = 172;
+            const ch = 166;
+            let latten = '';
+            for (let tx = cx0 + 24; tx < cx0 + cw - 10; tx += 46) {
+              latten += `<rect x="${tx}" y="${cy0 + 6}" width="7" height="${ch - 12}" fill="#d97706"/>`;
+            }
+            for (let ty = cy0 + 20; ty < cy0 + ch - 10; ty += 26) {
+              latten += `<rect x="${cx0 + 6}" y="${ty}" width="${cw - 12}" height="7" fill="#f59e0b" stroke="#92400e" stroke-width="0.7"/>`;
+            }
+            matOverlay += `${wrapOpen}
+              <rect x="${cx0}" y="${cy0}" width="${cw}" height="${ch}" rx="6" fill="#1d4ed8" stroke="#f8fafc" stroke-width="2"/>
+              <rect x="${cx0 + 4}" y="${cy0 + 4}" width="${cw - 8}" height="${ch - 8}" fill="#2563eb" opacity="0.88"/>
+              ${latten}
+              <rect x="${cx0 + 10}" y="${cy0 + 10}" width="172" height="20" rx="10" fill="#0f172a" fill-opacity="0.88"/>
+              <text x="${cx0 + 96}" y="${cy0 + 23.5}" text-anchor="middle" fill="#93c5fd" font-size="9.5" font-weight="800" font-family="Inter,system-ui,sans-serif">ONDERDAKFOLIE &amp; PANLATTEN</text>
+            </g>`;
+          }
+        }
+
+        let extrasSVG = '';
+        if (hasTrim) {
+          if (isPlat || isCombi) {
+            const wOpen = isCombi ? `<g clip-path="url(#${uid}-split-right)">` : '<g>';
+            extrasSVG += `${wOpen}
+              <polygon points="10,450 44,150 61,152 122,450" fill="#e2e8f0" fill-opacity="0.55" stroke="#38bdf8" stroke-width="2"/>
+              <polygon points="772,156 792,158 544,450 488,450" fill="#cbd5e1" fill-opacity="0.65" stroke="#38bdf8" stroke-width="2"/>
+            </g>`;
+          }
+          if (isSchuin || isCombi) {
+            const wOpen = isCombi ? `<g clip-path="url(#${uid}-split-left)">` : '<g>';
+            extrasSVG += `${wOpen}
+              <rect x="0" y="109" width="800" height="14" fill="#38bdf8" fill-opacity="0.28" stroke="#38bdf8" stroke-width="1.5"/>
+            </g>`;
+          }
+        }
+
+        if (hasLood) {
+          if (isPlat || isCombi) {
+            const wOpen = isCombi ? `<g clip-path="url(#${uid}-split-right)">` : '<g>';
+            extrasSVG += `${wOpen}
+              <polyline points="58,151 215,147 382,173 575,145" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+              <polyline points="58,151 215,147 382,173 575,145" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+            </g>`;
+          }
+          if (isSchuin || isCombi) {
+            const wOpen = isCombi ? `<g clip-path="url(#${uid}-split-left)">` : '<g>';
+            extrasSVG += `${wOpen}
+              <polygon points="82,117 170,117 174,134 78,134" fill="#94a3b8" stroke="#38bdf8" stroke-width="2"/>
+            </g>`;
+          }
+        }
+
+        if (hasGoot) {
+          if (isSchuin || isCombi) {
+            const wOpen = isCombi ? `<g clip-path="url(#${uid}-split-left)">` : '<g>';
+            extrasSVG += `${wOpen}
+              <rect x="0" y="377" width="800" height="16" fill="url(#${uid}-alu)" stroke="#38bdf8" stroke-width="1.5"/>
+              <rect x="394" y="388" width="12" height="62" fill="url(#${uid}-alu)" stroke="#38bdf8" stroke-width="1.2"/>
+            </g>`;
+          }
+          if (isPlat) {
+            extrasSVG += `
+              <rect x="378" y="0" width="11" height="175" fill="url(#${uid}-alu)" stroke="#38bdf8" stroke-width="1.4"/>
+              <circle cx="383" cy="175" r="7" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.5"/>
+            `;
+          }
+        }
+
+        if (hasSchoorsteen) {
+          if (isSchuin || isCombi) {
+            extrasSVG += `
+              <rect x="88" y="42" width="76" height="86" fill="none" stroke="#fbbf24" stroke-width="2.5" rx="2"/>
+              <rect x="83" y="36" width="86" height="7" rx="2" fill="#334155" stroke="#cbd5e1" stroke-width="1.2"/>
+              <path d="M98,36 Q126,20 154,36" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+              <g transform="translate(174, 54)">
+                <rect width="128" height="20" rx="10" fill="#0f172a" fill-opacity="0.9" stroke="#fbbf24" stroke-width="1"/>
+                <text x="64" y="13.5" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="800" font-family="Inter,system-ui,sans-serif">SCHOORSTEEN RENOVATIE</text>
+              </g>
+            `;
+          } else {
+            extrasSVG += `
+              <g transform="translate(230, 108)">
+                <rect x="14" y="16" width="20" height="36" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>
+                <polygon points="8,16 40,16 24,6" fill="#94a3b8"/>
+              </g>
+            `;
+          }
+        }
+
+        if (hasKoepel) {
+          if (isPlat || isCombi) {
+            const kx = isCombi ? 520 : 320;
+            const ky = isCombi ? 225 : 245;
+            extrasSVG += `
+              <g transform="translate(${kx}, ${ky})">
+                <polygon points="-76,26 68,18 92,58 -64,68" fill="rgba(15,23,42,0.38)"/>
+                <polygon points="-74,22 62,14 82,48 -62,58" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+                <polygon points="-62,58 82,48 82,60 -62,70" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+                <polygon points="-64,14 54,7 72,37 -52,45" fill="url(#${uid}-dome)" stroke="#e2e8f0" stroke-width="1.6"/>
+                <path d="M -56,16 Q 6,-12 64,20" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="1.4"/>
+              </g>
+            `;
+          }
+          if (isSchuin || isCombi) {
+            const rx = isCombi ? 205 : 405;
+            const ry = 192;
+            extrasSVG += `
+              <g transform="translate(${rx}, ${ry})">
+                <rect x="0" y="0" width="96" height="114" rx="2" fill="#272b30" stroke="#0f172a" stroke-width="1.8"/>
+                <rect x="8" y="8" width="80" height="98" fill="url(#${uid}-dome)" stroke="#94a3b8" stroke-width="1.4"/>
+                <polygon points="12,100 50,12 68,12 28,100" fill="#ffffff" opacity="0.25"/>
+                <line x1="8" y1="16" x2="88" y2="16" stroke="#cbd5e1" stroke-width="2"/>
+              </g>
+            `;
+          }
+        }
+
+        if (isCombi) {
+          extrasSVG += `<line x1="455" y1="0" x2="345" y2="450" stroke="#f8fafc" stroke-width="3"/>`;
+        }
+
+        const oppSVG = dak.oppervlakte ? `
+          <g transform="translate(24, 356)">
+            <rect width="236" height="26" rx="13" fill="#0f172a" fill-opacity="0.9" stroke="#38bdf8" stroke-width="1.1"/>
+            <text x="118" y="16.5" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="800" font-family="Inter,system-ui,sans-serif">DAKVLAK: ${esc(dak.oppervlakte)} (ca. ${DAK_OPP_MID[dak.oppervlakte] || 55} m²)</text>
+          </g>
+        ` : '';
+
+        const topColor = (dak.materiaal === 'Keramische dakpannen' || (isSchuin && !dak.materiaal))
+          ? { t: '#d95b33', l: '#b8431f', r: '#8c2f12', name: dak.materiaal || 'Dakpannen' }
+          : dak.materiaal === 'Onderdak, folie & panlatten'
+          ? { t: '#2563eb', l: '#1d4ed8', r: '#1e3a8a', name: 'Folie & panlatten' }
+          : { t: '#334155', l: '#1e293b', r: '#0f172a', name: dak.materiaal || (isSchuin ? 'Dakpannen' : 'EPDM / Bitumen') };
+
+        const pirOffset = (hasPir || isAdviesIso) ? 0 : 18;
+        const pirSVG = hasPir ? `
+          <g>
+            <polygon points="86,48 148,68 86,88 24,68" fill="#facc15"/>
+            <polygon points="24,68 86,88 86,104 24,84" fill="#eab308"/>
+            <polygon points="148,68 86,88 86,104 148,84" fill="#ca8a04"/>
+            <text x="155" y="82" fill="#fde047" font-size="9.5" font-weight="800" font-family="Inter,system-ui,sans-serif">PIR Isolatie (ISDE)</text>
+          </g>
+        ` : isAdviesIso ? `
+          <g opacity="0.85">
+            <polygon points="86,48 148,68 86,88 24,68" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="155" y="82" fill="#fcd34d" font-size="9" font-weight="700" font-family="Inter,system-ui,sans-serif">Isolatie-advies</text>
+          </g>
+        ` : '';
+
+        const cutawayCard = `
+          <g transform="translate(506, 262)">
+            <rect width="280" height="142" rx="12" fill="#0f172a" fill-opacity="0.9" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+            <text x="14" y="20" fill="#94a3b8" font-size="9" font-weight="800" letter-spacing="0.6" font-family="Inter,system-ui,sans-serif">2.5D DOORSNEDE DAKOPBOUW</text>
+            ${hasPir ? `<rect x="208" y="8" width="60" height="16" rx="8" fill="#065f46" stroke="#34d399" stroke-width="0.9"/><text x="238" y="19" text-anchor="middle" fill="#a7f3d0" font-size="8.5" font-weight="800" font-family="Inter,system-ui,sans-serif">Rd 5.45</text>` : ''}
+
+            <polygon points="86,74 148,94 86,114 24,94" fill="#b45309"/>
+            <polygon points="24,94 86,114 86,125 24,105" fill="#92400e"/>
+            <polygon points="148,94 86,114 86,125 148,105" fill="#78350f"/>
+            <text x="155" y="109" fill="#cbd5e1" font-size="9" font-weight="700" font-family="Inter,system-ui,sans-serif">Dakbeschot</text>
+
+            ${pirSVG}
+
+            <g transform="translate(0, ${pirOffset})">
+              <polygon points="86,28 148,48 86,68 24,48" fill="${topColor.t}" stroke="rgba(255,255,255,0.25)" stroke-width="0.8"/>
+              <polygon points="24,48 86,68 86,77 24,57" fill="${topColor.l}"/>
+              <polygon points="148,48 86,68 86,77 148,57" fill="${topColor.r}"/>
+              <text x="155" y="56" fill="#f8fafc" font-size="9.5" font-weight="800" font-family="Inter,system-ui,sans-serif">${esc(topColor.name.split(' ')[0])}</text>
+            </g>
+          </g>
+        `;
+
+        const typeBadge = isCombi ? 'COMBI • HOOFDDAK + PLAT DAK'
+          : isSchuin ? 'SCHUIN PANNENDAK • HOOFDDAK'
+          : dak.type.startsWith('Garage') ? 'PLAT DAK • GARAGE / OVERKAPPING'
+          : 'PLAT DAK • WONING / UITBOUW';
+
+        return `
+          <svg viewBox="0 0 800 450" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2.5D Dakrenovatie visualisatie">
+            <defs>
+              <clipPath id="${uid}-split-left"><polygon points="0,0 455,0 345,450 0,450"/></clipPath>
+              <clipPath id="${uid}-split-right"><polygon points="455,0 800,0 800,450 345,450"/></clipPath>
+              <clipPath id="${uid}-flat-clip"><polygon points="${flatPoly}"/></clipPath>
+              <linearGradient id="${uid}-alu" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="50%" stop-color="#94a3b8"/>
+                <stop offset="100%" stop-color="#475569"/>
+              </linearGradient>
+              <linearGradient id="${uid}-epdm-sheen" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#64748b"/>
+                <stop offset="60%" stop-color="#1e293b"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+              <linearGradient id="${uid}-dome" x1="0" y1="0" x2="0.8" y2="1">
+                <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.88"/>
+                <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.58"/>
+                <stop offset="100%" stop-color="#0f172a" stop-opacity="0.76"/>
+              </linearGradient>
+            </defs>
+
+            ${baseLayer}
+            ${matOverlay}
+            ${extrasSVG}
+
+            <rect x="0" y="410" width="800" height="40" fill="#0f172a" fill-opacity="0.62"/>
+            ${oppSVG}
+            ${cutawayCard}
+
+            <g transform="translate(14, 12)">
+              <rect width="234" height="24" rx="12" fill="#0f172a" fill-opacity="0.88" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+              <circle cx="13" cy="12" r="4" fill="#34d399"/>
+              <text x="24" y="15.5" fill="#f8fafc" font-size="9.5" font-weight="800" font-family="Inter,system-ui,sans-serif">${esc(typeBadge)}</text>
+            </g>
+
+            <text x="16" y="434" fill="#f8fafc" font-size="10.5" font-weight="700" font-family="Inter,system-ui,sans-serif">${esc(dak.materiaal || 'Kies dakmateriaal')}${hasPir ? ' • + PIR Dakisolatie' : ''}</text>
+            <text x="784" y="434" text-anchor="end" fill="#93c5fd" font-size="10" font-weight="700" font-family="Inter,system-ui,sans-serif">${esc(dak.extras.slice(0, 3).join(' • ') || 'Klik extra werkzaamheden aan om te tonen')}</text>
+          </svg>
+        `;
       }
 
       function markActive(selector: string, dataKey: string, current: string): void {
@@ -523,16 +1181,30 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         });
       }
       function syncConfigUI(): void {
+        markActive('[data-dk-situatie]', 'dkSituatie', dk.situatie);
+        markActive('[data-dk-constructie]', 'dkConstructie', dk.constructie);
+        markActive('[data-dk-ruimte]', 'dkRuimte', dk.ruimte);
         markActive('[data-dk-materiaal]', 'dkMateriaal', dk.materiaal);
         markActive('[data-dk-kleur]', 'dkKleur', dk.kleur);
         markActive('[data-dk-binnen]', 'dkBinnen', dk.binnen);
         markActive('[data-dk-glas]', 'dkGlas', dk.glas);
         markActive('[data-dak-type]', 'dakType', dak.type);
+        markActive('[data-dak-oppervlakte]', 'dakOppervlakte', dak.oppervlakte);
         markActive('[data-dak-isolatie]', 'dakIsolatie', dak.isolatie);
         markActive('[data-termijn]', 'termijn', state.uitvoertermijn);
         markChips('[data-dk-extra]', 'dkExtra', dk.extras);
         markChips('[data-dak-extra]', 'dakExtra', dak.extras);
-        qa('[data-quick-color]').forEach((element) => { const button = element as HTMLElement; button.style.boxShadow = button.dataset.quickColor === dk.kleur ? '0 0 0 2px #fff, 0 0 0 3px var(--brand)' : ''; });
+        qa('[data-quick-color]').forEach((element) => {
+          const button = element as HTMLElement;
+          button.style.boxShadow = button.dataset.quickColor === dk.kleur ? '0 0 0 2px #fff, 0 0 0 3.5px var(--brand)' : '';
+        });
+        qa('[data-roof-bg]').forEach((element) => {
+          const btn = element as HTMLElement;
+          const active = btn.dataset.roofBg === dk.dakBg;
+          btn.style.borderColor = active ? 'var(--brand)' : '#e2e8f0';
+          btn.style.backgroundColor = active ? '#ffffff' : 'transparent';
+          btn.style.color = active ? '#0f172a' : '#64748b';
+        });
       }
 
       function updateStudio(): void {
@@ -540,20 +1212,23 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         stage.classList.toggle('hidden', !active);
         if (!active) return;
         const isDk = state.flow === 'dakkapel';
-        studioTitle.textContent = isDk ? 'Uw 3D Dakkapel' : 'Uw 3D Dakopbouw';
-        const key = isDk ? dk.kleur : dak.type;
-        qa('[data-studio-image]').forEach((element) => { (element as HTMLElement).classList.toggle('hidden', (element as HTMLElement).dataset.studioImage !== key); });
+        studioTitle.textContent = isDk ? 'Uw Dakkapel' : 'Uw Dakproject';
         quickBar.classList.toggle('hidden', !isDk);
+        roofToggle.classList.toggle('hidden', !isDk);
+        specTag.classList.toggle('hidden', isDk);
+
         if (isDk) {
           const breedte = (dk.ruimte || '3,50 m — 3 raamvakken').split(' — ')[0];
           liveReadout.textContent = `${dk.kleur} • ${breedte}`;
-          specTag.textContent = `${dk.materiaal} • ${dk.glas}`;
           isdeTag.classList.add('hidden');
+          canvas.innerHTML = buildDakkapelSVG();
         } else {
-          liveReadout.textContent = `${dak.type.split(' (')[0]} • ${dak.oppervlakte || 'Oppervlakte volgt'}`;
-          specTag.textContent = `${dak.materiaal || 'Materiaal volgt'}${dak.isolatie ? ` • ${dak.isolatie}` : ''}`;
+          liveReadout.textContent = `${dak.type.split(' (')[0]} • ${dak.oppervlakte || 'Kies m²'}`;
+          specTag.textContent = `${dak.materiaal || 'Kies materiaal'}${dak.isolatie ? ` • ${dak.isolatie}` : ''}`;
           isdeTag.classList.toggle('hidden', dak.isolatie !== 'Direct PIR-dakisolatie meenemen');
+          canvas.innerHTML = buildDakSVG();
         }
+
         const total = isDk ? dkTotal() : dakTotal();
         const showPrice = showPrices && total > 0;
         priceLabel.classList.toggle('hidden', !showPrice);
@@ -578,14 +1253,16 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       function renderSummary(): void {
         const card = q('[data-config-summary]') as HTMLElement | null;
         const text = q('[data-config-summary-text]') as HTMLElement | null;
-        const thumbnail = q('[data-config-thumbnail]') as HTMLImageElement | null;
+        const preview = q('[data-config-preview]') as HTMLElement | null;
         const chips = q('[data-config-chips]') as HTMLElement | null;
         const richtBox = q('[data-config-richtprijs]') as HTMLElement | null;
         const richtWaarde = q('[data-config-richtprijs-waarde]') as HTMLElement | null;
-        if (!card || !text || !thumbnail || !configText()) return;
+        if (!card || !text || !configText()) return;
+        card.classList.remove('hidden');
         text.textContent = configText();
-        thumbnail.src = imagePath();
-        thumbnail.style.transform = dk.kleur === 'Crèmewit RAL 9001' ? 'scaleX(-1)' : '';
+        if (preview) {
+          preview.innerHTML = state.flow === 'dakkapel' ? buildDakkapelSVG() : buildDakSVG();
+        }
         if (chips) {
           chips.innerHTML = configChips().map((chip) => `<span class="inline-block text-[10px] font-bold text-slate-600 bg-white border border-slate-200 rounded-full px-2 py-0.5">${esc(chip)}</span>`).join('');
         }
@@ -595,8 +1272,9 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
           richtBox.classList.toggle('hidden', !showPrice);
           if (showPrice) richtWaarde.textContent = priceBandwidth(total);
         }
-        q('[data-wijzig]')?.addEventListener('click', () => show(lastConfigStep || '0'));
       }
+
+      q('[data-wijzig]')?.addEventListener('click', () => show(lastConfigStep || '0'));
 
       function show(step: string): void {
         state.step = step;
@@ -608,6 +1286,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         back.classList.toggle('hidden', !showBack); back.classList.toggle('flex', showBack);
         if (step === 'contact') { checkBlocks(); renderSummary(); }
         if (step === 'dak_2') renderDakMaterialen();
+        syncConfigUI();
         updateStudio();
       }
 
@@ -635,7 +1314,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
           { name: 'Bitumen dakbedekking', sub: 'Bewezen klassieke keuze', rate: 68 },
           { name: 'Advies op locatie', sub: 'Wij adviseren tijdens inspectie', rate: 72 },
         ];
-        doel.innerHTML = opties.map((o) => `<button type="button" data-dak-materiaal="${esc(o.name)}" data-rate="${o.rate}" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group"><span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">${esc(o.name)}</span><span class="block text-xs text-gray-500 mt-0.5">${esc(o.sub)}</span></span>${showPrices ? `<span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">€ ${o.rate}/m²</span>` : ''}<span class="w-4 h-4 text-gray-300 group-hover:text-brand-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></button>`).join('');
+        doel.innerHTML = opties.map((o) => `<button type="button" data-dak-materiaal="${esc(o.name)}" data-rate="${o.rate}" class="w-full flex items-center gap-3.5 p-3.5 border-2 border-gray-200 bg-white rounded-xl text-left transition-all hover:border-brand-primary hover:bg-brand-tint group cursor-pointer"><span class="flex-1 min-w-0"><span class="block text-sm font-bold text-text-dark">${esc(o.name)}</span><span class="block text-xs text-gray-500 mt-0.5">${esc(o.sub)}</span></span>${showPrices ? `<span class="text-[10px] font-bold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded whitespace-nowrap">€ ${o.rate}/m²</span>` : ''}<span class="w-4 h-4 text-gray-300 group-hover:text-brand-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></span></button>`).join('');
         doel.querySelectorAll('[data-dak-materiaal]').forEach((button) => button.addEventListener('click', () => {
           dak.materiaal = (button as HTMLElement).dataset.dakMateriaal || '';
           updateStudio();
@@ -644,19 +1323,28 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
         markActive('[data-dak-materiaal]', 'dakMateriaal', dak.materiaal);
       }
 
-      qa('[data-dk-situatie]').forEach((button) => button.addEventListener('click', () => { dk.situatie = (button as HTMLElement).dataset.dkSituatie || ''; markActive('[data-dk-situatie]', 'dkSituatie', dk.situatie); updateStudio(); show('dk_2'); }));
-      qa('[data-dk-constructie]').forEach((button) => button.addEventListener('click', () => { dk.constructie = (button as HTMLElement).dataset.dkConstructie || ''; markActive('[data-dk-constructie]', 'dkConstructie', dk.constructie); updateStudio(); show('dk_3'); }));
-      qa('[data-dk-ruimte]').forEach((button) => button.addEventListener('click', () => { dk.ruimte = (button as HTMLElement).dataset.dkRuimte || ''; markActive('[data-dk-ruimte]', 'dkRuimte', dk.ruimte); updateStudio(); show('dk_4'); }));
+      qa('[data-dk-situatie]').forEach((button) => button.addEventListener('click', () => { dk.situatie = (button as HTMLElement).dataset.dkSituatie || ''; show('dk_2'); }));
+      qa('[data-dk-constructie]').forEach((button) => button.addEventListener('click', () => { dk.constructie = (button as HTMLElement).dataset.dkConstructie || ''; show('dk_3'); }));
+      qa('[data-dk-ruimte]').forEach((button) => button.addEventListener('click', () => { dk.ruimte = (button as HTMLElement).dataset.dkRuimte || ''; show('dk_4'); }));
       qa('[data-dk-materiaal]').forEach((button) => button.addEventListener('click', () => { dk.materiaal = (button as HTMLElement).dataset.dkMateriaal || ''; if (dk.materiaal === 'Hardhout') dk.kleur = 'Natuurlijk Houtlook'; syncConfigUI(); updateStudio(); }));
       qa('[data-dk-kleur]').forEach((button) => button.addEventListener('click', () => { dk.kleur = (button as HTMLElement).dataset.dkKleur || ''; syncConfigUI(); updateStudio(); }));
       qa('[data-quick-color]').forEach((button) => button.addEventListener('click', () => { dk.kleur = (button as HTMLElement).dataset.quickColor || ''; syncConfigUI(); updateStudio(); }));
+      qa('[data-roof-bg]').forEach((button) => button.addEventListener('click', () => { dk.dakBg = ((button as HTMLElement).dataset.roofBg === 'antraciet' ? 'antraciet' : 'rood'); syncConfigUI(); updateStudio(); }));
       qa('[data-dk-binnen]').forEach((button) => button.addEventListener('click', () => { dk.binnen = (button as HTMLElement).dataset.dkBinnen || ''; syncConfigUI(); updateStudio(); }));
       qa('[data-dk-glas]').forEach((button) => button.addEventListener('click', () => { dk.glas = (button as HTMLElement).dataset.dkGlas || ''; syncConfigUI(); updateStudio(); }));
       qa('[data-dk-extra]').forEach((button) => button.addEventListener('click', () => { const value = (button as HTMLElement).dataset.dkExtra || ''; dk.extras = dk.extras.includes(value) ? dk.extras.filter((item) => item !== value) : [...dk.extras, value]; syncConfigUI(); updateStudio(); }));
-      q('[data-dk-standaard]')?.addEventListener('click', () => { dk.extras = []; syncConfigUI(); show('contact'); });
-      qa('[data-dak-type]').forEach((button) => button.addEventListener('click', () => { dak.type = (button as HTMLElement).dataset.dakType || ''; markActive('[data-dak-type]', 'dakType', dak.type); dak.materiaal = ''; updateStudio(); show('dak_2'); }));
-      qa('[data-dak-oppervlakte]').forEach((button) => button.addEventListener('click', () => { dak.oppervlakte = (button as HTMLElement).dataset.dakOppervlakte || ''; markActive('[data-dak-oppervlakte]', 'dakOppervlakte', dak.oppervlakte); updateStudio(); show('dak_4'); }));
-      qa('[data-dak-isolatie]').forEach((button) => button.addEventListener('click', () => { dak.isolatie = (button as HTMLElement).dataset.dakIsolatie || ''; markActive('[data-dak-isolatie]', 'dakIsolatie', dak.isolatie); updateStudio(); show('dak_5'); }));
+      q('[data-dk-standaard]')?.addEventListener('click', () => {
+        dk.extras = [];
+        state.service = 'Dakkapel samenstellen'; state.serviceSlug = 'dakkapel-samenstellen';
+        state.vraag1_tekst = 'Situatie op dak'; state.vraag1_antwoord = `${dk.situatie} • ${dk.constructie}`;
+        state.vraag2_tekst = 'Ruimte & Materiaal'; state.vraag2_antwoord = `${dk.ruimte} • ${dk.materiaal} • ${dk.kleur}`;
+        state.vraag3_tekst = 'Oplevering & Extra Opties'; state.vraag3_antwoord = `${dk.binnen} • ${dk.glas}`;
+        lastConfigStep = 'dk_6';
+        syncConfigUI(); show('contact');
+      });
+      qa('[data-dak-type]').forEach((button) => button.addEventListener('click', () => { dak.type = (button as HTMLElement).dataset.dakType || ''; dak.materiaal = ''; show('dak_2'); }));
+      qa('[data-dak-oppervlakte]').forEach((button) => button.addEventListener('click', () => { dak.oppervlakte = (button as HTMLElement).dataset.dakOppervlakte || ''; show('dak_4'); }));
+      qa('[data-dak-isolatie]').forEach((button) => button.addEventListener('click', () => { dak.isolatie = (button as HTMLElement).dataset.dakIsolatie || ''; show('dak_5'); }));
       qa('[data-dak-extra]').forEach((button) => button.addEventListener('click', () => { const value = (button as HTMLElement).dataset.dakExtra || ''; dak.extras = dak.extras.includes(value) ? dak.extras.filter((item) => item !== value) : [...dak.extras, value]; syncConfigUI(); updateStudio(); }));
       qa('[data-termijn]').forEach((button) => button.addEventListener('click', () => { state.uitvoertermijn = (button as HTMLElement).dataset.termijn || ''; markActive('[data-termijn]', 'termijn', state.uitvoertermijn); }));
 
@@ -674,7 +1362,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
           state.vraag3_tekst = 'Extra Werkzaamheden'; state.vraag3_antwoord = dak.extras.length ? dak.extras.join(', ') : 'Geen extra werkzaamheden';
           lastConfigStep = 'dak_5';
         }
-        renderSummary(); show('contact');
+        show('contact');
       }));
 
       const block2 = q('#lf-block-2') as HTMLElement;
@@ -686,9 +1374,9 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       function checkBlocks(): void {
         if (state.flow === 'snel') return;
         const first = state.voornaam.length >= 2 && state.achternaam.length >= 2 && validPhone(state.telefoonnummer) && emailRe.test(state.emailadres);
-        if (first) { block2Unlocked = true; block2.classList.add('is-open'); progressBar.style.width = '90%'; pct.textContent = '90%'; }
+        if (first || block2Unlocked) { block2Unlocked = true; block2.classList.add('is-open'); progressBar.style.width = '90%'; pct.textContent = '90%'; }
         const second = state.adres.length >= 3 && postcodeRe.test(state.postcode) && state.woonplaats.length >= 2;
-        if (first && second) { block3Unlocked = true; block3.classList.add('is-open'); progressBar.style.width = '96%'; pct.textContent = '96%'; }
+        if ((first && second) || block3Unlocked) { block3Unlocked = true; block3.classList.add('is-open'); progressBar.style.width = '96%'; pct.textContent = '96%'; }
       }
       function bindInputs(names: string[]): void {
         names.forEach((name) => {
@@ -712,9 +1400,9 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
           image.onload = () => {
             let width = image.width; let height = image.height; const max = 1200;
             if (width > max || height > max) { if (width > height) { height = Math.round((height / width) * max); width = max; } else { width = Math.round((width / height) * max); height = max; } }
-            const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
-            const context = canvas.getContext('2d'); if (!context) return;
-            context.drawImage(image, 0, 0, width, height); compressedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.75);
+            const canvasEl = document.createElement('canvas'); canvasEl.width = width; canvasEl.height = height;
+            const context = canvasEl.getContext('2d'); if (!context) return;
+            context.drawImage(image, 0, 0, width, height); compressedPhotoBase64 = canvasEl.toDataURL('image/jpeg', 0.75);
             fotoPreview.classList.remove('hidden'); fotoPreview.innerHTML = `<img src="${compressedPhotoBase64}" alt="Voorbeeld foto" width="48" height="48" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" /><span style="flex:1;min-width:0;font-size:12px;color:#374151;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(selectedFileName)}</span><button type="button" id="lf-foto-remove" style="font-size:12px;font-weight:700;color:#dc2626;background:none;border:0;cursor:pointer;">Verwijderen</button>`;
             fotoPreview.querySelector('#lf-foto-remove')?.addEventListener('click', () => { compressedPhotoBase64 = null; selectedFileName = ''; fotoInput.value = ''; fotoPreview.classList.add('hidden'); fotoPreview.innerHTML = ''; });
           };
@@ -728,7 +1416,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
       function specSummaryLines(): string[] {
         const lines: string[] = [];
         if (state.flow === 'dakkapel') {
-          lines.push('— SAMENGESTELLE DAKKAPEL —', `Situatie: ${dk.situatie}`, `Dakconstructie: ${dk.constructie}`, `Breedte/ruimte: ${dk.ruimte}`, `Materiaal: ${dk.materiaal}`, `Kleur: ${dk.kleur}`, `Binnenafwerking: ${dk.binnen}`, `Beglazing: ${dk.glas}`, `Comfortopties: ${dk.extras.length ? dk.extras.join(', ') : 'Geen'}`);
+          lines.push('— SAMENGESTELDE DAKKAPEL —', `Situatie: ${dk.situatie}`, `Dakconstructie: ${dk.constructie}`, `Breedte/ruimte: ${dk.ruimte}`, `Materiaal: ${dk.materiaal}`, `Kleur: ${dk.kleur}`, `Binnenafwerking: ${dk.binnen}`, `Beglazing: ${dk.glas}`, `Comfortopties: ${dk.extras.length ? dk.extras.join(', ') : 'Geen'}`);
         } else if (state.flow === 'dak') {
           lines.push('— SAMENGESTELDE DAKRENOVATIE —', `Daktype: ${dak.type}`, `Materiaal: ${dak.materiaal}`, `Oppervlakte: ${dak.oppervlakte}`, `Isolatie: ${dak.isolatie}`, `Extra werkzaamheden: ${dak.extras.length ? dak.extras.join(', ') : 'Geen'}`);
         }
@@ -789,7 +1477,7 @@ const uitvoertermijnen = ['Zo snel mogelijk', 'Binnen 1 – 3 mnd', 'Binnen 3 �
 
       q('#lf-reset-form')?.addEventListener('click', () => {
         Object.assign(state, { step: '0', flow: 'standaard', service: '', serviceSlug: '', voornaam: '', achternaam: '', telefoonnummer: '', emailadres: '', adres: '', postcode: '', woonplaats: '', omschrijving: '', sc_voornaam: '', sc_telefoon: '', sc_email: '', sc_omschrijving: '', vraag1_tekst: '', vraag1_antwoord: '', vraag2_tekst: '', vraag2_antwoord: '', vraag3_tekst: '', vraag3_antwoord: '', uitvoertermijn: '' });
-        dk.situatie = ''; dk.constructie = ''; dk.ruimte = ''; dk.materiaal = 'Kunststof Keralit'; dk.kleur = 'Antracietgrijs RAL 7016'; dk.binnen = 'Compleet binnen afgewerkt'; dk.glas = 'HR++ Standaard isolatieglas'; dk.extras = [];
+        dk.situatie = ''; dk.constructie = 'Plat dak met EPDM dakbedekking'; dk.ruimte = '3,50 m — 3 raamvakken'; dk.materiaal = 'Kunststof Keralit'; dk.kleur = 'Antracietgrijs RAL 7016'; dk.binnen = 'Compleet binnen afgewerkt'; dk.glas = 'HR++ Standaard isolatieglas'; dk.extras = []; dk.dakBg = 'rood';
         dak.type = 'Plat dak (Woning of uitbouw)'; dak.materiaal = ''; dak.oppervlakte = ''; dak.isolatie = ''; dak.extras = [];
         compressedPhotoBase64 = null; selectedFileName = ''; lastSubmittedPayload = null; lastConfigStep = ''; block2Unlocked = false; block3Unlocked = false;
         qa('input').forEach((input) => { const field = input as HTMLInputElement; if (field.type === 'checkbox') field.checked = false; else field.value = ''; }); qa('textarea').forEach((textarea) => { (textarea as HTMLTextAreaElement).value = ''; });

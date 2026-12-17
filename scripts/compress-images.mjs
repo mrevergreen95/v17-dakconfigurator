@@ -32,7 +32,10 @@ async function healCorruptedWebps() {
     let ok = false;
     try {
       const buf = await fs.readFile(fp);
-      ok = buf.length > 500 && buf.subarray(0, 4).toString('ascii') === 'RIFF' && buf.subarray(8, 12).toString('ascii') === 'WEBP';
+      ok = buf.length > 500
+        && buf.subarray(0, 4).toString('ascii') === 'RIFF'
+        && buf.subarray(8, 12).toString('ascii') === 'WEBP'
+        && buf.readUInt32LE(4) + 8 === buf.length;
     } catch { ok = false; }
     if (!ok) {
       const res = await fetch(RAW_BASE + rel);
